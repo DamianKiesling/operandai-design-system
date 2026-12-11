@@ -76,7 +76,11 @@
         {/each}
       </ul>
     </nav>
-    <Button variant="secondary" size="small" onclick={() => (dark = !dark)}>{dark ? 'Light' : 'Dark'} mode</Button>
+    <div class="theme-toggle">
+      <span class:on={!dark}>Light</span>
+      <button type="button" role="switch" aria-checked={dark} aria-label="Dark mode" class="switch" onclick={() => (dark = !dark)}><span class="knob"></span></button>
+      <span class:on={dark}>Dark</span>
+    </div>
   </aside>
 
   <main class="page">
@@ -359,6 +363,15 @@
   .side .parts a[aria-current='location'] { color: var(--oai-color-fg); }
   .page { min-width: 0; max-width: 1240px; padding: 40px 40px 120px; }
   [hidden] { display: none !important; }
+  .theme-toggle { display: flex; align-items: center; gap: 8px; padding: 0 12px; font-size: var(--oai-font-size-sm); color: var(--oai-color-fg-alt); }
+  .theme-toggle .on { color: var(--oai-color-fg); font-weight: var(--oai-font-weight-medium); }
+  .switch { position: relative; width: 36px; height: 20px; padding: 0; border: 0; border-radius: 999px; cursor: pointer;
+    background: var(--oai-color-fg-alt); transition: background 0.15s; }
+  .switch[aria-checked='true'] { background: var(--oai-color-fg); }
+  .switch:focus-visible { outline: none; box-shadow: var(--oai-shadow-focus); }
+  .knob { position: absolute; top: 2px; left: 2px; width: 16px; height: 16px; border-radius: 50%; background: var(--oai-color-bg); transition: transform 0.15s; }
+  .switch[aria-checked='true'] .knob { transform: translateX(16px); }
+  @media (prefers-reduced-motion: reduce) { .switch, .knob { transition: none; } }
   .page > section { padding-top: 0; }
   @media (max-width: 800px) {
     .shell { grid-template-columns: minmax(0, 1fr); }

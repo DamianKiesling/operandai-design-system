@@ -5,7 +5,7 @@
     Button, IconButton, Badge, StatusBadge, StatusDot, Meta, Avatar, Timestamp, FilterChip, FilterChipSet, LabelValue,
     Input, Select, InlineFilter, CollectionSearch, StepRow, NavItem, Sidebar, NavPopover, FolderList, SummaryTile, SummaryRow,
     TableHeader, RunRow, ProcessCard, DetailAppBar, HumanChat, QuestionSheet, Composer, RoleAssignmentRow, GlobalSearchDialog,
-    Icon, icons, statusTone, type IconName, type Status
+    Icon, icons, statusTone, runStatuses, suggestedTiles, type IconName, type Status
   } from '$lib';
 
   type Tok = { type?: string; light: string; dark?: string; description?: string; keel?: string[]; darkProvisional?: boolean };
@@ -130,6 +130,26 @@
     </div>
     <h2>Status badge</h2>
     <div class="row wrap">{#each Object.keys(statusTone) as s}<StatusBadge status={s as Status} />{/each}</div>
+    <h2>Run status definitions</h2>
+    <p class="note">What each run status means. In progress runs can still change; finished runs cannot.</p>
+    <div class="status-groups">
+      {#each runStatuses as g}
+        <div class="card">
+          <h3>{g.group}</h3>
+          <dl class="status-defs">
+            {#each g.items as item}
+              <dt><StatusBadge status={item.status} /></dt>
+              <dd>{item.definition}</dd>
+            {/each}
+          </dl>
+        </div>
+      {/each}
+    </div>
+    <h2>Suggested summary tiles</h2>
+    <p class="note">The three counts to show above a run list.</p>
+    <SummaryRow label="Suggested run summary">
+      {#each suggestedTiles as label, i}<SummaryTile value={[11, 4, 2][i]} {label} onclick={() => {}} />{/each}
+    </SummaryRow>
     <h2>Status dot</h2>
     <div class="row">
       {#each ['running', 'human-input', 'done', 'failed'] as const as s}<span class="inline"><StatusDot status={s} /> <code>{s}</code></span>{/each}
@@ -231,7 +251,7 @@
     <h2>Run list (Header + Run row)</h2>
     <div class="panel" role="table" aria-label="Runs">
       <TableHeader titles={['Run', 'Status', 'Where it is', 'Waiting', 'Started']} />
-      <RunRow name="Org CRUD REST APIs" process="Requirements to Pull Request" status="Paused · action required" stepType="Human" stepIcon="user" stepName="Create feature branch" waited="4 days ago" waitingOn="by you" startedBy="Jamie Robertson" href="#collections" />
+      <RunRow name="Org CRUD REST APIs" process="Requirements to Pull Request" status="Stopped, needs a person" stepType="Human" stepIcon="user" stepName="Create feature branch" waited="4 days ago" waitingOn="by you" startedBy="Jamie Robertson" href="#collections" />
     </div>
     <h2>Process card</h2>
     <div class="grid3">
@@ -298,6 +318,10 @@
   .card { padding: 16px; }
   .card p { margin: 0; color: var(--oai-color-fg-alt); font-size: var(--oai-font-size-sm); }
   .pad { padding: 0 24px; }
+  .status-groups { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin-bottom: 12px; }
+  .status-groups h3 { margin: 0 0 12px; font-size: var(--oai-font-size-base); }
+  .status-defs { display: grid; grid-template-columns: max-content 1fr; gap: 10px 16px; align-items: center; margin: 0; }
+  .status-defs dd { margin: 0; color: var(--oai-color-fg-alt); font-size: var(--oai-font-size-sm); }
   .keel { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
   .swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; }
   .swatch { display: flex; gap: 12px; align-items: flex-start; }

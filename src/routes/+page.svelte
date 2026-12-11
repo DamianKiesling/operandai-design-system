@@ -5,7 +5,7 @@
     Button, IconButton, Badge, StatusBadge, StatusDot, Meta, Avatar, Timestamp, FilterChip, FilterChipSet, LabelValue,
     Input, Select, InlineFilter, CollectionSearch, StepRow, NavItem, Sidebar, NavPopover, FolderList, SummaryTile, SummaryRow,
     TableHeader, RunRow, ProcessCard, DetailAppBar, HumanChat, QuestionSheet, Composer, RoleAssignmentRow, GlobalSearchDialog,
-    Icon, icons, statusTone, runStatuses, suggestedTiles, type IconName, type Status
+    Icon, icons, runStatuses, suggestedTiles, type IconName
   } from '$lib';
 
   type Tok = { type?: string; light: string; dark?: string; description?: string; keel?: string[]; darkProvisional?: boolean };
@@ -129,8 +129,6 @@
       {#each ['neutral', 'outline', 'dark', 'success', 'warning', 'danger', 'info', 'agent'] as const as t}<Badge tone={t} size="large">{t}</Badge>{/each}
     </div>
     <h2>Status badge</h2>
-    <div class="row wrap">{#each Object.keys(statusTone) as s}<StatusBadge status={s as Status} />{/each}</div>
-    <h2>Run status definitions</h2>
     <p class="note">What each run status means. In progress runs can still change; finished runs cannot.</p>
     <div class="status-groups">
       {#each runStatuses as g}

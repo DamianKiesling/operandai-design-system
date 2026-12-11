@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { tick } from 'svelte';
   import tokens from '$lib/tokens.json';
   import keel from '../../keel.json';
   import {
@@ -25,21 +26,63 @@
   let answer = $state<string | undefined>('retry');
   let actor = $state('');
   let folder = $state('pinned');
+
+  // Left-nav pages. Each shows on its own; Basics also lists its parts.
+  const pages = [
+    { id: 'basics', label: 'Basics', parts: [
+      { id: 'keel', label: 'Keel' }, { id: 'colour', label: 'Colour' }, { id: 'type', label: 'Typography' },
+      { id: 'radius', label: 'Radius & shadow' }, { id: 'icons', label: 'Icons' }
+    ] },
+    { id: 'actions', label: 'Actions', parts: [] },
+    { id: 'status', label: 'Status', parts: [] },
+    { id: 'forms', label: 'Forms', parts: [] },
+    { id: 'nav', label: 'Navigation', parts: [] },
+    { id: 'collections', label: 'Collections', parts: [] },
+    { id: 'detail', label: 'Detail & chat', parts: [] }
+  ];
+  const pageOf = (id: string) => pages.find((p) => p.id === id || p.parts.some((s) => s.id === id))?.id ?? 'basics';
+  let page = $state('basics');
+  let hash = $state('');
+
+  $effect(() => {
+    const go = async () => {
+      hash = location.hash.slice(1);
+      page = pageOf(hash);
+      await tick();
+      const part = hash && hash !== page ? document.getElementById(hash) : null;
+      if (part) part.scrollIntoView();
+      else window.scrollTo(0, 0);
+    };
+    go();
+    window.addEventListener('hashchange', go);
+    return () => window.removeEventListener('hashchange', go);
+  });
 </script>
 
-<div class="page">
-  <header class="top">
-    <div>
-      <h1>Operandai design system</h1>
-      <p class="lede">{keel.throughline}</p>
-    </div>
+<div class="shell">
+  <aside class="side">
+    <a class="brand" href="#basics">Operandai design system</a>
+    <nav aria-label="Style guide">
+      <ul>
+        {#each pages as p}
+          <li>
+            <a href={'#' + p.id} aria-current={page === p.id ? 'page' : undefined}>{p.label}</a>
+            {#if p.parts.length && page === p.id}
+              <ul class="parts">
+                {#each p.parts as part}<li><a href={'#' + part.id} aria-current={hash === part.id ? 'location' : undefined}>{part.label}</a></li>{/each}
+              </ul>
+            {/if}
+          </li>
+        {/each}
+      </ul>
+    </nav>
     <Button variant="secondary" size="small" onclick={() => (dark = !dark)}>{dark ? 'Light' : 'Dark'} mode</Button>
-  </header>
+  </aside>
 
-  <nav class="toc" aria-label="Contents">
-    <a href="#keel">Keel</a><a href="#colour">Colour</a><a href="#type">Typography</a><a href="#radius">Radius &amp; shadow</a><a href="#icons">Icons</a>
-    <a href="#actions">Actions</a><a href="#status">Status</a><a href="#forms">Forms</a><a href="#nav">Navigation</a><a href="#collections">Collections</a><a href="#detail">Detail &amp; chat</a>
-  </nav>
+  <main class="page">
+  <div id="basics" hidden={page !== 'basics'}>
+  <h1>Basics</h1>
+  <p class="lede">{keel.throughline}</p>
 
   <section id="keel">
     <h2>Keel</h2>
@@ -102,7 +145,10 @@
     </div>
   </section>
 
-  <section id="actions">
+  </div>
+
+  <section id="actions" hidden={page !== 'actions'}>
+    <h1>Actions</h1>
     <h2>Button</h2>
     {#each ['primary', 'secondary', 'destructive', 'ghost'] as const as v}
       <div class="row">
@@ -119,7 +165,8 @@
     {/each}
   </section>
 
-  <section id="status">
+  <section id="status" hidden={page !== 'status'}>
+    <h1>Status</h1>
     <h2>Badge</h2>
     <p class="note">Status only. For type, actor, counts, versions or assignee use Meta.</p>
     <div class="row wrap">
@@ -169,7 +216,8 @@
     </div>
   </section>
 
-  <section id="forms">
+  <section id="forms" hidden={page !== 'forms'}>
+    <h1>Forms</h1>
     <h2>Input &amp; select</h2>
     <div class="grid3">
       <Input label="Label" placeholder="Placeholder" />
@@ -203,7 +251,8 @@
     </div>
   </section>
 
-  <section id="nav">
+  <section id="nav" hidden={page !== 'nav'}>
+    <h1>Navigation</h1>
     <h2>Sidebar</h2>
     <div class="row top">
       <div class="sidebar-frame">
@@ -239,7 +288,8 @@
     </div>
   </section>
 
-  <section id="collections">
+  <section id="collections" hidden={page !== 'collections'}>
+    <h1>Collections</h1>
     <h2>Summary tiles</h2>
     <SummaryRow label="Run summary">
       <SummaryTile value={11} label="Agents working" onclick={() => {}} />
@@ -257,7 +307,8 @@
     </div>
   </section>
 
-  <section id="detail">
+  <section id="detail" hidden={page !== 'detail'}>
+    <h1>Detail &amp; chat</h1>
     <h2>Detail app bar</h2>
     <div class="panel pad"><DetailAppBar parent={{ label: 'Runs', href: '#collections', icon: 'play' }} title="UX session 1" onexpand={() => {}} onpanel={() => {}} /></div>
     <h2>Chat</h2>
@@ -278,6 +329,7 @@
       </Composer>
     </div>
   </section>
+  </main>
 </div>
 
 <GlobalSearchDialog bind:open={searchOpen} sections={[
@@ -294,14 +346,30 @@
 ]} />
 
 <style>
-  .page { max-width: 1240px; margin: 0 auto; padding: 48px 32px 120px; }
-  .top { display: flex; justify-content: space-between; align-items: flex-start; gap: 24px; }
+  .shell { display: grid; grid-template-columns: 240px minmax(0, 1fr); min-height: 100vh; }
+  .side { position: sticky; top: 0; height: 100vh; overflow-y: auto; display: flex; flex-direction: column; gap: 24px; align-items: flex-start;
+    padding: 32px 16px; border-right: 1px solid var(--oai-color-border); background: var(--oai-color-canvas); }
+  .brand { padding: 0 12px; font-weight: var(--oai-font-weight-semibold); color: var(--oai-color-fg); text-decoration: none; }
+  .side nav { align-self: stretch; flex: 1; }
+  .side ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px; }
+  .side a:not(.brand) { display: block; padding: 6px 12px; border-radius: 8px; color: var(--oai-color-fg-alt); font-size: var(--oai-font-size-sm); text-decoration: none; }
+  .side a:not(.brand):hover { background: var(--oai-color-tile-hover); color: var(--oai-color-fg); }
+  .side a[aria-current='page'] { background: var(--oai-color-selected); color: var(--oai-color-fg); font-weight: var(--oai-font-weight-medium); }
+  .side .parts { margin: 2px 0 6px 12px; padding-left: 8px; border-left: 1px solid var(--oai-color-border); }
+  .side .parts a[aria-current='location'] { color: var(--oai-color-fg); }
+  .page { min-width: 0; max-width: 1240px; padding: 40px 40px 120px; }
+  [hidden] { display: none !important; }
+  .page > section { padding-top: 0; }
+  @media (max-width: 800px) {
+    .shell { grid-template-columns: minmax(0, 1fr); }
+    .side { position: static; height: auto; border-right: 0; border-bottom: 1px solid var(--oai-color-border); padding: 16px; gap: 12px; }
+    .side > nav > ul { flex-direction: row; flex-wrap: wrap; }
+    .page { padding: 24px 16px 80px; }
+  }
   h1 { margin: 0; font-size: var(--oai-font-size-4xl); line-height: var(--oai-font-line-height-4xl); font-weight: var(--oai-font-weight-bold); }
   .lede { margin: 8px 0 0; max-width: 720px; color: var(--oai-color-fg-alt); }
-  .toc { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 24px 0 8px; padding: 12px 0; border-bottom: 1px solid var(--oai-color-border); position: sticky; top: 0; background: var(--oai-color-canvas); z-index: 1; }
-  .toc a { color: var(--oai-color-fg-alt); font-size: var(--oai-font-size-sm); text-decoration: none; }
-  .toc a:hover { color: var(--oai-color-fg); }
-  section { padding-top: 24px; scroll-margin-top: 56px; }
+  section { padding-top: 24px; scroll-margin-top: 16px; }
+  section > h1 + h2, #basics > .lede + section > h2:first-child { margin-top: 16px; }
   h2 { margin: 32px 0 12px; font-size: var(--oai-font-size-xl); line-height: var(--oai-font-line-height-xl); font-weight: var(--oai-font-weight-semibold); }
   h3 { margin: 6px 0 4px; font-size: var(--oai-font-size-base); }
   .note { margin: -4px 0 16px; color: var(--oai-color-fg-alt); font-size: var(--oai-font-size-sm); }

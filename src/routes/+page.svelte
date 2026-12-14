@@ -69,6 +69,19 @@
     { title: 'Pairing', points: ['Beside a name the avatar is a visual aid; the name carries the meaning.', 'On its own, show the full name in a tooltip or popover.', 'Use Meta with the person icon, not an Avatar, for a compact "Started by" in table cells.'] },
     { title: 'Agents', points: ['Avatars are for people. Agents are shown with the agent badge and agent colors (Keel K2).'] }
   ];
+  const dateFormats = [
+    { use: 'Recent', example: 'Just now · 12 min ago · 1 hr ago · 3 days ago', when: 'Under 7 days. Lists, rows, chat.' },
+    { use: 'Date', example: 'Nov 23, 2026', when: '7 days or older. The default for anything shown in the product.' },
+    { use: 'Short date', example: 'Nov 23', when: 'Tight spaces, and only for the current year (popovers, compact meta).' },
+    { use: 'Date and time', example: 'Nov 23, 2026, 2:50 PM', when: 'Hover on a Timestamp, audit trails, run and step details.' },
+    { use: 'Written in full', example: 'November 23, 2026', when: 'Sentences, documents, emails and exports read by people.' },
+    { use: 'Range', example: 'Nov 23 – 25, 2026 · Nov 23 – Dec 2, 2026', when: 'Spans of days. Use an en dash with spaces; repeat only what changes.' }
+  ];
+  const dateGuides = [
+    { title: 'Never', points: ['11/23/2026, 23/11/2026 or 2026-11-23 in anything a person reads.', 'ISO dates belong only in machine-readable places, such as the datetime attribute of <time>.'] },
+    { title: 'Time', points: ['12-hour clock with AM or PM: 2:50 PM, 9:05 AM.', 'No leading zero on the hour; always two digits for minutes.', 'Show the time zone (2:50 PM CST) only when people in different zones need to coordinate.'] },
+    { title: 'Behavior', points: ['Always render dates in a <time datetime> element.', 'A relative time always offers the full date and time on hover or focus.', 'Order: month, day, year, with a comma after the day.'] }
+  ];
   const typeScale = ['6xl', '5xl', '4xl', '3xl', '2xl', 'xl', 'lg', 'base', 'sm', 'xs'];
 
   let dark = $state(false);
@@ -321,8 +334,19 @@
       {#each ['neutral', 'warning', 'info', 'success', 'danger', 'purple'] as const as t}<Meta tone={t} icon="message-circle">{t}</Meta>{/each}
     </div>
     <h2 id="timestamp">Timestamp</h2>
+    <p class="note"><strong>Rule: the month is always a 3-letter abbreviation (Nov) or written in full (November), never a number.</strong> 03/04/2026 is March 4 in the US and 3 April in most other countries; Mar 4, 2026 means the same thing to everyone.</p>
     <div class="row wrap">
       <Timestamp date={ago(0)} /><Timestamp date={ago(59)} /><Timestamp date={ago(60 * 23)} /><Timestamp date={ago(60 * 24 * 6)} /><Timestamp date="2026-11-23T14:50:00" />
+    </div>
+    <p class="note">The Timestamp component picks the format for you: relative under 7 days, the date after that, and the full date and time on hover. It updates every minute.</p>
+    <div class="card date-formats">
+      <div class="df-head">Use</div><div class="df-head">Format</div><div class="df-head">When</div>
+      {#each dateFormats as f}
+        <div>{f.use}</div><div><code>{f.example}</code></div><div class="df-when">{f.when}</div>
+      {/each}
+    </div>
+    <div class="guides">
+      {#each dateGuides as g}<div class="card"><h3>{g.title}</h3><ul>{#each g.points as pt}<li>{pt}</li>{/each}</ul></div>{/each}
     </div>
   </section>
 
@@ -545,6 +569,10 @@
   .guides ul { margin: 0; padding-left: 18px; color: var(--oai-color-fg-alt); font-size: var(--oai-font-size-sm); }
   .guides li + li { margin-top: 6px; }
   @media (max-width: 800px) { .usage { grid-template-columns: minmax(0, 1fr); } }
+  .date-formats { display: grid; grid-template-columns: max-content max-content minmax(0, 1fr); gap: 10px 24px; align-items: baseline; margin: 8px 0 16px; font-size: var(--oai-font-size-sm); }
+  .df-head { font-weight: var(--oai-font-weight-semibold); padding-bottom: 4px; border-bottom: 1px solid var(--oai-color-border); }
+  .df-when { color: var(--oai-color-fg-alt); }
+  @media (max-width: 800px) { .date-formats { grid-template-columns: minmax(0, 1fr); } .df-head { display: none; } }
   .radius, .shadow { width: 140px; height: 80px; display: flex; align-items: flex-end; padding: 10px; background: var(--oai-color-bg); border: 1px solid var(--oai-color-border-soft); }
   .shadow { border-radius: var(--oai-radius-small); border-color: transparent; }
   .icons { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 8px; color: var(--oai-color-fg-alt); }

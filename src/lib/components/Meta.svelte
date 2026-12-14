@@ -1,7 +1,7 @@
 <!--
   Meta — Figma: Meta (263:2538).
   "Secondary info (type, actor, count, version, assignee). Leading icon slot and Label text.
-  Tone sets colour; status itself uses Status badge."
+  Tone sets color; status itself uses Status badge."
 -->
 <script lang="ts">
   import type { Snippet } from 'svelte';

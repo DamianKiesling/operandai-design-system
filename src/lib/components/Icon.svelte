@@ -1,6 +1,6 @@
 <!--
   Icon. Paths come from the Icons frame on the CRAFT Design System page.
-  Inherits colour from text (currentColor). Decorative by default; pass `label` to give it an accessible name.
+  Inherits color from text (currentColor). Decorative by default; pass `label` to give it an accessible name.
 -->
 <script lang="ts">
   import { icons, type IconName } from '../icons/icons.js';

@@ -1,6 +1,6 @@
 <!--
   Select — Figma: Select (105:933). Native <select> styled to the 48px field with a caret.
-  States: hover, focus, disabled. Placeholder shows in placeholder colour until a value is picked.
+  States: hover, focus, disabled. Placeholder shows in placeholder color until a value is picked.
 -->
 <script lang="ts">
   import type { HTMLSelectAttributes } from 'svelte/elements';

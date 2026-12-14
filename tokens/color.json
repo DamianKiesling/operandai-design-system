@@ -1,5 +1,5 @@
 {
-  "$description": "Colour tokens. Mirrors the Figma collection \"Bits UI · HIOps\" (CRAFT file) one-to-one; Figma code syntax is set to these same var(--oai-…) names. $value is the Light mode; $extensions.mode.dark is the Dark mode.",
+  "$description": "Color tokens. Mirrors the Figma collection \"Bits UI · HIOps\" (CRAFT file) one-to-one; Figma code syntax is set to these same var(--oai-…) names. $value is the Light mode; $extensions.mode.dark is the Dark mode.",
   "color": {
     "$type": "color",
     "bg": {
@@ -370,7 +370,7 @@
   },
   "status": {
     "$type": "color",
-    "$description": "Status colours. One meaning each (see keel K3).",
+    "$description": "Status colors. One meaning each (see keel K3).",
     "info-bg": {
       "$value": "#e0f2fe",
       "$description": "Being worked on: Running, Claimed, active step.",
@@ -379,7 +379,7 @@
           "dark": "#0c2a3f"
         },
         "keel": [
-          "K3-status-colour"
+          "K3-status-color"
         ]
       }
     },
@@ -390,7 +390,7 @@
           "dark": "#38bdf8"
         },
         "keel": [
-          "K3-status-colour"
+          "K3-status-color"
         ]
       }
     },
@@ -402,7 +402,7 @@
           "dark": "#3a2410"
         },
         "keel": [
-          "K3-status-colour"
+          "K3-status-color"
         ]
       }
     },
@@ -413,7 +413,7 @@
           "dark": "#fb923c"
         },
         "keel": [
-          "K3-status-colour"
+          "K3-status-color"
         ]
       },
       "$description": "A person is needed. Amber (was #c2410c orange), matched to the Waiting on a person status dot."
@@ -427,19 +427,19 @@
         },
         "darkProvisional": true,
         "keel": [
-          "K3-status-colour"
+          "K3-status-color"
         ]
       }
     },
     "danger-bg": {
       "$value": "#ffe4e6",
-      "$description": "Stopped by a problem: Failed, Paused · action required.",
+      "$description": "Stopped by a problem: Failed, Stopped, needs a person, Abandoned.",
       "$extensions": {
         "mode": {
           "dark": "#3b111c"
         },
         "keel": [
-          "K3-status-colour"
+          "K3-status-color"
         ]
       }
     },
@@ -450,7 +450,7 @@
           "dark": "#fb7185"
         },
         "keel": [
-          "K3-status-colour"
+          "K3-status-color"
         ]
       }
     },
@@ -462,7 +462,7 @@
           "dark": "#0f2e1f"
         },
         "keel": [
-          "K3-status-colour"
+          "K3-status-color"
         ]
       }
     },
@@ -473,7 +473,7 @@
           "dark": "#4ade80"
         },
         "keel": [
-          "K3-status-colour"
+          "K3-status-color"
         ]
       }
     },

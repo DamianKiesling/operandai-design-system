@@ -87,8 +87,8 @@ The App shell frames on the page (Collection · Runs, Collection · Process Cata
 
 ## Open items to settle in Figma
 
-- **Dark values marked provisional.** The colours that used to be hand-typed on components are now real variables in Figma and in `color.json`: agent, sidebar, selected/hover fills, Composer sheet, eyebrow, and `status/warning-subtle`. Figma never had dark values for them, so the ones flagged `darkProvisional` are first guesses based on the nearest existing dark tokens. Confirm them when dark mode gets real attention.
-- **Warning is amber.** `status/warning-fg` is now `#af6300`, the colour of the Waiting on a person dot (it was `#c2410c`). Its dark value, `#fb923c`, is unchanged.
+- **Dark values marked provisional.** The colors that used to be hand-typed on components are now real variables in Figma and in `color.json`: agent, sidebar, selected/hover fills, Composer sheet, eyebrow, and `status/warning-subtle`. Figma never had dark values for them, so the ones flagged `darkProvisional` are first guesses based on the nearest existing dark tokens. Confirm them when dark mode gets real attention.
+- **Warning is amber.** `status/warning-fg` is now `#af6300`, the color of the Waiting on a person dot (it was `#c2410c`). Its dark value, `#fb923c`, is unchanged.
 - **Spacing.** There are no spacing variables in Figma. Components use the Tailwind 4px scale directly.
 - **Small inconsistencies, copied from Figma as they are.** Destructive Small is 40px tall, while the other small buttons are 36px; code uses 36px. Destructive and default Secondary buttons have a `border-strong` outline. Small Secondary buttons use `border-soft`.
 - **Logo.** There is no Operandai logo in the system. The Sidebar shows a plain `LOGO` placeholder until brand is settled (Keel K6).

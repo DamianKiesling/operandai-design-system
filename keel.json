@@ -16,14 +16,14 @@
       "statement": "Background surfaces hold information and context. White card surfaces are where a person takes action. Aqua/green highlights are what the agent surfaces as important to you."
     },
     {
-      "id": "K3-status-colour",
-      "title": "Status colour has one meaning",
-      "statement": "Blue means being worked on (Running, Claimed). Orange means a person is needed (Waiting, Unclaimed). Red means stopped by a problem. Green means finished or available. Grey means no longer relevant. Pick the status and the colour comes with it."
+      "id": "K3-status-color",
+      "title": "Status color has one meaning",
+      "statement": "Blue means being worked on (Running, Claimed). Orange means a person is needed (Waiting, Unclaimed). Red means stopped by a problem. Green means finished or available. Grey means no longer relevant. Pick the status and the color comes with it."
     },
     {
-      "id": "K4-not-colour-alone",
-      "title": "Never colour alone",
-      "statement": "Status is shown by shape and words as well as colour (WCAG 1.4.1). A status dot always has an accessible name and popover text."
+      "id": "K4-not-color-alone",
+      "title": "Never color alone",
+      "statement": "Status is shown by shape and words as well as color (WCAG 1.4.1). A status dot always has an accessible name and popover text."
     },
     {
       "id": "K5-lead-the-next-step",
@@ -33,7 +33,7 @@
     {
       "id": "K6-neutral-foundation",
       "title": "Neutral foundation, brand later",
-      "statement": "The foundation is neutral and pulled from the live HIOps stylesheet (Tailwind defaults). Brand direction from the pitch deck is not locked in yet, so no brand colour or logo is baked into the system."
+      "statement": "The foundation is neutral and pulled from the live HIOps stylesheet (Tailwind defaults). Brand direction from the pitch deck is not locked in yet, so no brand color or logo is baked into the system."
     }
   ]
 }

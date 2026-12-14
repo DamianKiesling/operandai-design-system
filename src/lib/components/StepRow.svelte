@@ -1,6 +1,6 @@
 <!--
   Step row — Figma: Step row (73:101). One step in a run.
-  State: done | active | waiting | failed | pending. The glyph changes with the state as well as the colour (Keel K4).
+  State: done | active | waiting | failed | pending. The glyph changes with the state as well as the color (Keel K4).
 -->
 <script lang="ts">
   type State = 'done' | 'active' | 'waiting' | 'failed' | 'pending';

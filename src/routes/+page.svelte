@@ -11,10 +11,27 @@
 
   type Tok = { type?: string; light: string; dark?: string; description?: string; keel?: string[]; darkProvisional?: boolean };
   const all = tokens as Record<string, Tok>;
-  const groups = [
-    { title: 'Colour', prefix: 'color-', note: 'Figma collection "Bits UI · HIOps".' },
-    { title: 'Status', prefix: 'status-', note: 'One meaning per colour (Keel K3).' }
-  ];
+  // Color tokens grouped by what they are used for, lightest to darkest within each group.
+  const colorGroups = [
+    { title: 'Surfaces', names: ['canvas', 'bg', 'muted', 'track'] },
+    { title: 'Text', names: ['fg', 'fg-alt', 'fg-subtle', 'muted-fg', 'placeholder', 'eyebrow', 'primary', 'primary-fg', 'on-dark'] },
+    { title: 'Borders', names: ['border', 'border-soft', 'border-ghost', 'border-strong', 'input-border', 'input-border-hover', 'border-on-dark', 'fg-inverse-border'] },
+    { title: 'Interaction states', names: ['muted-hover', 'hover-subtle', 'tile-hover', 'selected'] },
+    { title: 'Actions', names: ['destructive', 'destructive-hover'] },
+    { title: 'Agent', names: ['agent-bg', 'agent-fg', 'agent-accent'] },
+    { title: 'Sidebar', names: ['sidebar-bg', 'sidebar-hover', 'sidebar-active', 'sidebar-search-bg', 'sidebar-search-border', 'sidebar-muted-fg'] },
+    { title: 'Composer', names: ['sheet-border', 'option-number-bg'] }
+  ].map((g) => ({ ...g, names: g.names.map((n) => 'color-' + n) }));
+  const statusGroup = {
+    title: 'Status',
+    note: 'One meaning per color (Keel K3). Purple is a meta tone, not a status.',
+    names: ['info-bg', 'info-fg', 'warning-subtle', 'warning-bg', 'warning-fg', 'danger-bg', 'danger-fg', 'success-bg', 'success-fg', 'purple-bg', 'purple-fg'].map((n) => 'status-' + n)
+  };
+  // Any color token not placed above still shows, under Other, so nothing goes missing.
+  const placed = new Set([...colorGroups, statusGroup].flatMap((g) => g.names));
+  const unplaced = Object.keys(all).filter((n) => all[n].type === 'color' && !placed.has(n));
+  const swatchGroups = [...colorGroups, ...(unplaced.length ? [{ title: 'Other', names: unplaced }] : []), statusGroup]
+    .map((g) => ({ ...g, names: g.names.filter((n) => all[n]) }));
   const typeScale = ['6xl', '5xl', '4xl', '3xl', '2xl', 'xl', 'lg', 'base', 'sm', 'xs'];
 
   let dark = $state(false);
@@ -30,7 +47,7 @@
   // Left-nav pages. Each shows on its own; Basics also lists its parts.
   const pages = [
     { id: 'basics', label: 'Basics', parts: [
-      { id: 'keel', label: 'Keel' }, { id: 'colour', label: 'Colour' }, { id: 'type', label: 'Typography' },
+      { id: 'keel', label: 'Keel' }, { id: 'color', label: 'Color' }, { id: 'type', label: 'Typography' },
       { id: 'radius', label: 'Radius & shadow' }, { id: 'icons', label: 'Icons' }
     ] },
     { id: 'actions', label: 'Actions', parts: [] },
@@ -98,12 +115,14 @@
     </div>
   </section>
 
-  <section id="colour">
-    {#each groups as g}
-      <h2>{g.title}</h2>
-      <p class="note">{g.note}</p>
+  <section id="color">
+    <h2>Color</h2>
+    <p class="note">Figma collection "Bits UI · HIOps", grouped by usage.</p>
+    {#each swatchGroups as g}
+      <h3 class="swatch-group">{g.title}</h3>
+      {#if 'note' in g}<p class="note">{g.note}</p>{/if}
       <div class="swatches">
-        {#each Object.entries(all).filter(([n, t]) => n.startsWith(g.prefix) && t.type === 'color') as [name, t]}
+        {#each g.names.map((n) => [n, all[n]] as const) as [name, t]}
           <div class="swatch">
             <div class="chip" style:background="var(--oai-{name})"></div>
             <div class="meta">
@@ -143,7 +162,7 @@
 
   <section id="icons">
     <h2>Icons</h2>
-    <p class="note">From the Icons frame. They take the text colour. Logo marks are left out on purpose.</p>
+    <p class="note">From the Icons frame. They take the text color. Logo marks are left out on purpose.</p>
     <div class="icons">
       {#each Object.keys(icons) as name}<div class="icon"><Icon name={name as IconName} /><code>{name}</code></div>{/each}
     </div>
@@ -363,6 +382,7 @@
   .side .parts a[aria-current='location'] { color: var(--oai-color-fg); }
   .page { min-width: 0; max-width: 1240px; padding: 40px 40px 120px; }
   [hidden] { display: none !important; }
+  .swatch-group { margin: 28px 0 10px; font-size: var(--oai-font-size-lg); font-weight: var(--oai-font-weight-semibold); }
   .theme-toggle { display: flex; align-items: center; gap: 8px; padding: 0 12px; font-size: var(--oai-font-size-sm); color: var(--oai-color-fg-alt); }
   .theme-toggle .on { color: var(--oai-color-fg); font-weight: var(--oai-font-weight-medium); }
   .switch { position: relative; width: 36px; height: 20px; padding: 0; border: 0; border-radius: 999px; cursor: pointer;

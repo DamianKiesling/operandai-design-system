@@ -79,7 +79,7 @@
       { id: 'button', label: 'Button' }, { id: 'icon-button', label: 'Icon button' }
     ] },
     { id: 'status', label: 'Status', parts: [
-      { id: 'badge', label: 'Badge' }, { id: 'status-badge', label: 'Status badge' }, { id: 'status-dot', label: 'Status dot' }, { id: 'meta', label: 'Meta' }, { id: 'avatar-timestamp', label: 'Avatar & timestamp' }
+      { id: 'avatar', label: 'Avatar' }, { id: 'badge', label: 'Badge' }, { id: 'status-badge', label: 'Status badge' }, { id: 'status-dot', label: 'Status dot' }, { id: 'meta', label: 'Meta' }, { id: 'timestamp', label: 'Timestamp' }
     ] },
     { id: 'forms', label: 'Forms', parts: [
       { id: 'input-select', label: 'Input & select' }, { id: 'collection-search', label: 'Collection search' }, { id: 'filter-chips', label: 'Filter chips' }, { id: 'label-value', label: 'Label value' }, { id: 'role-assignment-row', label: 'Role assignment row' }
@@ -263,6 +263,10 @@
 
   <section id="status" hidden={page !== 'status'}>
     <h1>Status</h1>
+    <h2 id="avatar">Avatar</h2>
+    <div class="row wrap">
+      <Avatar name="Ted Unruh" size={48} /><Avatar name="Ted Unruh" /><Avatar name="Ted Unruh" type="image" size={48} /><Avatar name="Ted Unruh" type="image" /><Avatar name="You" type="icon" />
+    </div>
     <h2 id="badge">Badge</h2>
     <p class="note">Status only. For type, actor, counts, versions or assignee use Meta.</p>
     <div class="row wrap">
@@ -294,9 +298,8 @@
     <div class="row wrap">
       {#each ['neutral', 'warning', 'info', 'success', 'danger', 'purple'] as const as t}<Meta tone={t} icon="message-circle">{t}</Meta>{/each}
     </div>
-    <h2 id="avatar-timestamp">Avatar &amp; timestamp</h2>
-    <div class="row">
-      <Avatar name="Ted Unruh" size={48} /><Avatar name="Ted Unruh" /><Avatar name="Ted Unruh" type="image" size={48} /><Avatar name="Ted Unruh" type="image" /><Avatar name="You" type="icon" />
+    <h2 id="timestamp">Timestamp</h2>
+    <div class="row wrap">
       <Timestamp date={ago(0)} /><Timestamp date={ago(59)} /><Timestamp date={ago(60 * 23)} /><Timestamp date={ago(60 * 24 * 6)} /><Timestamp date="2026-11-23T14:50:00" />
     </div>
   </section>

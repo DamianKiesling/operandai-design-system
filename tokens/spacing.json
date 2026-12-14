@@ -1,0 +1,28 @@
+{
+  "$description": "Spacing for padding, margin and gap. Figma has no spacing variables yet, so these are taken from what the components already use. The scale is the subset of the Tailwind 4px scale in use; names are the size in px (space-16 = 16px = Tailwind p-4). The defaults name the common jobs, so a new component can pick by purpose.",
+  "space": {
+    "$type": "dimension",
+    "2": { "$value": "2px", "$description": "Tailwind 0.5. Hairline gaps: title above description, items in a nav section." },
+    "4": { "$value": "4px", "$description": "Tailwind 1. Tight stacks: text in a card body, sidebar views, option list." },
+    "6": { "$value": "6px", "$description": "Tailwind 1.5. Label above a field, small chip vertical padding, compact rows." },
+    "8": { "$value": "8px", "$description": "Tailwind 2. Icon beside a label, chips in a set, toolbar items." },
+    "10": { "$value": "10px", "$description": "Tailwind 2.5. Icon inside an input, step row vertical padding." },
+    "12": { "$value": "12px", "$description": "Tailwind 3. Popover and nav item padding, step row gap." },
+    "16": { "$value": "16px", "$description": "Tailwind 4. Control horizontal padding, gap between a label and its value." },
+    "20": { "$value": "20px", "$description": "Tailwind 5. Default button horizontal padding, summary tile padding." },
+    "24": { "$value": "24px", "$description": "Tailwind 6. Card padding, row horizontal padding, gap between groups." },
+    "32": { "$value": "32px", "$description": "Tailwind 8. Sidebar and app bar vertical padding, wide gaps." },
+    "36": { "$value": "36px", "$description": "Tailwind 9. Gap between table columns." },
+    "48": { "$value": "48px", "$description": "Tailwind 12. Gap between page sections." },
+    "inset-control": { "$value": "16px", "$description": "Default: horizontal padding inside inputs, selects, small buttons and filter chips." },
+    "inset-button": { "$value": "20px", "$description": "Default: horizontal padding inside a default-size button." },
+    "inset-popover": { "$value": "12px", "$description": "Default: padding inside popovers, nav items and option rows." },
+    "inset-card": { "$value": "24px", "$description": "Default: padding inside cards; horizontal padding of table and run rows." },
+    "gap-stack": { "$value": "4px", "$description": "Default: gap between stacked lines of text (title, description, meta)." },
+    "gap-inline": { "$value": "8px", "$description": "Default: gap between an icon and its label, or items in a row of chips or buttons." },
+    "gap-group": { "$value": "16px", "$description": "Default: gap between related controls, or a label and its value." },
+    "gap-section": { "$value": "24px", "$description": "Default: gap between groups inside a view (summary tiles, sidebar sections)." },
+    "gap-columns": { "$value": "36px", "$description": "Default: gap between table columns (Table header, Run row)." },
+    "page": { "$value": "32px", "$description": "Default: outer padding of a view (sidebar top and bottom, Detail app bar)." }
+  }
+}

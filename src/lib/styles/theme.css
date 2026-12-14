@@ -62,6 +62,28 @@
   --radius-oai-small: var(--oai-radius-small);
   --radius-oai-card: var(--oai-radius-card);
   --radius-oai-full: var(--oai-radius-full);
+  --spacing-oai-2: var(--oai-space-2);
+  --spacing-oai-4: var(--oai-space-4);
+  --spacing-oai-6: var(--oai-space-6);
+  --spacing-oai-8: var(--oai-space-8);
+  --spacing-oai-10: var(--oai-space-10);
+  --spacing-oai-12: var(--oai-space-12);
+  --spacing-oai-16: var(--oai-space-16);
+  --spacing-oai-20: var(--oai-space-20);
+  --spacing-oai-24: var(--oai-space-24);
+  --spacing-oai-32: var(--oai-space-32);
+  --spacing-oai-36: var(--oai-space-36);
+  --spacing-oai-48: var(--oai-space-48);
+  --spacing-oai-inset-control: var(--oai-space-inset-control);
+  --spacing-oai-inset-button: var(--oai-space-inset-button);
+  --spacing-oai-inset-popover: var(--oai-space-inset-popover);
+  --spacing-oai-inset-card: var(--oai-space-inset-card);
+  --spacing-oai-gap-stack: var(--oai-space-gap-stack);
+  --spacing-oai-gap-inline: var(--oai-space-gap-inline);
+  --spacing-oai-gap-group: var(--oai-space-gap-group);
+  --spacing-oai-gap-section: var(--oai-space-gap-section);
+  --spacing-oai-gap-columns: var(--oai-space-gap-columns);
+  --spacing-oai-page: var(--oai-space-page);
   --font-oai-sans: var(--oai-font-family-sans);
   --font-oai-mono: var(--oai-font-family-mono);
 }

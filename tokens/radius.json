@@ -1,5 +1,5 @@
 {
-  "$description": "Corner radius. Mirrors the radius variables in \"Bits UI · HIOps\". Spacing has no tokens in Figma: components use the Tailwind 4px scale (2, 4, 6, 8, 10, 12, 16, 20, 24, 32).",
+  "$description": "Corner radius. Mirrors the radius variables in \"Bits UI · HIOps\". Spacing lives in spacing.json.",
   "radius": {
     "$type": "dimension",
     "input": { "$value": "9px", "$description": "Buttons, icon buttons, inputs, selects, nav items, global search." },

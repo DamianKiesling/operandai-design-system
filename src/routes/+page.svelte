@@ -32,6 +32,9 @@
   const unplaced = Object.keys(all).filter((n) => all[n].type === 'color' && !placed.has(n));
   const swatchGroups = [...colorGroups, ...(unplaced.length ? [{ title: 'Other', names: unplaced }] : []), statusGroup]
     .map((g) => ({ ...g, names: g.names.filter((n) => all[n]) }));
+  const spaceTokens = Object.entries(all).filter(([n]) => n.startsWith('space-'));
+  const spaceScale = spaceTokens.filter(([n]) => /^space-\d+$/.test(n));
+  const spaceDefaults = spaceTokens.filter(([n]) => !/^space-\d+$/.test(n));
   const typeScale = ['6xl', '5xl', '4xl', '3xl', '2xl', 'xl', 'lg', 'base', 'sm', 'xs'];
 
   let dark = $state(false);
@@ -47,7 +50,7 @@
   // Left-nav pages. Each shows on its own; Basics also lists its parts.
   const pages = [
     { id: 'basics', label: 'Basics', parts: [
-      { id: 'keel', label: 'Keel' }, { id: 'color', label: 'Color' }, { id: 'type', label: 'Typography' },
+      { id: 'keel', label: 'Keel' }, { id: 'color', label: 'Color' }, { id: 'type', label: 'Typography' }, { id: 'spacing', label: 'Spacing' },
       { id: 'radius', label: 'Radius & shadow' }, { id: 'icons', label: 'Icons' }
     ] },
     { id: 'actions', label: 'Actions', parts: [
@@ -159,6 +162,27 @@
     {/each}
     <div class="type-row"><code>weights</code><span></span>
       <span class="sample">{#each ['normal', 'medium', 'semibold', 'bold'] as w}<span style:font-weight="var(--oai-font-weight-{w})" style="margin-right:24px">{w}</span>{/each}</span>
+    </div>
+  </section>
+
+  <section id="spacing">
+    <h2>Spacing</h2>
+    <p class="note">Padding, margin and gap. Taken from what the components use; Figma has no spacing variables yet. Names are the size in px.</p>
+    <h3 class="swatch-group">Scale</h3>
+    <div class="space-scale">
+      {#each spaceScale as [name, t]}
+        <code>--oai-{name}</code>
+        <span class="space-bar" style:width="var(--oai-{name})"></span>
+        <span class="mono">{t.light} · {t.description?.split('. ')[0]}</span>
+      {/each}
+    </div>
+    <h3 class="swatch-group">Defaults</h3>
+    <p class="note">Pick by job. Each one is a step on the scale.</p>
+    <div class="space-defaults">
+      {#each spaceDefaults as [name, t]}
+        <div class="space-demo"><span class="space-box" style:padding="var(--oai-{name})"><span></span></span></div>
+        <div class="meta"><code>--oai-{name}</code><span class="mono">{t.light}</span><span class="desc">{(t.description ?? '').replace(/^Default: (.)/, (_, c) => c.toUpperCase())}</span></div>
+      {/each}
     </div>
   </section>
 
@@ -443,6 +467,14 @@
   .swatch .desc { font-size: var(--oai-font-size-xs); color: var(--oai-color-fg-alt); }
   .type-row { display: grid; grid-template-columns: 120px 120px 1fr; align-items: baseline; gap: 16px; padding: 8px 0; border-bottom: 1px solid var(--oai-color-border); }
   .sample { white-space: nowrap; overflow: hidden; }
+  .space-scale { display: grid; grid-template-columns: max-content 48px 1fr; gap: 10px 16px; align-items: center; }
+  .space-bar { display: block; height: 16px; background: var(--oai-color-agent-accent); border-radius: 2px; }
+  .space-defaults { display: grid; grid-template-columns: 112px 1fr; gap: 12px 16px; align-items: center; }
+  .space-demo { display: flex; }
+  .space-box { display: inline-flex; background: var(--oai-color-agent-bg); border: 1px dashed var(--oai-color-agent-accent); border-radius: 4px; }
+  .space-box > span { width: 24px; height: 16px; background: var(--oai-color-bg); border: 1px solid var(--oai-color-border-soft); border-radius: 2px; }
+  .space-defaults .meta { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: baseline; }
+  .space-defaults .desc { flex-basis: 100%; color: var(--oai-color-fg-alt); font-size: var(--oai-font-size-sm); }
   .radius, .shadow { width: 140px; height: 80px; display: flex; align-items: flex-end; padding: 10px; background: var(--oai-color-bg); border: 1px solid var(--oai-color-border-soft); }
   .shadow { border-radius: var(--oai-radius-small); border-color: transparent; }
   .icons { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 8px; color: var(--oai-color-fg-alt); }

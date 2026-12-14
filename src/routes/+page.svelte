@@ -50,12 +50,24 @@
       { id: 'keel', label: 'Keel' }, { id: 'color', label: 'Color' }, { id: 'type', label: 'Typography' },
       { id: 'radius', label: 'Radius & shadow' }, { id: 'icons', label: 'Icons' }
     ] },
-    { id: 'actions', label: 'Actions', parts: [] },
-    { id: 'status', label: 'Status', parts: [] },
-    { id: 'forms', label: 'Forms', parts: [] },
-    { id: 'nav', label: 'Navigation', parts: [] },
-    { id: 'collections', label: 'Collections', parts: [] },
-    { id: 'detail', label: 'Detail & chat', parts: [] }
+    { id: 'actions', label: 'Actions', parts: [
+      { id: 'button', label: 'Button' }, { id: 'icon-button', label: 'Icon button' }
+    ] },
+    { id: 'status', label: 'Status', parts: [
+      { id: 'badge', label: 'Badge' }, { id: 'status-badge', label: 'Status badge' }, { id: 'status-dot', label: 'Status dot' }, { id: 'meta', label: 'Meta' }, { id: 'step-row', label: 'Step row' }, { id: 'avatar-timestamp', label: 'Avatar & timestamp' }
+    ] },
+    { id: 'forms', label: 'Forms', parts: [
+      { id: 'input-select', label: 'Input & select' }, { id: 'collection-search', label: 'Collection search' }, { id: 'filter-chips', label: 'Filter chips' }, { id: 'label-value', label: 'Label value' }, { id: 'role-assignment-row', label: 'Role assignment row' }
+    ] },
+    { id: 'nav', label: 'Navigation', parts: [
+      { id: 'sidebar', label: 'Sidebar' }
+    ] },
+    { id: 'collections', label: 'Collections', parts: [
+      { id: 'summary-tiles', label: 'Summary tiles' }, { id: 'run-list', label: 'Run list' }, { id: 'process-card', label: 'Process card' }
+    ] },
+    { id: 'detail', label: 'Detail & chat', parts: [
+      { id: 'detail-app-bar', label: 'Detail app bar' }, { id: 'chat', label: 'Chat' }
+    ] }
   ];
   const pageOf = (id: string) => pages.find((p) => p.id === id || p.parts.some((s) => s.id === id))?.id ?? 'basics';
   let page = $state('basics');
@@ -172,14 +184,14 @@
 
   <section id="actions" hidden={page !== 'actions'}>
     <h1>Actions</h1>
-    <h2>Button</h2>
+    <h2 id="button">Button</h2>
     {#each ['primary', 'secondary', 'destructive', 'ghost'] as const as v}
       <div class="row">
         <Button variant={v}>Button</Button><Button variant={v} loading>Loading</Button><Button variant={v} disabled>Button</Button>
         <Button variant={v} size="small">Button</Button><Button variant={v} size="small" loading>Loading</Button><Button variant={v} size="small" disabled>Button</Button>
       </div>
     {/each}
-    <h2>Icon button</h2>
+    <h2 id="icon-button">Icon button</h2>
     {#each ['outline', 'dark', 'ghost'] as const as v}
       <div class="row">
         <IconButton variant={v} icon="plus" label="Add" /><IconButton variant={v} shape="circle" icon="plus" label="Add" />
@@ -190,7 +202,7 @@
 
   <section id="status" hidden={page !== 'status'}>
     <h1>Status</h1>
-    <h2>Badge</h2>
+    <h2 id="badge">Badge</h2>
     <p class="note">Status only. For type, actor, counts, versions or assignee use Meta.</p>
     <div class="row wrap">
       {#each ['neutral', 'outline', 'dark', 'success', 'warning', 'danger', 'info', 'agent'] as const as t}<Badge tone={t}>{t}</Badge>{/each}
@@ -198,7 +210,7 @@
     <div class="row wrap">
       {#each ['neutral', 'outline', 'dark', 'success', 'warning', 'danger', 'info', 'agent'] as const as t}<Badge tone={t} size="large">{t}</Badge>{/each}
     </div>
-    <h2>Status badge</h2>
+    <h2 id="status-badge">Status badge</h2>
     <p class="note">What each run status means. In progress runs can still change; finished runs cannot.</p>
     <div class="status-groups">
       {#each runStatuses as g}
@@ -213,21 +225,21 @@
         </div>
       {/each}
     </div>
-    <h2>Status dot</h2>
+    <h2 id="status-dot">Status dot</h2>
     <div class="row">
       {#each ['running', 'human-input', 'done', 'failed'] as const as s}<span class="inline"><StatusDot status={s} /> <code>{s}</code></span>{/each}
     </div>
-    <h2>Meta</h2>
+    <h2 id="meta">Meta</h2>
     <div class="row wrap">
       {#each ['neutral', 'warning', 'info', 'success', 'danger', 'purple'] as const as t}<Meta tone={t} icon="message-circle">{t}</Meta>{/each}
     </div>
-    <h2>Step row</h2>
+    <h2 id="step-row">Step row</h2>
     <div class="panel">
       {#each ['done', 'active', 'waiting', 'failed', 'pending'] as const as st}
         <StepRow state={st} title="Step name" description="What the step does." duration="0s" />
       {/each}
     </div>
-    <h2>Avatar &amp; timestamp</h2>
+    <h2 id="avatar-timestamp">Avatar &amp; timestamp</h2>
     <div class="row">
       <Avatar name="Ted Unruh" size={48} /><Avatar name="Ted Unruh" /><Avatar name="Ted Unruh" type="image" size={48} /><Avatar name="Ted Unruh" type="image" /><Avatar name="You" type="icon" />
       <Timestamp date={ago(0)} /><Timestamp date={ago(59)} /><Timestamp date={ago(60 * 23)} /><Timestamp date={ago(60 * 24 * 6)} /><Timestamp date="2026-11-23T14:50:00" />
@@ -236,7 +248,7 @@
 
   <section id="forms" hidden={page !== 'forms'}>
     <h1>Forms</h1>
-    <h2>Input &amp; select</h2>
+    <h2 id="input-select">Input &amp; select</h2>
     <div class="grid3">
       <Input label="Label" placeholder="Placeholder" />
       <Input label="Label" placeholder="Placeholder" error="This field is required." />
@@ -245,23 +257,23 @@
       <Select label="Label" value="a" options={[{ value: 'a', label: 'Option A' }]} />
       <Select label="Label" disabled options={[]} />
     </div>
-    <h2>Collection search</h2>
+    <h2 id="collection-search">Collection search</h2>
     <CollectionSearch placeholder="Search runs…">
       {#snippet filters()}
         <InlineFilter label="Status" value="any" options={[{ value: 'any', label: 'Any status' }, { value: 'running', label: 'Running' }]} />
       {/snippet}
     </CollectionSearch>
-    <h2>Filter chips</h2>
+    <h2 id="filter-chips">Filter chips</h2>
     <FilterChipSet bind:value={chip} options={[{ value: 'all', label: 'All' }, { value: 'needs', label: 'Needs you' }, { value: 'running', label: 'Running' }, { value: 'done', label: 'Done' }]} />
     <div style="height:12px"></div>
     <FilterChipSet size="40" bind:value={chip} options={[{ value: 'all', label: 'All', count: 17 }, { value: 'needs', label: 'Needs you', count: 3 }, { value: 'running', label: 'Running', count: 9 }, { value: 'done', label: 'Done', count: 5 }]} />
-    <h2>Label value</h2>
+    <h2 id="label-value">Label value</h2>
     <dl class="panel pad" style="max-width:400px">
       <LabelValue label="Process">Requirements to Pull Request</LabelValue>
       <LabelValue label="Label" type="single">Value</LabelValue>
       <LabelValue label="Label" type="vertical">Value</LabelValue>
     </dl>
-    <h2>Role assignment row</h2>
+    <h2 id="role-assignment-row">Role assignment row</h2>
     <div style="max-width:680px">
       <RoleAssignmentRow role="Software Engineer" bind:value={actor}
         responsibilities={[{ label: 'Label', value: 'Value' }, { label: 'Label', value: 'Value' }]}
@@ -271,7 +283,7 @@
 
   <section id="nav" hidden={page !== 'nav'}>
     <h1>Navigation</h1>
-    <h2>Sidebar</h2>
+    <h2 id="sidebar">Sidebar</h2>
     <div class="row top">
       <div class="sidebar-frame">
         <Sidebar userName="Jamie Robertson" onsearch={() => (searchOpen = true)}>
@@ -308,19 +320,19 @@
 
   <section id="collections" hidden={page !== 'collections'}>
     <h1>Collections</h1>
-    <h2>Summary tiles</h2>
+    <h2 id="summary-tiles">Summary tiles</h2>
     <p class="note">The suggested counts above a run list: {suggestedTiles.join(', ')}. Shown here as clickable, selected and display only.</p>
     <SummaryRow label="Run summary">
       <SummaryTile value={11} label={suggestedTiles[0]} onclick={() => {}} />
       <SummaryTile value={4} label={suggestedTiles[1]} onclick={() => {}} selected />
       <SummaryTile value={2} label={suggestedTiles[2]} />
     </SummaryRow>
-    <h2>Run list (Header + Run row)</h2>
+    <h2 id="run-list">Run list (Header + Run row)</h2>
     <div class="panel" role="table" aria-label="Runs">
       <TableHeader titles={['Run', 'Status', 'Where it is', 'Waiting', 'Started']} />
       <RunRow name="Org CRUD REST APIs" process="Requirements to Pull Request" status="Stopped, needs a person" stepType="Human" stepIcon="user" stepName="Create feature branch" waited="4 days ago" waitingOn="by you" startedBy="Jamie Robertson" href="#collections" />
     </div>
-    <h2>Process card</h2>
+    <h2 id="process-card">Process card</h2>
     <div class="grid3">
       <ProcessCard eyebrow="Version 1" status="Active" title="Pricing Change Review" description="Model and review a pricing change." />
     </div>
@@ -328,9 +340,9 @@
 
   <section id="detail" hidden={page !== 'detail'}>
     <h1>Detail &amp; chat</h1>
-    <h2>Detail app bar</h2>
+    <h2 id="detail-app-bar">Detail app bar</h2>
     <div class="panel pad"><DetailAppBar parent={{ label: 'Runs', href: '#collections', icon: 'play' }} title="UX session 1" onexpand={() => {}} onpanel={() => {}} /></div>
-    <h2>Chat</h2>
+    <h2 id="chat">Chat</h2>
     <div class="chat">
       <HumanChat sentAt={ago(4)}>I would like to see more about option 2</HumanChat>
       <Composer>
@@ -398,6 +410,7 @@
   h1 { margin: 0; font-size: var(--oai-font-size-4xl); line-height: var(--oai-font-line-height-4xl); font-weight: var(--oai-font-weight-bold); }
   .lede { margin: 8px 0 0; max-width: 720px; color: var(--oai-color-fg-alt); }
   section { padding-top: 24px; scroll-margin-top: 16px; }
+  h2[id] { scroll-margin-top: 24px; }
   section > h1 + h2, #basics > .lede + section > h2:first-child { margin-top: 16px; }
   h2 { margin: 32px 0 12px; font-size: var(--oai-font-size-xl); line-height: var(--oai-font-line-height-xl); font-weight: var(--oai-font-weight-semibold); }
   h3 { margin: 6px 0 4px; font-size: var(--oai-font-size-base); }

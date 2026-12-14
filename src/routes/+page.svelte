@@ -60,13 +60,13 @@
       { id: 'input-select', label: 'Input & select' }, { id: 'collection-search', label: 'Collection search' }, { id: 'filter-chips', label: 'Filter chips' }, { id: 'label-value', label: 'Label value' }, { id: 'role-assignment-row', label: 'Role assignment row' }
     ] },
     { id: 'nav', label: 'Navigation', parts: [
-      { id: 'sidebar', label: 'Sidebar' }
+      { id: 'sidebar', label: 'Sidebar' }, { id: 'detail-app-bar', label: 'Detail app bar' }
     ] },
     { id: 'collections', label: 'Collections', parts: [
       { id: 'summary-tiles', label: 'Summary tiles' }, { id: 'run-list', label: 'Run list' }, { id: 'process-card', label: 'Process card' }
     ] },
-    { id: 'detail', label: 'Detail & chat', parts: [
-      { id: 'detail-app-bar', label: 'Detail app bar' }, { id: 'chat', label: 'Chat' }
+    { id: 'chat', label: 'Chat', parts: [
+      { id: 'human-message', label: 'Human message' }, { id: 'composer', label: 'Composer' }
     ] }
   ];
   const pageOf = (id: string) => pages.find((p) => p.id === id || p.parts.some((s) => s.id === id))?.id ?? 'basics';
@@ -316,6 +316,8 @@
           folders={[{ id: 'eng', label: 'Engineering', count: 2, children: [{ id: 'research', label: 'Research', count: 2 }] }, { id: 'ops', label: 'Operations', count: 2 }, { id: 'itm', label: 'Idea to Market', count: 2 }]} />
       </div>
     </div>
+    <h2 id="detail-app-bar">Detail app bar</h2>
+    <div class="panel pad"><DetailAppBar parent={{ label: 'Runs', href: '#collections', icon: 'play' }} title="UX session 1" onexpand={() => {}} onpanel={() => {}} /></div>
   </section>
 
   <section id="collections" hidden={page !== 'collections'}>
@@ -338,13 +340,15 @@
     </div>
   </section>
 
-  <section id="detail" hidden={page !== 'detail'}>
-    <h1>Detail &amp; chat</h1>
-    <h2 id="detail-app-bar">Detail app bar</h2>
-    <div class="panel pad"><DetailAppBar parent={{ label: 'Runs', href: '#collections', icon: 'play' }} title="UX session 1" onexpand={() => {}} onpanel={() => {}} /></div>
-    <h2 id="chat">Chat</h2>
+  <section id="chat" hidden={page !== 'chat'}>
+    <h1>Chat</h1>
+    <h2 id="human-message">Human message</h2>
     <div class="chat">
       <HumanChat sentAt={ago(4)}>I would like to see more about option 2</HumanChat>
+    </div>
+    <h2 id="composer">Composer</h2>
+    <p class="note">Shown with a question sheet open above the input.</p>
+    <div class="chat">
       <Composer>
         {#snippet sheet()}
           <QuestionSheet question="How do you want to handle this PR?" bind:value={answer} onclose={() => {}}

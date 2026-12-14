@@ -57,6 +57,18 @@
     { title: 'Labels', points: ['Always give a label. It is the accessible name and the tooltip.', 'Name the action and the thing: More actions for Pricing Change Review.'] },
     { title: 'Behavior', points: ['For on/off controls such as Show panel, set aria-pressed.', 'No destructive icon buttons: use a Destructive Button with text.', 'Disabled follows the same rule as Button: show why.'] }
   ];
+  // Placeholder photo for the demo (a plain gradient, not a real person).
+  const samplePhoto = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9fb7c9"/><stop offset="1" stop-color="#5b7489"/></linearGradient></defs><rect width="48" height="48" fill="url(#g)"/><circle cx="24" cy="19" r="8" fill="#e8eef3"/><path d="M8 46c2-10 9-15 16-15s14 5 16 15z" fill="#e8eef3"/></svg>');
+  const avatarUsage = [
+    { type: 'image', title: 'Image', text: 'The person has a profile photo. The quickest way to recognize someone, so use it whenever a photo exists. Without one it falls back to initials.' },
+    { type: 'initials', title: 'Initials', text: 'A named person with no photo: run owners, assignees, collaborators. Shown at 48px in muted gray, and at 32px in the account footer.' },
+    { type: 'icon', title: 'Icon', text: 'A person whose identity does not need showing: your own messages in Chat ("You"), or someone not known yet.' }
+  ] as const;
+  const avatarGuides = [
+    { title: 'Size', points: ['48px where the person is the subject: profile headers, an assignee picked in a detail view.', '32px in lists, rows, chat and the sidebar account footer.', 'Keep one size within a list.'] },
+    { title: 'Pairing', points: ['Beside a name the avatar is a visual aid; the name carries the meaning.', 'On its own, show the full name in a tooltip or popover.', 'Use Meta with the person icon, not an Avatar, for a compact "Started by" in table cells.'] },
+    { title: 'Agents', points: ['Avatars are for people. Agents are shown with the agent badge and agent colors (Keel K2).'] }
+  ];
   const typeScale = ['6xl', '5xl', '4xl', '3xl', '2xl', 'xl', 'lg', 'base', 'sm', 'xs'];
 
   let dark = $state(false);
@@ -264,8 +276,18 @@
   <section id="status" hidden={page !== 'status'}>
     <h1>Status</h1>
     <h2 id="avatar">Avatar</h2>
-    <div class="row wrap">
-      <Avatar name="Ted Unruh" size={48} /><Avatar name="Ted Unruh" /><Avatar name="Ted Unruh" type="image" size={48} /><Avatar name="Ted Unruh" type="image" /><Avatar name="You" type="icon" />
+    <p class="note">Shows who did something or who something belongs to. Always pass the person's name: it is the accessible name, and the initials come from it.</p>
+    <div class="usage">
+      {#each avatarUsage as u}
+        <div class="usage-text"><h3>{u.title}</h3><p>{u.text}</p></div>
+        <div class="row wrap">
+          {#if u.type === 'icon'}<Avatar name="You" type="icon" />
+          {:else}<Avatar name="Ted Unruh" type={u.type} src={u.type === 'image' ? samplePhoto : undefined} size={48} /><Avatar name="Ted Unruh" type={u.type} src={u.type === 'image' ? samplePhoto : undefined} />{/if}
+        </div>
+      {/each}
+    </div>
+    <div class="guides">
+      {#each avatarGuides as g}<div class="card"><h3>{g.title}</h3><ul>{#each g.points as pt}<li>{pt}</li>{/each}</ul></div>{/each}
     </div>
     <h2 id="badge">Badge</h2>
     <p class="note">Status only. For type, actor, counts, versions or assignee use Meta.</p>

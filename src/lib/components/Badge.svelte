@@ -14,7 +14,7 @@
   let { tone = 'neutral', size = 'default', children, class: cls = '' }: Props = $props();
 </script>
 
-<span class="oai-badge {tone} {size} {cls}">{@render children?.()}</span>
+<span class="oai-badge {tone === 'dark' ? 'is-dark' : tone} {size} {cls}">{@render children?.()}</span>
 
 <style>
   .oai-badge {
@@ -27,8 +27,9 @@
 
   .neutral { background: var(--oai-color-muted); color: var(--oai-color-fg); border-color: var(--oai-color-border-soft); }
   .outline { background: var(--oai-color-bg); color: var(--oai-color-fg); border-color: var(--oai-color-input-border); }
-  .dark { background: var(--oai-color-fg); color: var(--oai-color-on-dark); }
-  .large.dark { background: color-mix(in srgb, var(--oai-color-fg) 60%, transparent); }
+  /* is-dark, not dark: .dark is the dark-mode switch in tokens.css. */
+  .is-dark { background: var(--oai-color-fg); color: var(--oai-color-on-dark); }
+  .large.is-dark { background: color-mix(in srgb, var(--oai-color-fg) 60%, transparent); }
 
   .success { background: var(--oai-status-success-bg); color: var(--oai-status-success-fg); border-color: color-mix(in srgb, var(--oai-status-success-fg) 20%, transparent); }
   .warning { background: var(--oai-status-warning-bg); color: var(--oai-status-warning-fg); border-color: color-mix(in srgb, var(--oai-status-warning-fg) 20%, transparent); }

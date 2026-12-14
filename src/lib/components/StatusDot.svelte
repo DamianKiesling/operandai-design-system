@@ -1,6 +1,6 @@
 <!--
   Status dot — Figma: Status dot (237:2536 / 610:30536). 16×16.
-  "Shape differs as well as colour (WCAG 1.4.1). Always pair with an accessible name and the popover text." (Keel K4)
+  "Shape differs as well as color (WCAG 1.4.1). Always pair with an accessible name and the popover text." (Keel K4)
   running: half-filled info ring · human-input: amber ring · done: filled success · failed: red square.
 -->
 <script lang="ts">

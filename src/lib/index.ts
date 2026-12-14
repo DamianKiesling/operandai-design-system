@@ -37,7 +37,7 @@ export { default as SummaryRow } from './components/SummaryRow.svelte';
 export { default as SummaryTile } from './components/SummaryTile.svelte';
 export { default as TableHeader } from './components/TableHeader.svelte';
 export { default as Timestamp } from './components/Timestamp.svelte';
-export { statusTone, type Status } from './components/StatusBadge.svelte';
+export { statusTone, runStatuses, suggestedTiles, type Status } from './components/StatusBadge.svelte';
 export type { BadgeTone } from './components/Badge.svelte';
 export { icons, type IconName } from './icons/icons.js';
 export { relativeTime, fullTime } from './time.js';

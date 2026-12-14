@@ -17,7 +17,7 @@
   let { icon, label, variant = 'outline', shape = 'square', type = 'button', class: cls = '', ...rest }: Props = $props();
 </script>
 
-<button {type} class="oai-icon-button {variant} {shape} {cls}" aria-label={label} title={label} {...rest}>
+<button {type} class="oai-icon-button {variant === 'dark' ? 'is-dark' : variant} {shape} {cls}" aria-label={label} title={label} {...rest}>
   <Icon name={icon} />
 </button>
 
@@ -31,7 +31,8 @@
   .circle { border-radius: 999px; }
   .outline { background: var(--oai-color-bg); border-color: var(--oai-color-border-soft); color: var(--oai-color-fg-alt); box-shadow: var(--oai-shadow-field); }
   .outline:hover:not(:disabled) { background: var(--oai-color-muted); }
-  .dark { background: var(--oai-color-fg); border-color: var(--oai-color-fg-inverse-border); color: var(--oai-color-on-dark); box-shadow: var(--oai-shadow-field); }
+  /* is-dark, not dark: .dark is the dark-mode switch in tokens.css. */
+  .is-dark { background: var(--oai-color-fg); border-color: var(--oai-color-fg-inverse-border); color: var(--oai-color-on-dark); box-shadow: var(--oai-shadow-field); }
   .ghost { background: transparent; color: var(--oai-color-fg-alt); }
   .ghost:hover:not(:disabled) { background: var(--oai-color-muted); }
   .oai-icon-button:disabled { opacity: 0.5; cursor: not-allowed; }

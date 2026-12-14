@@ -1,5 +1,5 @@
 // Exported from the Icons frame on the CRAFT "Design System" page.
-// Paths are unchanged; hard-coded stroke colours are replaced with currentColor so icons take the text colour.
+// Paths are unchanged; hard-coded stroke colors are replaced with currentColor so icons take the text color.
 // Logo marks (Operandguy, Sidebar logo) are left out on purpose: no Operandai logo in the system yet.
 
 export type IconDef = { size: number; stroke?: number; body: string };

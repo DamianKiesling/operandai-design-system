@@ -49,10 +49,11 @@ writeFileSync(
 );
 
 // Tailwind v4 theme mapping, inline so utilities follow the CSS variables (and dark mode).
-// Utilities carry the oai tag too: bg-oai-bg, text-oai-fg-alt, bg-oai-status-info-bg, rounded-oai-input, shadow-oai-card.
+// Utilities carry the oai tag too: bg-oai-bg, text-oai-fg-alt, bg-oai-status-info-bg, rounded-oai-input, shadow-oai-card, p-oai-inset-card, gap-oai-8.
 const tw = [];
 for (const [n, t] of Object.entries(flat)) {
   if (t.type === 'color') tw.push(`  --color-${PREFIX}-${n.replace(/^color-/, '')}: var(${varName(n)});`);
+  else if (n.startsWith('space-')) tw.push(`  --spacing-${PREFIX}-${n.slice(6)}: var(${varName(n)});`);
   else if (n.startsWith('radius-')) tw.push(`  --radius-${PREFIX}-${n.slice(7)}: var(${varName(n)});`);
   else if (n.startsWith('shadow-')) tw.push(`  --shadow-${PREFIX}-${n.slice(7)}: var(${varName(n)});`);
   else if (n.startsWith('font-family-')) tw.push(`  --font-${PREFIX}-${n.slice(12)}: var(${varName(n)});`);

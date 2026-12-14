@@ -1,18 +1,86 @@
 <script lang="ts">
+  import { tick } from 'svelte';
   import tokens from '$lib/tokens.json';
   import keel from '../../keel.json';
   import {
     Button, IconButton, Badge, StatusBadge, StatusDot, Meta, Avatar, Timestamp, FilterChip, FilterChipSet, LabelValue,
     Input, Select, InlineFilter, CollectionSearch, StepRow, NavItem, Sidebar, NavPopover, FolderList, SummaryTile, SummaryRow,
     TableHeader, RunRow, ProcessCard, DetailAppBar, HumanChat, QuestionSheet, Composer, RoleAssignmentRow, GlobalSearchDialog,
-    Icon, icons, statusTone, type IconName, type Status
+    Icon, icons, runStatuses, suggestedTiles, type IconName
   } from '$lib';
 
   type Tok = { type?: string; light: string; dark?: string; description?: string; keel?: string[]; darkProvisional?: boolean };
   const all = tokens as Record<string, Tok>;
-  const groups = [
-    { title: 'Colour', prefix: 'color-', note: 'Figma collection "Bits UI · HIOps".' },
-    { title: 'Status', prefix: 'status-', note: 'One meaning per colour (Keel K3).' }
+  // Color tokens grouped by what they are used for, lightest to darkest within each group.
+  const colorGroups = [
+    { title: 'Surfaces', names: ['canvas', 'bg', 'muted', 'track'] },
+    { title: 'Text', names: ['fg', 'fg-alt', 'fg-subtle', 'muted-fg', 'placeholder', 'eyebrow', 'primary', 'primary-fg', 'on-dark'] },
+    { title: 'Borders', names: ['border', 'border-soft', 'border-ghost', 'border-strong', 'input-border', 'input-border-hover', 'border-on-dark', 'fg-inverse-border'] },
+    { title: 'Interaction states', names: ['muted-hover', 'hover-subtle', 'tile-hover', 'selected'] },
+    { title: 'Actions', names: ['destructive', 'destructive-hover'] },
+    { title: 'Agent', names: ['agent-bg', 'agent-fg', 'agent-accent'] },
+    { title: 'Sidebar', names: ['sidebar-bg', 'sidebar-hover', 'sidebar-active', 'sidebar-search-bg', 'sidebar-search-border', 'sidebar-muted-fg'] },
+    { title: 'Composer', names: ['sheet-border', 'option-number-bg'] }
+  ].map((g) => ({ ...g, names: g.names.map((n) => 'color-' + n) }));
+  const statusGroup = {
+    title: 'Status',
+    note: 'One meaning per color (Keel K3). Purple is a meta tone, not a status.',
+    names: ['info-bg', 'info-fg', 'warning-subtle', 'warning-bg', 'warning-fg', 'danger-bg', 'danger-fg', 'success-bg', 'success-fg', 'purple-bg', 'purple-fg'].map((n) => 'status-' + n)
+  };
+  // Any color token not placed above still shows, under Other, so nothing goes missing.
+  const placed = new Set([...colorGroups, statusGroup].flatMap((g) => g.names));
+  const unplaced = Object.keys(all).filter((n) => all[n].type === 'color' && !placed.has(n));
+  const swatchGroups = [...colorGroups, ...(unplaced.length ? [{ title: 'Other', names: unplaced }] : []), statusGroup]
+    .map((g) => ({ ...g, names: g.names.filter((n) => all[n]) }));
+  const spaceTokens = Object.entries(all).filter(([n]) => n.startsWith('space-'));
+  const spaceScale = spaceTokens.filter(([n]) => /^space-\d+$/.test(n));
+  const spaceDefaults = spaceTokens.filter(([n]) => !/^space-\d+$/.test(n));
+  const buttonUsage = [
+    { variant: 'primary', title: 'Primary', text: 'The one next step: Claim, Start run, Send answer. One per view, card or dialog.' },
+    { variant: 'secondary', title: 'Secondary', text: 'Alternatives beside a Primary (Cancel, Back), or the main action when several items each have one, like Start on every Process card.' },
+    { variant: 'destructive', title: 'Destructive', text: 'Removes or stops something that is hard to undo: Delete process, Cancel run. Confirm first, and say what will be lost.' },
+    { variant: 'ghost', title: 'Ghost', text: 'Low-emphasis actions in busy areas: toolbars, Show more, Clear filters. Never the main action.' }
+  ] as const;
+  const buttonGuides = [
+    { title: 'Size', points: ['Default (48px) for page and dialog actions.', 'Small (36px) inside cards, rows, popovers and sheets.', 'Keep one size within a group of buttons.'] },
+    { title: 'Labels', points: ['Start with a verb and name the thing: Claim task, Delete process.', 'Sentence case, one to three words.', 'Avoid OK, Submit or Yes; say what will happen.'] },
+    { title: 'States', points: ['Loading while the action runs: it keeps its width and blocks a second click.', 'Disabled only when something is missing, with the reason shown nearby.', 'Prefer an enabled button plus a clear error over a silent disabled one.'] },
+    { title: 'Placement', points: ['In dialogs and sheets, Primary sits on the right and Secondary on the left.', 'Keep Destructive apart from Primary so one is not mistaken for the other.', 'A card with one action can make it full width.'] }
+  ];
+  const iconButtonUsage = [
+    { variant: 'outline', title: 'Outline', text: 'A standalone icon action on a light surface that needs to read clearly as a button, such as Add.' },
+    { variant: 'dark', title: 'Dark', text: 'The main action of a compact control, such as Send in the Composer. One per group.' },
+    { variant: 'ghost', title: 'Ghost', text: 'Supporting actions in app bars, toolbars and card corners: Expand, Show panel, More actions, Attach a file.' }
+  ] as const;
+  const iconButtonGuides = [
+    { title: 'Shape', points: ['Square by default.', 'Circle for an action that floats on its own or sits beside round elements such as avatars.'] },
+    { title: 'Labels', points: ['Always give a label. It is the accessible name and the tooltip.', 'Name the action and the thing: More actions for Pricing Change Review.'] },
+    { title: 'Behavior', points: ['For on/off controls such as Show panel, set aria-pressed.', 'No destructive icon buttons: use a Destructive Button with text.', 'Disabled follows the same rule as Button: show why.'] }
+  ];
+  // Placeholder photo for the demo (a plain gradient, not a real person).
+  const samplePhoto = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9fb7c9"/><stop offset="1" stop-color="#5b7489"/></linearGradient></defs><rect width="48" height="48" fill="url(#g)"/><circle cx="24" cy="19" r="8" fill="#e8eef3"/><path d="M8 46c2-10 9-15 16-15s14 5 16 15z" fill="#e8eef3"/></svg>');
+  const avatarUsage = [
+    { type: 'image', title: 'Image', text: 'The person has a profile photo. The quickest way to recognize someone, so use it whenever a photo exists. Without one it falls back to initials.' },
+    { type: 'initials', title: 'Initials', text: 'A named person with no photo: run owners, assignees, collaborators. Shown at 48px in muted gray, and at 32px in the account footer.' },
+    { type: 'icon', title: 'Icon', text: 'A person whose identity does not need showing: your own messages in Chat ("You"), or someone not known yet.' }
+  ] as const;
+  const avatarGuides = [
+    { title: 'Size', points: ['48px where the person is the subject: profile headers, an assignee picked in a detail view.', '32px in lists, rows, chat and the sidebar account footer.', 'Keep one size within a list.'] },
+    { title: 'Pairing', points: ['Beside a name the avatar is a visual aid; the name carries the meaning.', 'On its own, show the full name in a tooltip or popover.', 'Use Meta with the person icon, not an Avatar, for a compact "Started by" in table cells.'] },
+    { title: 'Agents', points: ['Avatars are for people. Agents are shown with the agent badge and agent colors (Keel K2).'] }
+  ];
+  const dateFormats = [
+    { use: 'Recent', example: 'Just now · 12 min ago · 1 hr ago · 3 days ago', when: 'Under 7 days. Lists, rows, chat.' },
+    { use: 'Date', example: 'Nov 23, 2026', when: '7 days or older. The default for anything shown in the product.' },
+    { use: 'Short date', example: 'Nov 23', when: 'Tight spaces, and only for the current year (popovers, compact meta).' },
+    { use: 'Date and time', example: 'Nov 23, 2026, 2:50 PM', when: 'Hover on a Timestamp, audit trails, run and step details.' },
+    { use: 'Written in full', example: 'November 23, 2026', when: 'Sentences, documents, emails and exports read by people.' },
+    { use: 'Range', example: 'Nov 23 – 25, 2026 · Nov 23 – Dec 2, 2026', when: 'Spans of days. Use an en dash with spaces; repeat only what changes.' }
+  ];
+  const dateGuides = [
+    { title: 'Never', points: ['11/23/2026, 23/11/2026 or 2026-11-23 in anything a person reads.', 'ISO dates belong only in machine-readable places, such as the datetime attribute of <time>.'] },
+    { title: 'Time', points: ['12-hour clock with AM or PM: 2:50 PM, 9:05 AM.', 'No leading zero on the hour; always two digits for minutes.', 'Show the time zone (2:50 PM CST) only when people in different zones need to coordinate.'] },
+    { title: 'Behavior', points: ['Always render dates in a <time datetime> element.', 'A relative time always offers the full date and time on hover or focus.', 'Order: month, day, year, with a comma after the day.'] }
   ];
   const typeScale = ['6xl', '5xl', '4xl', '3xl', '2xl', 'xl', 'lg', 'base', 'sm', 'xs'];
 
@@ -25,21 +93,79 @@
   let answer = $state<string | undefined>('retry');
   let actor = $state('');
   let folder = $state('pinned');
+
+  // Left-nav pages. Each shows on its own; Basics also lists its parts.
+  const pages = [
+    { id: 'basics', label: 'Basics', parts: [
+      { id: 'keel', label: 'Keel' }, { id: 'color', label: 'Color' }, { id: 'type', label: 'Typography' }, { id: 'spacing', label: 'Spacing' },
+      { id: 'radius', label: 'Radius & shadow' }, { id: 'icons', label: 'Icons' }
+    ] },
+    { id: 'actions', label: 'Actions', parts: [
+      { id: 'button', label: 'Button' }, { id: 'icon-button', label: 'Icon button' }
+    ] },
+    { id: 'status', label: 'Status', parts: [
+      { id: 'avatar', label: 'Avatar' }, { id: 'badge', label: 'Badge' }, { id: 'status-badge', label: 'Status badge' }, { id: 'status-dot', label: 'Status dot' }, { id: 'meta', label: 'Meta' }, { id: 'timestamp', label: 'Timestamp' }
+    ] },
+    { id: 'forms', label: 'Forms', parts: [
+      { id: 'input-select', label: 'Input & select' }, { id: 'collection-search', label: 'Collection search' }, { id: 'filter-chips', label: 'Filter chips' }, { id: 'label-value', label: 'Label value' }, { id: 'role-assignment-row', label: 'Role assignment row' }
+    ] },
+    { id: 'nav', label: 'Navigation', parts: [
+      { id: 'sidebar', label: 'Sidebar' }, { id: 'detail-app-bar', label: 'Detail app bar' }
+    ] },
+    { id: 'collections', label: 'Collections', parts: [
+      { id: 'summary-tiles', label: 'Summary tiles' }, { id: 'run-list', label: 'Run list' }, { id: 'step-row', label: 'Step row' }, { id: 'process-card', label: 'Process card' }
+    ] },
+    { id: 'chat', label: 'Chat', parts: [
+      { id: 'human-message', label: 'Human message' }, { id: 'composer', label: 'Composer' }
+    ] }
+  ];
+  const pageOf = (id: string) => pages.find((p) => p.id === id || p.parts.some((s) => s.id === id))?.id ?? 'basics';
+  let page = $state('basics');
+  let hash = $state('');
+
+  $effect(() => {
+    const go = async () => {
+      hash = location.hash.slice(1);
+      page = pageOf(hash);
+      await tick();
+      const part = hash && hash !== page ? document.getElementById(hash) : null;
+      if (part) part.scrollIntoView();
+      else window.scrollTo(0, 0);
+    };
+    go();
+    window.addEventListener('hashchange', go);
+    return () => window.removeEventListener('hashchange', go);
+  });
 </script>
 
-<div class="page">
-  <header class="top">
-    <div>
-      <h1>Operandai design system</h1>
-      <p class="lede">{keel.throughline}</p>
+<div class="shell">
+  <aside class="side">
+    <a class="brand" href="#basics">Operandai design system</a>
+    <nav aria-label="Style guide">
+      <ul>
+        {#each pages as p}
+          <li>
+            <a href={'#' + p.id} aria-current={page === p.id ? 'page' : undefined}>{p.label}</a>
+            {#if p.parts.length && page === p.id}
+              <ul class="parts">
+                {#each p.parts as part}<li><a href={'#' + part.id} aria-current={hash === part.id ? 'location' : undefined}>{part.label}</a></li>{/each}
+              </ul>
+            {/if}
+          </li>
+        {/each}
+      </ul>
+    </nav>
+    <div class="theme-toggle">
+      <span class:on={!dark}>Light</span>
+      <button type="button" role="switch" aria-checked={dark} aria-label="Dark mode" class="switch" onclick={() => (dark = !dark)}><span class="knob"></span></button>
+      <span class:on={dark}>Dark</span>
     </div>
-    <Button variant="secondary" size="small" onclick={() => (dark = !dark)}>{dark ? 'Light' : 'Dark'} mode</Button>
-  </header>
+  </aside>
 
-  <nav class="toc" aria-label="Contents">
-    <a href="#keel">Keel</a><a href="#colour">Colour</a><a href="#type">Typography</a><a href="#radius">Radius &amp; shadow</a><a href="#icons">Icons</a>
-    <a href="#actions">Actions</a><a href="#status">Status</a><a href="#forms">Forms</a><a href="#nav">Navigation</a><a href="#collections">Collections</a><a href="#detail">Detail &amp; chat</a>
-  </nav>
+  <main class="page">
+  <div id="basics" hidden={page !== 'basics'}>
+  <h1>Basics</h1>
+  <p class="lede">{keel.throughline}</p>
 
   <section id="keel">
     <h2>Keel</h2>
@@ -51,12 +177,14 @@
     </div>
   </section>
 
-  <section id="colour">
-    {#each groups as g}
-      <h2>{g.title}</h2>
-      <p class="note">{g.note}</p>
+  <section id="color">
+    <h2>Color</h2>
+    <p class="note">Figma collection "Bits UI · HIOps", grouped by usage.</p>
+    {#each swatchGroups as g}
+      <h3 class="swatch-group">{g.title}</h3>
+      {#if 'note' in g}<p class="note">{g.note}</p>{/if}
       <div class="swatches">
-        {#each Object.entries(all).filter(([n, t]) => n.startsWith(g.prefix) && t.type === 'color') as [name, t]}
+        {#each g.names.map((n) => [n, all[n]] as const) as [name, t]}
           <div class="swatch">
             <div class="chip" style:background="var(--oai-{name})"></div>
             <div class="meta">
@@ -84,6 +212,27 @@
     </div>
   </section>
 
+  <section id="spacing">
+    <h2>Spacing</h2>
+    <p class="note">Padding, margin and gap. Taken from what the components use; Figma has no spacing variables yet. Names are the size in px.</p>
+    <h3 class="swatch-group">Scale</h3>
+    <div class="space-scale">
+      {#each spaceScale as [name, t]}
+        <code>--oai-{name}</code>
+        <span class="space-bar" style:width="var(--oai-{name})"></span>
+        <span class="mono">{t.light} · {t.description?.split('. ')[0]}</span>
+      {/each}
+    </div>
+    <h3 class="swatch-group">Defaults</h3>
+    <p class="note">Pick by job. Each one is a step on the scale.</p>
+    <div class="space-defaults">
+      {#each spaceDefaults as [name, t]}
+        <div class="space-demo"><span class="space-box" style:padding="var(--oai-{name})"><span></span></span></div>
+        <div class="meta"><code>--oai-{name}</code><span class="mono">{t.light}</span><span class="desc">{(t.description ?? '').replace(/^Default: (.)/, (_, c) => c.toUpperCase())}</span></div>
+      {/each}
+    </div>
+  </section>
+
   <section id="radius">
     <h2>Radius &amp; shadow</h2>
     <div class="row wrap">
@@ -96,31 +245,64 @@
 
   <section id="icons">
     <h2>Icons</h2>
-    <p class="note">From the Icons frame. They take the text colour. Logo marks are left out on purpose.</p>
+    <p class="note">From the Icons frame. They take the text color. Logo marks are left out on purpose.</p>
     <div class="icons">
       {#each Object.keys(icons) as name}<div class="icon"><Icon name={name as IconName} /><code>{name}</code></div>{/each}
     </div>
   </section>
 
-  <section id="actions">
-    <h2>Button</h2>
-    {#each ['primary', 'secondary', 'destructive', 'ghost'] as const as v}
-      <div class="row">
-        <Button variant={v}>Button</Button><Button variant={v} loading>Loading</Button><Button variant={v} disabled>Button</Button>
-        <Button variant={v} size="small">Button</Button><Button variant={v} size="small" loading>Loading</Button><Button variant={v} size="small" disabled>Button</Button>
-      </div>
-    {/each}
-    <h2>Icon button</h2>
-    {#each ['outline', 'dark', 'ghost'] as const as v}
-      <div class="row">
-        <IconButton variant={v} icon="plus" label="Add" /><IconButton variant={v} shape="circle" icon="plus" label="Add" />
-        <IconButton variant={v} icon="plus" label="Add" disabled /><IconButton variant={v} shape="circle" icon="plus" label="Add" disabled />
-      </div>
-    {/each}
+  </div>
+
+  <section id="actions" hidden={page !== 'actions'}>
+    <h1>Actions</h1>
+    <h2 id="button">Button</h2>
+    <p class="note">For actions with a text label. Lead the person to the next step (Keel K5): each view, card or dialog has at most one Primary button.</p>
+    <div class="usage">
+      {#each buttonUsage as u}
+        <div class="usage-text"><h3>{u.title}</h3><p>{u.text}</p></div>
+        <div class="row wrap">
+          <Button variant={u.variant}>Button</Button><Button variant={u.variant} loading>Loading</Button><Button variant={u.variant} disabled>Button</Button>
+          <Button variant={u.variant} size="small">Button</Button><Button variant={u.variant} size="small" loading>Loading</Button><Button variant={u.variant} size="small" disabled>Button</Button>
+        </div>
+      {/each}
+    </div>
+    <div class="guides">
+      {#each buttonGuides as g}<div class="card"><h3>{g.title}</h3><ul>{#each g.points as pt}<li>{pt}</li>{/each}</ul></div>{/each}
+    </div>
+
+    <h2 id="icon-button">Icon button</h2>
+    <p class="note">For actions whose icon is widely understood, where space is tight: app bars, toolbars, card corners, the Composer. If the meaning could be unclear, use a Button with text.</p>
+    <div class="usage">
+      {#each iconButtonUsage as u}
+        <div class="usage-text"><h3>{u.title}</h3><p>{u.text}</p></div>
+        <div class="row wrap">
+          <IconButton variant={u.variant} icon="plus" label="Add" /><IconButton variant={u.variant} shape="circle" icon="plus" label="Add" />
+          <IconButton variant={u.variant} icon="plus" label="Add" disabled /><IconButton variant={u.variant} shape="circle" icon="plus" label="Add" disabled />
+        </div>
+      {/each}
+    </div>
+    <div class="guides">
+      {#each iconButtonGuides as g}<div class="card"><h3>{g.title}</h3><ul>{#each g.points as pt}<li>{pt}</li>{/each}</ul></div>{/each}
+    </div>
   </section>
 
-  <section id="status">
-    <h2>Badge</h2>
+  <section id="status" hidden={page !== 'status'}>
+    <h1>Status</h1>
+    <h2 id="avatar">Avatar</h2>
+    <p class="note">Shows who did something or who something belongs to. Always pass the person's name: it is the accessible name, and the initials come from it.</p>
+    <div class="usage">
+      {#each avatarUsage as u}
+        <div class="usage-text"><h3>{u.title}</h3><p>{u.text}</p></div>
+        <div class="row wrap">
+          {#if u.type === 'icon'}<Avatar name="You" type="icon" />
+          {:else}<Avatar name="Ted Unruh" type={u.type} src={u.type === 'image' ? samplePhoto : undefined} size={48} /><Avatar name="Ted Unruh" type={u.type} src={u.type === 'image' ? samplePhoto : undefined} />{/if}
+        </div>
+      {/each}
+    </div>
+    <div class="guides">
+      {#each avatarGuides as g}<div class="card"><h3>{g.title}</h3><ul>{#each g.points as pt}<li>{pt}</li>{/each}</ul></div>{/each}
+    </div>
+    <h2 id="badge">Badge</h2>
     <p class="note">Status only. For type, actor, counts, versions or assignee use Meta.</p>
     <div class="row wrap">
       {#each ['neutral', 'outline', 'dark', 'success', 'warning', 'danger', 'info', 'agent'] as const as t}<Badge tone={t}>{t}</Badge>{/each}
@@ -128,31 +310,49 @@
     <div class="row wrap">
       {#each ['neutral', 'outline', 'dark', 'success', 'warning', 'danger', 'info', 'agent'] as const as t}<Badge tone={t} size="large">{t}</Badge>{/each}
     </div>
-    <h2>Status badge</h2>
-    <div class="row wrap">{#each Object.keys(statusTone) as s}<StatusBadge status={s as Status} />{/each}</div>
-    <h2>Status dot</h2>
+    <h2 id="status-badge">Status badge</h2>
+    <p class="note">What each run status means. In progress runs can still change; finished runs cannot.</p>
+    <div class="status-groups">
+      {#each runStatuses as g}
+        <div class="card">
+          <h3>{g.group}</h3>
+          <dl class="status-defs">
+            {#each g.items as item}
+              <dt><StatusBadge status={item.status} /></dt>
+              <dd>{item.definition}</dd>
+            {/each}
+          </dl>
+        </div>
+      {/each}
+    </div>
+    <h2 id="status-dot">Status dot</h2>
     <div class="row">
       {#each ['running', 'human-input', 'done', 'failed'] as const as s}<span class="inline"><StatusDot status={s} /> <code>{s}</code></span>{/each}
     </div>
-    <h2>Meta</h2>
+    <h2 id="meta">Meta</h2>
     <div class="row wrap">
       {#each ['neutral', 'warning', 'info', 'success', 'danger', 'purple'] as const as t}<Meta tone={t} icon="message-circle">{t}</Meta>{/each}
     </div>
-    <h2>Step row</h2>
-    <div class="panel">
-      {#each ['done', 'active', 'waiting', 'failed', 'pending'] as const as st}
-        <StepRow state={st} title="Step name" description="What the step does." duration="0s" />
+    <h2 id="timestamp">Timestamp</h2>
+    <p class="note"><strong>Rule: the month is always a 3-letter abbreviation (Nov) or written in full (November), never a number.</strong> 03/04/2026 is March 4 in the US and 3 April in most other countries; Mar 4, 2026 means the same thing to everyone.</p>
+    <div class="row wrap">
+      <Timestamp date={ago(0)} /><Timestamp date={ago(59)} /><Timestamp date={ago(60 * 23)} /><Timestamp date={ago(60 * 24 * 6)} /><Timestamp date="2026-11-23T14:50:00" />
+    </div>
+    <p class="note">The Timestamp component picks the format for you: relative under 7 days, the date after that, and the full date and time on hover. It updates every minute.</p>
+    <div class="card date-formats">
+      <div class="df-head">Use</div><div class="df-head">Format</div><div class="df-head">When</div>
+      {#each dateFormats as f}
+        <div>{f.use}</div><div><code>{f.example}</code></div><div class="df-when">{f.when}</div>
       {/each}
     </div>
-    <h2>Avatar &amp; timestamp</h2>
-    <div class="row">
-      <Avatar name="Ted Unruh" size={48} /><Avatar name="Ted Unruh" /><Avatar name="Ted Unruh" type="image" size={48} /><Avatar name="Ted Unruh" type="image" /><Avatar name="You" type="icon" />
-      <Timestamp date={ago(0)} /><Timestamp date={ago(59)} /><Timestamp date={ago(60 * 23)} /><Timestamp date={ago(60 * 24 * 6)} /><Timestamp date="2026-11-23T14:50:00" />
+    <div class="guides">
+      {#each dateGuides as g}<div class="card"><h3>{g.title}</h3><ul>{#each g.points as pt}<li>{pt}</li>{/each}</ul></div>{/each}
     </div>
   </section>
 
-  <section id="forms">
-    <h2>Input &amp; select</h2>
+  <section id="forms" hidden={page !== 'forms'}>
+    <h1>Forms</h1>
+    <h2 id="input-select">Input &amp; select</h2>
     <div class="grid3">
       <Input label="Label" placeholder="Placeholder" />
       <Input label="Label" placeholder="Placeholder" error="This field is required." />
@@ -161,23 +361,23 @@
       <Select label="Label" value="a" options={[{ value: 'a', label: 'Option A' }]} />
       <Select label="Label" disabled options={[]} />
     </div>
-    <h2>Collection search</h2>
+    <h2 id="collection-search">Collection search</h2>
     <CollectionSearch placeholder="Search runs…">
       {#snippet filters()}
         <InlineFilter label="Status" value="any" options={[{ value: 'any', label: 'Any status' }, { value: 'running', label: 'Running' }]} />
       {/snippet}
     </CollectionSearch>
-    <h2>Filter chips</h2>
+    <h2 id="filter-chips">Filter chips</h2>
     <FilterChipSet bind:value={chip} options={[{ value: 'all', label: 'All' }, { value: 'needs', label: 'Needs you' }, { value: 'running', label: 'Running' }, { value: 'done', label: 'Done' }]} />
     <div style="height:12px"></div>
     <FilterChipSet size="40" bind:value={chip} options={[{ value: 'all', label: 'All', count: 17 }, { value: 'needs', label: 'Needs you', count: 3 }, { value: 'running', label: 'Running', count: 9 }, { value: 'done', label: 'Done', count: 5 }]} />
-    <h2>Label value</h2>
+    <h2 id="label-value">Label value</h2>
     <dl class="panel pad" style="max-width:400px">
       <LabelValue label="Process">Requirements to Pull Request</LabelValue>
       <LabelValue label="Label" type="single">Value</LabelValue>
       <LabelValue label="Label" type="vertical">Value</LabelValue>
     </dl>
-    <h2>Role assignment row</h2>
+    <h2 id="role-assignment-row">Role assignment row</h2>
     <div style="max-width:680px">
       <RoleAssignmentRow role="Software Engineer" bind:value={actor}
         responsibilities={[{ label: 'Label', value: 'Value' }, { label: 'Label', value: 'Value' }]}
@@ -185,8 +385,9 @@
     </div>
   </section>
 
-  <section id="nav">
-    <h2>Sidebar</h2>
+  <section id="nav" hidden={page !== 'nav'}>
+    <h1>Navigation</h1>
+    <h2 id="sidebar">Sidebar</h2>
     <div class="row top">
       <div class="sidebar-frame">
         <Sidebar userName="Jamie Robertson" onsearch={() => (searchOpen = true)}>
@@ -219,32 +420,45 @@
           folders={[{ id: 'eng', label: 'Engineering', count: 2, children: [{ id: 'research', label: 'Research', count: 2 }] }, { id: 'ops', label: 'Operations', count: 2 }, { id: 'itm', label: 'Idea to Market', count: 2 }]} />
       </div>
     </div>
+    <h2 id="detail-app-bar">Detail app bar</h2>
+    <div class="panel pad"><DetailAppBar parent={{ label: 'Runs', href: '#collections', icon: 'play' }} title="UX session 1" onexpand={() => {}} onpanel={() => {}} /></div>
   </section>
 
-  <section id="collections">
-    <h2>Summary tiles</h2>
+  <section id="collections" hidden={page !== 'collections'}>
+    <h1>Collections</h1>
+    <h2 id="summary-tiles">Summary tiles</h2>
+    <p class="note">The suggested counts above a run list: {suggestedTiles.join(', ')}. Shown here as clickable, selected and display only.</p>
     <SummaryRow label="Run summary">
-      <SummaryTile value={11} label="Agents working" onclick={() => {}} />
-      <SummaryTile value={11} label="Agents working" onclick={() => {}} selected />
-      <SummaryTile value={11} label="Agents working" />
+      <SummaryTile value={11} label={suggestedTiles[0]} onclick={() => {}} />
+      <SummaryTile value={4} label={suggestedTiles[1]} onclick={() => {}} selected />
+      <SummaryTile value={2} label={suggestedTiles[2]} />
     </SummaryRow>
-    <h2>Run list (Header + Run row)</h2>
+    <h2 id="run-list">Run list (Header + Run row)</h2>
     <div class="panel" role="table" aria-label="Runs">
       <TableHeader titles={['Run', 'Status', 'Where it is', 'Waiting', 'Started']} />
-      <RunRow name="Org CRUD REST APIs" process="Requirements to Pull Request" status="Paused · action required" stepType="Human" stepIcon="user" stepName="Create feature branch" waited="4 days ago" waitingOn="by you" startedBy="Jamie Robertson" href="#collections" />
+      <RunRow name="Org CRUD REST APIs" process="Requirements to Pull Request" status="Stopped, needs a person" stepType="Human" stepIcon="user" stepName="Create feature branch" waited="4 days ago" waitingOn="by you" startedBy="Jamie Robertson" href="#collections" />
     </div>
-    <h2>Process card</h2>
+    <h2 id="step-row">Step row</h2>
+    <div class="panel">
+      {#each ['done', 'active', 'waiting', 'failed', 'pending'] as const as st}
+        <StepRow state={st} title="Step name" description="What the step does." duration="0s" />
+      {/each}
+    </div>
+    <h2 id="process-card">Process card</h2>
     <div class="grid3">
       <ProcessCard eyebrow="Version 1" status="Active" title="Pricing Change Review" description="Model and review a pricing change." />
     </div>
   </section>
 
-  <section id="detail">
-    <h2>Detail app bar</h2>
-    <div class="panel pad"><DetailAppBar parent={{ label: 'Runs', href: '#collections', icon: 'play' }} title="UX session 1" onexpand={() => {}} onpanel={() => {}} /></div>
-    <h2>Chat</h2>
+  <section id="chat" hidden={page !== 'chat'}>
+    <h1>Chat</h1>
+    <h2 id="human-message">Human message</h2>
     <div class="chat">
       <HumanChat sentAt={ago(4)}>I would like to see more about option 2</HumanChat>
+    </div>
+    <h2 id="composer">Composer</h2>
+    <p class="note">Shown with a question sheet open above the input.</p>
+    <div class="chat">
       <Composer>
         {#snippet sheet()}
           <QuestionSheet question="How do you want to handle this PR?" bind:value={answer} onclose={() => {}}
@@ -260,6 +474,7 @@
       </Composer>
     </div>
   </section>
+  </main>
 </div>
 
 <GlobalSearchDialog bind:open={searchOpen} sections={[
@@ -276,14 +491,41 @@
 ]} />
 
 <style>
-  .page { max-width: 1240px; margin: 0 auto; padding: 48px 32px 120px; }
-  .top { display: flex; justify-content: space-between; align-items: flex-start; gap: 24px; }
+  .shell { display: grid; grid-template-columns: 240px minmax(0, 1fr); min-height: 100vh; }
+  .side { position: sticky; top: 0; height: 100vh; overflow-y: auto; display: flex; flex-direction: column; gap: 24px; align-items: flex-start;
+    padding: 32px 16px; border-right: 1px solid var(--oai-color-border); background: var(--oai-color-canvas); }
+  .brand { padding: 0 12px; font-weight: var(--oai-font-weight-semibold); color: var(--oai-color-fg); text-decoration: none; }
+  .side nav { align-self: stretch; flex: 1; }
+  .side ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px; }
+  .side a:not(.brand) { display: block; padding: 6px 12px; border-radius: 8px; color: var(--oai-color-fg-alt); font-size: var(--oai-font-size-sm); text-decoration: none; }
+  .side a:not(.brand):hover { background: var(--oai-color-tile-hover); color: var(--oai-color-fg); }
+  .side a[aria-current='page'] { background: var(--oai-color-selected); color: var(--oai-color-fg); font-weight: var(--oai-font-weight-medium); }
+  .side .parts { margin: 2px 0 6px 12px; padding-left: 8px; border-left: 1px solid var(--oai-color-border); }
+  .side .parts a[aria-current='location'] { color: var(--oai-color-fg); }
+  .page { min-width: 0; max-width: 1240px; padding: 40px 40px 120px; }
+  [hidden] { display: none !important; }
+  .swatch-group { margin: 28px 0 10px; font-size: var(--oai-font-size-lg); font-weight: var(--oai-font-weight-semibold); }
+  .theme-toggle { display: flex; align-items: center; gap: 8px; padding: 0 12px; font-size: var(--oai-font-size-sm); color: var(--oai-color-fg-alt); }
+  .theme-toggle .on { color: var(--oai-color-fg); font-weight: var(--oai-font-weight-medium); }
+  .switch { position: relative; width: 36px; height: 20px; padding: 0; border: 0; border-radius: 999px; cursor: pointer;
+    background: var(--oai-color-fg-alt); transition: background 0.15s; }
+  .switch[aria-checked='true'] { background: var(--oai-color-fg); }
+  .switch:focus-visible { outline: none; box-shadow: var(--oai-shadow-focus); }
+  .knob { position: absolute; top: 2px; left: 2px; width: 16px; height: 16px; border-radius: 50%; background: var(--oai-color-bg); transition: transform 0.15s; }
+  .switch[aria-checked='true'] .knob { transform: translateX(16px); }
+  @media (prefers-reduced-motion: reduce) { .switch, .knob { transition: none; } }
+  .page > section { padding-top: 0; }
+  @media (max-width: 800px) {
+    .shell { grid-template-columns: minmax(0, 1fr); }
+    .side { position: static; height: auto; border-right: 0; border-bottom: 1px solid var(--oai-color-border); padding: 16px; gap: 12px; }
+    .side > nav > ul { flex-direction: row; flex-wrap: wrap; }
+    .page { padding: 24px 16px 80px; }
+  }
   h1 { margin: 0; font-size: var(--oai-font-size-4xl); line-height: var(--oai-font-line-height-4xl); font-weight: var(--oai-font-weight-bold); }
   .lede { margin: 8px 0 0; max-width: 720px; color: var(--oai-color-fg-alt); }
-  .toc { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 24px 0 8px; padding: 12px 0; border-bottom: 1px solid var(--oai-color-border); position: sticky; top: 0; background: var(--oai-color-canvas); z-index: 1; }
-  .toc a { color: var(--oai-color-fg-alt); font-size: var(--oai-font-size-sm); text-decoration: none; }
-  .toc a:hover { color: var(--oai-color-fg); }
-  section { padding-top: 24px; scroll-margin-top: 56px; }
+  section { padding-top: 24px; scroll-margin-top: 16px; }
+  h2[id] { scroll-margin-top: 24px; }
+  section > h1 + h2, #basics > .lede + section > h2:first-child { margin-top: 16px; }
   h2 { margin: 32px 0 12px; font-size: var(--oai-font-size-xl); line-height: var(--oai-font-line-height-xl); font-weight: var(--oai-font-weight-semibold); }
   h3 { margin: 6px 0 4px; font-size: var(--oai-font-size-base); }
   .note { margin: -4px 0 16px; color: var(--oai-color-fg-alt); font-size: var(--oai-font-size-sm); }
@@ -298,6 +540,10 @@
   .card { padding: 16px; }
   .card p { margin: 0; color: var(--oai-color-fg-alt); font-size: var(--oai-font-size-sm); }
   .pad { padding: 0 24px; }
+  .status-groups { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin-bottom: 12px; }
+  .status-groups h3 { margin: 0 0 12px; font-size: var(--oai-font-size-base); }
+  .status-defs { display: grid; grid-template-columns: max-content 1fr; gap: 10px 16px; align-items: center; margin: 0; }
+  .status-defs dd { margin: 0; color: var(--oai-color-fg-alt); font-size: var(--oai-font-size-sm); }
   .keel { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
   .swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; }
   .swatch { display: flex; gap: 12px; align-items: flex-start; }
@@ -307,6 +553,26 @@
   .swatch .desc { font-size: var(--oai-font-size-xs); color: var(--oai-color-fg-alt); }
   .type-row { display: grid; grid-template-columns: 120px 120px 1fr; align-items: baseline; gap: 16px; padding: 8px 0; border-bottom: 1px solid var(--oai-color-border); }
   .sample { white-space: nowrap; overflow: hidden; }
+  .space-scale { display: grid; grid-template-columns: max-content 48px 1fr; gap: 10px 16px; align-items: center; }
+  .space-bar { display: block; height: 16px; background: var(--oai-color-agent-accent); border-radius: 2px; }
+  .space-defaults { display: grid; grid-template-columns: 112px 1fr; gap: 12px 16px; align-items: center; }
+  .space-demo { display: flex; }
+  .space-box { display: inline-flex; background: var(--oai-color-agent-bg); border: 1px dashed var(--oai-color-agent-accent); border-radius: 4px; }
+  .space-box > span { width: 24px; height: 16px; background: var(--oai-color-bg); border: 1px solid var(--oai-color-border-soft); border-radius: 2px; }
+  .space-defaults .meta { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: baseline; }
+  .space-defaults .desc { flex-basis: 100%; color: var(--oai-color-fg-alt); font-size: var(--oai-font-size-sm); }
+  .usage { display: grid; grid-template-columns: minmax(0, 240px) minmax(0, 1fr); gap: 20px 24px; align-items: center; margin-bottom: 24px; }
+  .usage-text h3 { margin: 0 0 2px; }
+  .usage-text p { margin: 0; color: var(--oai-color-fg-alt); font-size: var(--oai-font-size-sm); }
+  .guides { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-bottom: 12px; }
+  .guides h3 { margin: 0 0 8px; }
+  .guides ul { margin: 0; padding-left: 18px; color: var(--oai-color-fg-alt); font-size: var(--oai-font-size-sm); }
+  .guides li + li { margin-top: 6px; }
+  @media (max-width: 800px) { .usage { grid-template-columns: minmax(0, 1fr); } }
+  .date-formats { display: grid; grid-template-columns: max-content max-content minmax(0, 1fr); gap: 10px 24px; align-items: baseline; margin: 8px 0 16px; font-size: var(--oai-font-size-sm); }
+  .df-head { font-weight: var(--oai-font-weight-semibold); padding-bottom: 4px; border-bottom: 1px solid var(--oai-color-border); }
+  .df-when { color: var(--oai-color-fg-alt); }
+  @media (max-width: 800px) { .date-formats { grid-template-columns: minmax(0, 1fr); } .df-head { display: none; } }
   .radius, .shadow { width: 140px; height: 80px; display: flex; align-items: flex-end; padding: 10px; background: var(--oai-color-bg); border: 1px solid var(--oai-color-border-soft); }
   .shadow { border-radius: var(--oai-radius-small); border-color: transparent; }
   .icons { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 8px; color: var(--oai-color-fg-alt); }

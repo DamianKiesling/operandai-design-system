@@ -35,6 +35,28 @@
   const spaceTokens = Object.entries(all).filter(([n]) => n.startsWith('space-'));
   const spaceScale = spaceTokens.filter(([n]) => /^space-\d+$/.test(n));
   const spaceDefaults = spaceTokens.filter(([n]) => !/^space-\d+$/.test(n));
+  const buttonUsage = [
+    { variant: 'primary', title: 'Primary', text: 'The one next step: Claim, Start run, Send answer. One per view, card or dialog.' },
+    { variant: 'secondary', title: 'Secondary', text: 'Alternatives beside a Primary (Cancel, Back), or the main action when several items each have one, like Start on every Process card.' },
+    { variant: 'destructive', title: 'Destructive', text: 'Removes or stops something that is hard to undo: Delete process, Cancel run. Confirm first, and say what will be lost.' },
+    { variant: 'ghost', title: 'Ghost', text: 'Low-emphasis actions in busy areas: toolbars, Show more, Clear filters. Never the main action.' }
+  ] as const;
+  const buttonGuides = [
+    { title: 'Size', points: ['Default (48px) for page and dialog actions.', 'Small (36px) inside cards, rows, popovers and sheets.', 'Keep one size within a group of buttons.'] },
+    { title: 'Labels', points: ['Start with a verb and name the thing: Claim task, Delete process.', 'Sentence case, one to three words.', 'Avoid OK, Submit or Yes; say what will happen.'] },
+    { title: 'States', points: ['Loading while the action runs: it keeps its width and blocks a second click.', 'Disabled only when something is missing, with the reason shown nearby.', 'Prefer an enabled button plus a clear error over a silent disabled one.'] },
+    { title: 'Placement', points: ['In dialogs and sheets, Primary sits on the right and Secondary on the left.', 'Keep Destructive apart from Primary so one is not mistaken for the other.', 'A card with one action can make it full width.'] }
+  ];
+  const iconButtonUsage = [
+    { variant: 'outline', title: 'Outline', text: 'A standalone icon action on a light surface that needs to read clearly as a button, such as Add.' },
+    { variant: 'dark', title: 'Dark', text: 'The main action of a compact control, such as Send in the Composer. One per group.' },
+    { variant: 'ghost', title: 'Ghost', text: 'Supporting actions in app bars, toolbars and card corners: Expand, Show panel, More actions, Attach a file.' }
+  ] as const;
+  const iconButtonGuides = [
+    { title: 'Shape', points: ['Square by default.', 'Circle for an action that floats on its own or sits beside round elements such as avatars.'] },
+    { title: 'Labels', points: ['Always give a label. It is the accessible name and the tooltip.', 'Name the action and the thing: More actions for Pricing Change Review.'] },
+    { title: 'Behavior', points: ['For on/off controls such as Show panel, set aria-pressed.', 'No destructive icon buttons: use a Destructive Button with text.', 'Disabled follows the same rule as Button: show why.'] }
+  ];
   const typeScale = ['6xl', '5xl', '4xl', '3xl', '2xl', 'xl', 'lg', 'base', 'sm', 'xs'];
 
   let dark = $state(false);
@@ -209,19 +231,34 @@
   <section id="actions" hidden={page !== 'actions'}>
     <h1>Actions</h1>
     <h2 id="button">Button</h2>
-    {#each ['primary', 'secondary', 'destructive', 'ghost'] as const as v}
-      <div class="row">
-        <Button variant={v}>Button</Button><Button variant={v} loading>Loading</Button><Button variant={v} disabled>Button</Button>
-        <Button variant={v} size="small">Button</Button><Button variant={v} size="small" loading>Loading</Button><Button variant={v} size="small" disabled>Button</Button>
-      </div>
-    {/each}
+    <p class="note">For actions with a text label. Lead the person to the next step (Keel K5): each view, card or dialog has at most one Primary button.</p>
+    <div class="usage">
+      {#each buttonUsage as u}
+        <div class="usage-text"><h3>{u.title}</h3><p>{u.text}</p></div>
+        <div class="row wrap">
+          <Button variant={u.variant}>Button</Button><Button variant={u.variant} loading>Loading</Button><Button variant={u.variant} disabled>Button</Button>
+          <Button variant={u.variant} size="small">Button</Button><Button variant={u.variant} size="small" loading>Loading</Button><Button variant={u.variant} size="small" disabled>Button</Button>
+        </div>
+      {/each}
+    </div>
+    <div class="guides">
+      {#each buttonGuides as g}<div class="card"><h3>{g.title}</h3><ul>{#each g.points as pt}<li>{pt}</li>{/each}</ul></div>{/each}
+    </div>
+
     <h2 id="icon-button">Icon button</h2>
-    {#each ['outline', 'dark', 'ghost'] as const as v}
-      <div class="row">
-        <IconButton variant={v} icon="plus" label="Add" /><IconButton variant={v} shape="circle" icon="plus" label="Add" />
-        <IconButton variant={v} icon="plus" label="Add" disabled /><IconButton variant={v} shape="circle" icon="plus" label="Add" disabled />
-      </div>
-    {/each}
+    <p class="note">For actions whose icon is widely understood, where space is tight: app bars, toolbars, card corners, the Composer. If the meaning could be unclear, use a Button with text.</p>
+    <div class="usage">
+      {#each iconButtonUsage as u}
+        <div class="usage-text"><h3>{u.title}</h3><p>{u.text}</p></div>
+        <div class="row wrap">
+          <IconButton variant={u.variant} icon="plus" label="Add" /><IconButton variant={u.variant} shape="circle" icon="plus" label="Add" />
+          <IconButton variant={u.variant} icon="plus" label="Add" disabled /><IconButton variant={u.variant} shape="circle" icon="plus" label="Add" disabled />
+        </div>
+      {/each}
+    </div>
+    <div class="guides">
+      {#each iconButtonGuides as g}<div class="card"><h3>{g.title}</h3><ul>{#each g.points as pt}<li>{pt}</li>{/each}</ul></div>{/each}
+    </div>
   </section>
 
   <section id="status" hidden={page !== 'status'}>
@@ -475,6 +512,14 @@
   .space-box > span { width: 24px; height: 16px; background: var(--oai-color-bg); border: 1px solid var(--oai-color-border-soft); border-radius: 2px; }
   .space-defaults .meta { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: baseline; }
   .space-defaults .desc { flex-basis: 100%; color: var(--oai-color-fg-alt); font-size: var(--oai-font-size-sm); }
+  .usage { display: grid; grid-template-columns: minmax(0, 240px) minmax(0, 1fr); gap: 20px 24px; align-items: center; margin-bottom: 24px; }
+  .usage-text h3 { margin: 0 0 2px; }
+  .usage-text p { margin: 0; color: var(--oai-color-fg-alt); font-size: var(--oai-font-size-sm); }
+  .guides { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-bottom: 12px; }
+  .guides h3 { margin: 0 0 8px; }
+  .guides ul { margin: 0; padding-left: 18px; color: var(--oai-color-fg-alt); font-size: var(--oai-font-size-sm); }
+  .guides li + li { margin-top: 6px; }
+  @media (max-width: 800px) { .usage { grid-template-columns: minmax(0, 1fr); } }
   .radius, .shadow { width: 140px; height: 80px; display: flex; align-items: flex-end; padding: 10px; background: var(--oai-color-bg); border: 1px solid var(--oai-color-border-soft); }
   .shadow { border-radius: var(--oai-radius-small); border-color: transparent; }
   .icons { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 8px; color: var(--oai-color-fg-alt); }

@@ -213,11 +213,6 @@
         </div>
       {/each}
     </div>
-    <h2>Suggested summary tiles</h2>
-    <p class="note">The three counts to show above a run list.</p>
-    <SummaryRow label="Suggested run summary">
-      {#each suggestedTiles as label, i}<SummaryTile value={[11, 4, 2][i]} {label} onclick={() => {}} />{/each}
-    </SummaryRow>
     <h2>Status dot</h2>
     <div class="row">
       {#each ['running', 'human-input', 'done', 'failed'] as const as s}<span class="inline"><StatusDot status={s} /> <code>{s}</code></span>{/each}
@@ -314,10 +309,11 @@
   <section id="collections" hidden={page !== 'collections'}>
     <h1>Collections</h1>
     <h2>Summary tiles</h2>
+    <p class="note">The suggested counts above a run list: {suggestedTiles.join(', ')}. Shown here as clickable, selected and display only.</p>
     <SummaryRow label="Run summary">
-      <SummaryTile value={11} label="Agents working" onclick={() => {}} />
-      <SummaryTile value={11} label="Agents working" onclick={() => {}} selected />
-      <SummaryTile value={11} label="Agents working" />
+      <SummaryTile value={11} label={suggestedTiles[0]} onclick={() => {}} />
+      <SummaryTile value={4} label={suggestedTiles[1]} onclick={() => {}} selected />
+      <SummaryTile value={2} label={suggestedTiles[2]} />
     </SummaryRow>
     <h2>Run list (Header + Run row)</h2>
     <div class="panel" role="table" aria-label="Runs">

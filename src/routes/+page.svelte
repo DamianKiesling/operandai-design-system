@@ -54,7 +54,7 @@
       { id: 'button', label: 'Button' }, { id: 'icon-button', label: 'Icon button' }
     ] },
     { id: 'status', label: 'Status', parts: [
-      { id: 'badge', label: 'Badge' }, { id: 'status-badge', label: 'Status badge' }, { id: 'status-dot', label: 'Status dot' }, { id: 'meta', label: 'Meta' }, { id: 'step-row', label: 'Step row' }, { id: 'avatar-timestamp', label: 'Avatar & timestamp' }
+      { id: 'badge', label: 'Badge' }, { id: 'status-badge', label: 'Status badge' }, { id: 'status-dot', label: 'Status dot' }, { id: 'meta', label: 'Meta' }, { id: 'avatar-timestamp', label: 'Avatar & timestamp' }
     ] },
     { id: 'forms', label: 'Forms', parts: [
       { id: 'input-select', label: 'Input & select' }, { id: 'collection-search', label: 'Collection search' }, { id: 'filter-chips', label: 'Filter chips' }, { id: 'label-value', label: 'Label value' }, { id: 'role-assignment-row', label: 'Role assignment row' }
@@ -63,7 +63,7 @@
       { id: 'sidebar', label: 'Sidebar' }, { id: 'detail-app-bar', label: 'Detail app bar' }
     ] },
     { id: 'collections', label: 'Collections', parts: [
-      { id: 'summary-tiles', label: 'Summary tiles' }, { id: 'run-list', label: 'Run list' }, { id: 'process-card', label: 'Process card' }
+      { id: 'summary-tiles', label: 'Summary tiles' }, { id: 'run-list', label: 'Run list' }, { id: 'step-row', label: 'Step row' }, { id: 'process-card', label: 'Process card' }
     ] },
     { id: 'chat', label: 'Chat', parts: [
       { id: 'human-message', label: 'Human message' }, { id: 'composer', label: 'Composer' }
@@ -233,12 +233,6 @@
     <div class="row wrap">
       {#each ['neutral', 'warning', 'info', 'success', 'danger', 'purple'] as const as t}<Meta tone={t} icon="message-circle">{t}</Meta>{/each}
     </div>
-    <h2 id="step-row">Step row</h2>
-    <div class="panel">
-      {#each ['done', 'active', 'waiting', 'failed', 'pending'] as const as st}
-        <StepRow state={st} title="Step name" description="What the step does." duration="0s" />
-      {/each}
-    </div>
     <h2 id="avatar-timestamp">Avatar &amp; timestamp</h2>
     <div class="row">
       <Avatar name="Ted Unruh" size={48} /><Avatar name="Ted Unruh" /><Avatar name="Ted Unruh" type="image" size={48} /><Avatar name="Ted Unruh" type="image" /><Avatar name="You" type="icon" />
@@ -333,6 +327,12 @@
     <div class="panel" role="table" aria-label="Runs">
       <TableHeader titles={['Run', 'Status', 'Where it is', 'Waiting', 'Started']} />
       <RunRow name="Org CRUD REST APIs" process="Requirements to Pull Request" status="Stopped, needs a person" stepType="Human" stepIcon="user" stepName="Create feature branch" waited="4 days ago" waitingOn="by you" startedBy="Jamie Robertson" href="#collections" />
+    </div>
+    <h2 id="step-row">Step row</h2>
+    <div class="panel">
+      {#each ['done', 'active', 'waiting', 'failed', 'pending'] as const as st}
+        <StepRow state={st} title="Step name" description="What the step does." duration="0s" />
+      {/each}
     </div>
     <h2 id="process-card">Process card</h2>
     <div class="grid3">

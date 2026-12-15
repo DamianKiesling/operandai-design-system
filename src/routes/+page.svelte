@@ -199,7 +199,7 @@
 </script>
 
 <div class="shell">
-  <aside class="side">
+  <aside class="side" data-theme="light">
     <a class="brand" href="#basics">
       <img src={logoMark} alt="" width="24" height="24" />
       <span><span class="brand-name">OPERANDAI</span><span class="brand-sub">Design system</span></span>

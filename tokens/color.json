@@ -7,7 +7,7 @@
       "$description": "Card and panel surface: where a person takes action.",
       "$extensions": {
         "mode": {
-          "dark": "#1d2533"
+          "dark": "#1d1d1d"
         },
         "keel": [
           "K2-surface-model"
@@ -19,7 +19,7 @@
       "$description": "Page background behind cards: information and context.",
       "$extensions": {
         "mode": {
-          "dark": "#171e2b"
+          "dark": "#151515"
         },
         "keel": [
           "K2-surface-model"
@@ -58,7 +58,7 @@
       "$description": "Quiet fill: Secondary button, neutral badge, hover on outline controls.",
       "$extensions": {
         "mode": {
-          "dark": "#252e3d"
+          "dark": "#3e3d3b"
         }
       }
     },
@@ -67,7 +67,7 @@
       "$description": "Hover fill for muted and ghost controls.",
       "$extensions": {
         "mode": {
-          "dark": "#2e3849"
+          "dark": "#30302f"
         }
       }
     },
@@ -157,7 +157,7 @@
       "$description": "Border on dark-filled controls (Dark icon button).",
       "$extensions": {
         "mode": {
-          "dark": "#171e2b2b"
+          "dark": "#1d1d1d"
         }
       }
     },
@@ -175,7 +175,7 @@
       "$description": "Text on primary fills.",
       "$extensions": {
         "mode": {
-          "dark": "#171e2b"
+          "dark": "#2f2e2e"
         }
       }
     },
@@ -184,7 +184,7 @@
       "$description": "Text and icons on dark fills (Primary and Destructive buttons, dark badge).",
       "$extensions": {
         "mode": {
-          "dark": "#171e2b"
+          "dark": "#1d1d1d"
         }
       }
     },
@@ -224,8 +224,7 @@
         },
         "keel": [
           "K2-surface-model"
-        ],
-        "darkProvisional": true
+        ]
       }
     },
     "agent-fg": {
@@ -237,8 +236,7 @@
         },
         "keel": [
           "K2-surface-model"
-        ],
-        "darkProvisional": true
+        ]
       }
     },
     "agent-accent": {
@@ -313,8 +311,7 @@
       "$extensions": {
         "mode": {
           "dark": "#ffffff1a"
-        },
-        "darkProvisional": true
+        }
       }
     },
     "hover-subtle": {
@@ -323,8 +320,7 @@
       "$extensions": {
         "mode": {
           "dark": "#ffffff0d"
-        },
-        "darkProvisional": true
+        }
       }
     },
     "tile-hover": {
@@ -333,8 +329,7 @@
       "$extensions": {
         "mode": {
           "dark": "#ffffff26"
-        },
-        "darkProvisional": true
+        }
       }
     },
     "sheet-border": {
@@ -343,8 +338,7 @@
       "$extensions": {
         "mode": {
           "dark": "#ffffff1a"
-        },
-        "darkProvisional": true
+        }
       }
     },
     "option-number-bg": {
@@ -352,9 +346,8 @@
       "$description": "Numbered option circle in the Composer.",
       "$extensions": {
         "mode": {
-          "dark": "#252e3d"
-        },
-        "darkProvisional": true
+          "dark": "#3a3939"
+        }
       }
     },
     "eyebrow": {
@@ -363,8 +356,7 @@
       "$extensions": {
         "mode": {
           "dark": "#a3aab8"
-        },
-        "darkProvisional": true
+        }
       }
     },
     "code-key": {

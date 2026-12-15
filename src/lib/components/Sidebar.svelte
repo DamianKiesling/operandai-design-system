@@ -10,6 +10,8 @@
   One sidebar, not two: `collapsed` is bindable and the toggle changes it. Nav items inside read the
   state, so the same markup shows labels when expanded and icons only when collapsed (child rows hide).
   The width change uses the layout motion: 1000ms ease-in-and-out (Motion guideline).
+  Theme: the Sidebar looks the same in light and dark mode. It pins itself to light values (data-theme="light"),
+  which are already its dark look.
 -->
 <script lang="ts">
   import { setContext, type Snippet } from 'svelte';
@@ -31,7 +33,7 @@
   const toggle = () => { expanding = collapsed; collapsed = !collapsed; ontoggle?.(); };
 </script>
 
-<nav class="oai-sidebar" class:collapsed aria-label={label}>
+<nav class="oai-sidebar" class:collapsed aria-label={label} data-theme="light">
   <div class="heading">
     <div class="logo">
       {#if collapsed}

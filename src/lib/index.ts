@@ -10,7 +10,7 @@ export { default as Checkbox } from './components/Checkbox.svelte';
 export { default as CollectionSearch } from './components/CollectionSearch.svelte';
 export { default as CollectionToolbar } from './components/CollectionToolbar.svelte';
 export { default as Composer } from './components/Composer.svelte';
-export { default as Breadcrumb } from './components/Breadcrumb.svelte';
+export { default as BackHeader } from './components/BackHeader.svelte';
 export { default as DetailHeader } from './components/DetailHeader.svelte';
 export { default as DropdownMenu } from './components/DropdownMenu.svelte';
 export { default as FilterChip } from './components/FilterChip.svelte';

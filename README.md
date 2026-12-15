@@ -83,7 +83,7 @@ Dark mode: set `data-theme="dark"` (or a `.dark` class) on `<html>`.
 | TableHeader, RunRow | Header `313:4857`, Run row `419:6510` |
 | CollectionToolbar | Collection toolbar `802:40527` |
 | ProcessCard | Process card `614:31695` |
-| Breadcrumb | Breadcrumb `217:1418` |
+| BackHeader | Back header `217:1418` |
 | DetailHeader, PageNotification | Detail Header `763:25033`, Page level notification `777:28340` |
 | RightPanel, AgentCard | Right Panel `813:44588`, Agent card `813:45143` |
 | AIChat | AI Chat `819:54398` |

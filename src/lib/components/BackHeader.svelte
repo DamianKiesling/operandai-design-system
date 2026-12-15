@@ -1,5 +1,5 @@
 <!--
-  Breadcrumb — Figma: Breadcrumb (217:1418). Top of a Detail page.
+  Back header — Figma: Back header (217:1418). Top of a Detail page: shows where you are and takes you back one level.
   A back link (arrow + parent name, e.g. "Runs"), then a "/" divider, the current page in semibold, and an optional
   link in the info color (e.g. the run this belongs to).
 -->
@@ -10,7 +10,7 @@
   let { back, title, link }: Props = $props();
 </script>
 
-<nav class="oai-breadcrumb" aria-label="Breadcrumb">
+<nav class="oai-back-header" aria-label="Back">
   <a class="back" href={back.href}><Icon name="arrow-left" /><span>{back.label}</span></a>
   <ol>
     <li aria-current="page"><span class="sep" aria-hidden="true">/</span><span class="current">{title}</span></li>
@@ -19,7 +19,7 @@
 </nav>
 
 <style>
-  .oai-breadcrumb { display: flex; align-items: center; gap: 16px; height: 40px; min-width: 0; }
+  .oai-back-header { display: flex; align-items: center; gap: 16px; height: 40px; min-width: 0; }
   a { text-decoration: none; border-radius: var(--oai-radius-input); }
   a:focus-visible { outline: none; box-shadow: var(--oai-shadow-focus); }
   .back { display: flex; align-items: center; gap: 10px; padding: 10px 0; flex: none; color: var(--oai-color-fg);

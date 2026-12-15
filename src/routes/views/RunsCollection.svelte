@@ -12,7 +12,7 @@
 
   let collapsed = $state(false);
   let searchOpen = $state(false);
-  let chip = $state('active');
+  let chip = $state('mine');
   let query = $state('');
   let tile = $state(-1);
 
@@ -86,8 +86,8 @@
   <CollectionToolbar label="Filter and search runs">
     {#snippet chips()}
       <FilterChipSet size="40" label="Runs" bind:value={chip} options={[
-        { value: 'active', label: 'Active runs', count: 17 }, { value: 'history', label: 'History', count: 3 },
-        { value: 'all', label: 'All runs', count: 3 }, { value: 'mine', label: 'Started by me', count: 1 }
+        { value: 'mine', label: 'My runs', count: 6 }, { value: 'active', label: 'Active', count: 17 },
+        { value: 'history', label: 'History', count: 3 }, { value: 'all', label: 'All runs', count: 3 }
       ]} />
     {/snippet}
     {#snippet search()}<Input label="Search runs" hideLabel placeholder="Search by run or process name…" bind:value={query} />{/snippet}

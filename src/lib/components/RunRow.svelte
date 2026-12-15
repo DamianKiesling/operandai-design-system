@@ -3,6 +3,7 @@
   "One run (an instance of a process): where it is now, status, how long it has waited and on whom, who started it."
   Columns: Run (name, optional assignment Meta, process) · Status · Where it is · Waiting · last column
   (open tasks as a purple Meta, as in Figma, or who started it). Use with TableHeader and the same `columns`.
+  Hover fills the row with color/hover-subtle.
 -->
 <script lang="ts">
   import type { Snippet } from 'svelte';
@@ -44,6 +45,8 @@
 
 <style>
   .oai-run-row { display: grid; align-items: center; column-gap: 36px; padding: 18px 24px; border-bottom: 1px solid var(--oai-color-border-soft); }
+  /* Hover: the same hover-subtle fill as Folder items and every other list row. */
+  .oai-run-row:hover { background: var(--oai-color-hover-subtle); }
   .cell { min-width: 0; display: flex; align-items: center; }
   .stack { flex-direction: column; align-items: flex-start; gap: 4px; }
   .gap6 { gap: 6px; }

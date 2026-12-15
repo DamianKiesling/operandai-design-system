@@ -1,5 +1,7 @@
 <script lang="ts">
   import { tick } from 'svelte';
+  import { base } from '$app/paths';
+  import RunsCollection from './views/RunsCollection.svelte';
   import { slide } from 'svelte/transition';
   import { cubicInOut } from 'svelte/easing';
   import logoMark from '$lib/assets/operandai-mark@4x.png';
@@ -166,6 +168,9 @@
     ] },
     { id: 'chat', label: 'Chat', parts: [
       { id: 'ai-message', label: 'AI message' }, { id: 'human-message', label: 'Human message' }, { id: 'composer', label: 'Composer' }
+    ] },
+    { id: 'views', label: 'Page views', parts: [
+      { id: 'run-collection', label: 'Run collection' }
     ] }
   ];
   const pageOf = (id: string) => pages.find((p) => p.id === id || p.parts.some((s) => s.id === id))?.id ?? 'basics';
@@ -221,7 +226,7 @@
     </div>
   </aside>
 
-  <main class="page">
+  <main class="page" class:wide={page === 'views'}>
   <div id="basics" hidden={page !== 'basics'}>
   <h1>Basics</h1>
   <p class="lede">{keel.throughline}</p>
@@ -682,6 +687,13 @@
       </Composer>
     </div>
   </section>
+
+  <section id="views" hidden={page !== 'views'}>
+    <h1>Page views</h1>
+    <h2 id="run-collection">Run collection</h2>
+    <p class="note">Figma: Collection page (802:37714) with the Runs content, built only from the library. Everything works: collapse the sidebar, hover a task, click a summary tile to filter, search by name. <a href="{base}/views/runs" target="_blank" rel="noopener">Open full screen ↗</a></p>
+    <div class="view-frame"><RunsCollection /></div>
+  </section>
   </main>
 </div>
 
@@ -718,6 +730,7 @@
   .side .parts a { color: var(--oai-color-muted-hover); font-size: 13px; padding: 6px 12px; }
   .side .parts a[aria-current='location'] { color: var(--oai-color-canvas); }
   .page { min-width: 0; max-width: 1240px; padding: 40px 40px 120px; }
+  .page.wide { max-width: none; }
   .shell { background: var(--oai-color-bg); }
   [hidden] { display: none !important; }
   .swatch-group { margin: 28px 0 10px; font-size: var(--oai-font-size-lg); font-weight: var(--oai-font-weight-semibold); }
@@ -755,6 +768,8 @@
   fieldset.plain { border: 0; margin: 0; padding: 0; }
   .status-defs-card { padding: 16px 20px; margin-bottom: 16px; max-width: 640px; }
   /* One fixed, full height for every panel and tab, tall enough for the Task form, so the panel never collapses. */
+  /* A page view at its Figma size: 1080 tall, 16px radius, as wide as the page allows. */
+  .view-frame { height: 1080px; margin-top: 16px; border: 1px solid var(--oai-color-border); border-radius: 16px; overflow: hidden; }
   .panel-col { margin-top: 16px; height: 1170px; }
   .plain-dl { margin: 0; display: flex; flex-direction: column; gap: 8px; }
   .panel-block { display: flex; flex-direction: column; gap: 8px; }

@@ -94,6 +94,7 @@
 
   const ago = (mins: number) => new Date(Date.now() - mins * 60_000);
   const reduceMotion = typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let panelType = $state<'step' | 'task'>('step');
   let questionOpen = $state(true);
   let searchOpen = $state(false);
   let chip = $state('all');
@@ -562,9 +563,10 @@
       <PageNotification status="Queued" message="Waiting for a runner" />
     </div>
     <h2 id="right-panel">Right panel</h2>
-    <p class="note">Three types: Step detail, Task and Run. The body is a slot. Opens, closes and resizes sideways with the layout motion: 1000ms ease-in-and-out, panel and content together.</p>
-    <div class="panels">
-      <div class="panel-col">
+    <p class="note">Two panels: Step detail, and Task and run (one panel; its tabs switch between Task, Run, Activity, Code and Artifacts, the last three empty for now). The body is a slot. Opens, closes and resizes sideways with the layout motion: 1000ms ease-in-and-out, panel and content together.</p>
+    <TabList label="Right panel type" bind:value={panelType} tabs={[{ value: 'step', label: 'Step detail' }, { value: 'task', label: 'Task and run' }]} />
+    <div class="panel-col">
+      {#if panelType === 'step'}
         <RightPanel type="step" title="Resolve PR Findings Issue" onmaximize={() => {}} onhide={() => {}}>
           {#snippet badge()}<Badge tone="success" size="large">Success</Badge>{/snippet}
           <dl class="plain-dl">
@@ -589,44 +591,40 @@
             <p class="panel-text">This step didn’t read or search any knowledge.</p>
           </div>
         </RightPanel>
-      </div>
-      <div class="panel-col">
-        <RightPanel type="task" title="Org CRUD REST APIs" description="Requirements to Pull Request" bind:tab={panelTab}
+      {:else}
+        {#snippet completeTask()}<Button size="small">Complete task</Button>{/snippet}
+        <RightPanel type={panelTab === 'run' ? 'run' : 'task'} title="Org CRUD REST APIs" description="Requirements to Pull Request" bind:tab={panelTab}
           tabs={[{ value: 'task', label: 'Task' }, { value: 'run', label: 'Run' }, { value: 'activity', label: 'Activity' }, { value: 'code', label: 'Code' }, { value: 'artifacts', label: 'Artifacts' }]}
-          onmaximize={() => {}} onhide={() => {}}>
-          <AgentCard title="Evaluate Develop Code stopped" confidence="0%" problem="External dependency">
-            Checked platform_action tool availability: the “Available actions” list is empty. Tried several action names (list-comments, get-pr, list-actions); all…
-          </AgentCard>
-          <div class="task-form">
-            <div><h3 class="form-title">Complete task</h3><p class="form-sub">Filled in by the agent from your answer. Check it, then complete.</p></div>
-            <LabelValue label="Decision" type="vertical">Waiting for your response in chat</LabelValue>
-            <Input label="What went wrong" multiline rows={4} value="The Bitbucket integration is not configured for this environment. The automated review loop could not read PR 18’s review comments or record finding decisions because the required platform actions (list-comments, get-pr) aren’t available." />
-            <Input label="Instructions for retry" multiline rows={1} value="No verdict: the tool had no available actions." />
-            <Input label="Chat summary" multiline rows={1} value="Explained the stall; recommended a retry." />
-            <div class="files"><LabelValue label="Files you changed" type="vertical">Upload changed files while working through this problem.</LabelValue><Button variant="secondary" size="small">Upload file</Button></div>
-            <Input label="Notes (optional)" multiline rows={1} />
-          </div>
-          {#snippet actions()}<Button size="small">Complete task</Button>{/snippet}
+          onmaximize={() => {}} onhide={() => {}} actions={panelTab === 'task' ? completeTask : undefined}>
+          {#if panelTab === 'task'}
+            <AgentCard title="Evaluate Develop Code stopped" confidence="0%" problem="External dependency">
+              Checked platform_action tool availability: the “Available actions” list is empty. Tried several action names (list-comments, get-pr, list-actions); all…
+            </AgentCard>
+            <div class="task-form">
+              <div><h3 class="form-title">Complete task</h3><p class="form-sub">Filled in by the agent from your answer. Check it, then complete.</p></div>
+              <LabelValue label="Decision" type="vertical">Waiting for your response in chat</LabelValue>
+              <Input label="What went wrong" multiline rows={4} value="The Bitbucket integration is not configured for this environment. The automated review loop could not read PR 18’s review comments or record finding decisions because the required platform actions (list-comments, get-pr) aren’t available." />
+              <Input label="Instructions for retry" multiline rows={1} value="No verdict: the tool had no available actions." />
+              <Input label="Chat summary" multiline rows={1} value="Explained the stall; recommended a retry." />
+              <div class="files"><LabelValue label="Files you changed" type="vertical">Upload changed files while working through this problem.</LabelValue><Button variant="secondary" size="small">Upload file</Button></div>
+              <Input label="Notes (optional)" multiline rows={1} />
+            </div>
+          {:else if panelTab === 'run'}
+            <div class="run-head"><span>Run Details</span><a href="#run-step">Full map ↗</a></div>
+            <div class="run-steps">
+              <span class="panel-section pad">Previous run steps</span>
+              <RunStep title="Resolve PR Findings Issue" status="Stuck" type="Agent" description="Agent works through the reviewer’s open findings on the PR" duration="1m 18s" />
+              <RunStep title="Evaluate Code" status="Stuck" type="Agent" note="escalate" description="Agent checks the finding responses against the new commit" duration="1m 18s" />
+              <RunStep title="Evaluator Router" status="Done" type="Router" description="A person helps a step that got stuck or wasn’t confident enough to carry on." duration="1m 18s" />
+              <span class="panel-section pad">This run step</span>
+              <RunStep title="Resolve PR Findings Issue" status="Needs you" type="Human" role="Software Engineer" description="A person helps a step that got stuck or wasn’t confident enough to carry on." duration="1m 18s" selected current />
+              <span class="panel-section pad">Next run steps</span>
+              <RunStep title="Resolve PR Findings Issue" status="Queued" type="Router" description="A person helps a step that got stuck or wasn’t confident enough to carry on." />
+              <RunStep title="Cleanup Agent Workspace" status="Queued" type="System" description="Removes the run’s working copy of the code." />
+            </div>
+          {/if}
         </RightPanel>
-      </div>
-      <div class="panel-col">
-        <RightPanel type="run" title="Org CRUD REST APIs" description="Requirements to Pull Request" tab="run"
-          tabs={[{ value: 'task', label: 'Task' }, { value: 'run', label: 'Run' }, { value: 'activity', label: 'Activity' }, { value: 'code', label: 'Code' }, { value: 'artifacts', label: 'Artifacts' }]}
-          onmaximize={() => {}} onhide={() => {}}>
-          <div class="run-head"><span>Run Details</span><a href="#run-step">Full map ↗</a></div>
-          <div class="run-steps">
-            <span class="panel-section pad">Previous run steps</span>
-            <RunStep title="Resolve PR Findings Issue" status="Stuck" type="Agent" description="Agent works through the reviewer’s open findings on the PR" duration="1m 18s" />
-            <RunStep title="Evaluate Code" status="Stuck" type="Agent" note="escalate" description="Agent checks the finding responses against the new commit" duration="1m 18s" />
-            <RunStep title="Evaluator Router" status="Done" type="Router" description="A person helps a step that got stuck or wasn’t confident enough to carry on." duration="1m 18s" />
-            <span class="panel-section pad">This run step</span>
-            <RunStep title="Resolve PR Findings Issue" status="Needs you" type="Human" role="Software Engineer" description="A person helps a step that got stuck or wasn’t confident enough to carry on." duration="1m 18s" selected current />
-            <span class="panel-section pad">Next run steps</span>
-            <RunStep title="Resolve PR Findings Issue" status="Queued" type="Router" description="A person helps a step that got stuck or wasn’t confident enough to carry on." />
-            <RunStep title="Cleanup Agent Workspace" status="Queued" type="System" description="Removes the run’s working copy of the code." />
-          </div>
-        </RightPanel>
-      </div>
+      {/if}
     </div>
     <h2 id="agent-card">Agent card</h2>
     <div style="max-width:540px">
@@ -743,9 +741,7 @@
   .stack.wide { align-items: stretch; max-width: 900px; }
   fieldset.plain { border: 0; margin: 0; padding: 0; }
   .status-defs-card { padding: 16px 20px; margin-bottom: 16px; max-width: 640px; }
-  .panels { display: flex; gap: 0; overflow-x: auto; }
-  .panels > * { flex: none; }
-  .panel-col { height: 1080px; }
+  .panel-col { margin-top: 16px; }
   .plain-dl { margin: 0; display: flex; flex-direction: column; gap: 8px; }
   .panel-block { display: flex; flex-direction: column; gap: 8px; }
   .panel-section { display: block; padding: 4px 0; font-size: var(--oai-font-size-xs); line-height: var(--oai-font-line-height-xs); font-weight: var(--oai-font-weight-semibold); text-transform: uppercase; letter-spacing: 0.04em; color: var(--oai-color-muted-fg); }

@@ -3,7 +3,7 @@
   "color": {
     "$type": "color",
     "bg": {
-      "$value": "#ffffff",
+      "$value": "#f6f5f3",
       "$description": "Card and panel surface: where a person takes action.",
       "$extensions": {
         "mode": {

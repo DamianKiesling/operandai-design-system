@@ -563,8 +563,8 @@
       <PageNotification status="Queued" message="Waiting for a runner" />
     </div>
     <h2 id="right-panel">Right panel</h2>
-    <p class="note">Two panels: Step detail, and Task and run (one panel; its tabs switch between Task, Run, Activity, Code and Artifacts, the last three empty for now). The body is a slot. Opens, closes and resizes sideways with the layout motion: 1000ms ease-in-and-out, panel and content together.</p>
-    <TabList label="Right panel type" bind:value={panelType} tabs={[{ value: 'step', label: 'Step detail' }, { value: 'task', label: 'Task and run' }]} />
+    <p class="note">Two panels: Step panel and Task panel. The Task panel's tabs switch between Task, Run, Activity, Code and Artifacts (the last three empty for now). The panel keeps one full height whatever it shows. The body is a slot. Opens, closes and resizes sideways with the layout motion: 1000ms ease-in-and-out, panel and content together.</p>
+    <TabList label="Right panel type" bind:value={panelType} tabs={[{ value: 'step', label: 'Step panel' }, { value: 'task', label: 'Task panel' }]} />
     <div class="panel-col">
       {#if panelType === 'step'}
         <RightPanel type="step" title="Resolve PR Findings Issue" onmaximize={() => {}} onhide={() => {}}>
@@ -741,7 +741,8 @@
   .stack.wide { align-items: stretch; max-width: 900px; }
   fieldset.plain { border: 0; margin: 0; padding: 0; }
   .status-defs-card { padding: 16px 20px; margin-bottom: 16px; max-width: 640px; }
-  .panel-col { margin-top: 16px; }
+  /* One fixed, full height for every panel and tab, tall enough for the Task form, so the panel never collapses. */
+  .panel-col { margin-top: 16px; height: 1170px; }
   .plain-dl { margin: 0; display: flex; flex-direction: column; gap: 8px; }
   .panel-block { display: flex; flex-direction: column; gap: 8px; }
   .panel-section { display: block; padding: 4px 0; font-size: var(--oai-font-size-xs); line-height: var(--oai-font-line-height-xs); font-weight: var(--oai-font-weight-semibold); text-transform: uppercase; letter-spacing: 0.04em; color: var(--oai-color-muted-fg); }

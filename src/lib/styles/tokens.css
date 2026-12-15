@@ -38,6 +38,9 @@
   --oai-color-sheet-border: #e7e7e3;
   --oai-color-option-number-bg: #f4f4f1;
   --oai-color-eyebrow: #77766e;
+  --oai-color-code-key: #a63b0b;
+  --oai-color-code-string: #09664b;
+  --oai-color-code-number: #651fff;
   --oai-status-info-bg: #e0f2fe;
   --oai-status-info-bg-subtle: #e0f2fe99;
   --oai-status-info-fg: #0369a1;
@@ -161,6 +164,9 @@
   --oai-color-sheet-border: #ffffff1a;
   --oai-color-option-number-bg: #252e3d;
   --oai-color-eyebrow: #a3aab8;
+  --oai-color-code-key: #f0a27a;
+  --oai-color-code-string: #6fd3ab;
+  --oai-color-code-number: #b39dff;
   --oai-status-info-bg: #0c2a3f;
   --oai-status-info-bg-subtle: #0c2a3f;
   --oai-status-info-fg: #38bdf8;

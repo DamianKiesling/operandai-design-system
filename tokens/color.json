@@ -366,6 +366,36 @@
         },
         "darkProvisional": true
       }
+    },
+    "code-key": {
+      "$value": "#a63b0b",
+      "$description": "JSON keys in code and Step outputs. Hard-coded in Figma (Step output viewer), not a variable there yet.",
+      "$extensions": {
+        "mode": {
+          "dark": "#f0a27a"
+        },
+        "darkProvisional": true
+      }
+    },
+    "code-string": {
+      "$value": "#09664b",
+      "$description": "String values in code and Step outputs. Hard-coded in Figma, not a variable there yet.",
+      "$extensions": {
+        "mode": {
+          "dark": "#6fd3ab"
+        },
+        "darkProvisional": true
+      }
+    },
+    "code-number": {
+      "$value": "#651fff",
+      "$description": "Numbers in code and Step outputs. Hard-coded in Figma, not a variable there yet.",
+      "$extensions": {
+        "mode": {
+          "dark": "#b39dff"
+        },
+        "darkProvisional": true
+      }
     }
   },
   "status": {

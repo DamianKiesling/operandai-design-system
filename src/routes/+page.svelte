@@ -25,7 +25,8 @@
     { title: 'Actions', names: ['destructive', 'destructive-hover'] },
     { title: 'Agent', names: ['agent-bg', 'agent-fg', 'agent-accent'] },
     { title: 'Sidebar', names: ['sidebar-bg', 'sidebar-hover', 'sidebar-active', 'sidebar-search-bg', 'sidebar-search-border', 'sidebar-muted-fg'] },
-    { title: 'Composer', names: ['sheet-border', 'option-number-bg'] }
+    { title: 'Composer', names: ['sheet-border', 'option-number-bg'] },
+    { title: 'Code', names: ['code-key', 'code-string', 'code-number'] }
   ].map((g) => ({ ...g, names: g.names.map((n) => 'color-' + n) }));
   const statusGroup = {
     title: 'Status',
@@ -95,6 +96,25 @@
   const ago = (mins: number) => new Date(Date.now() - mins * 60_000);
   const reduceMotion = typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   let panelType = $state<'step' | 'task'>('step');
+  const stepOutput = {
+    id: '8c850567-3704-405c-a561-6751efa46d76',
+    data: { base_sha: 'd572586325b7', head_sha: 'b677665e15b3', snapshot_id: 'fc7304b8-5d33-4f5a-b141-5abfbde39854', waited_seconds: 0, cold_review_status: 'ready' }
+  };
+  // Split pretty-printed JSON into keys, strings and numbers so each gets its Figma color; punctuation stays plain.
+  function jsonTokens(value: unknown) {
+    const text = JSON.stringify(value, null, 2);
+    const out: { k?: 'key' | 'string' | 'number'; v: string }[] = [];
+    const re = /("(?:\\.|[^"\\])*")(\s*:)?|(-?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?)|(true|false|null)/g;
+    let last = 0;
+    for (const m of text.matchAll(re)) {
+      if (m.index > last) out.push({ v: text.slice(last, m.index) });
+      if (m[1]) { out.push({ k: m[2] ? 'key' : 'string', v: m[1] }); if (m[2]) out.push({ v: m[2] }); }
+      else out.push({ k: 'number', v: m[0] });
+      last = m.index + m[0].length;
+    }
+    if (last < text.length) out.push({ v: text.slice(last) });
+    return out;
+  }
   let questionOpen = $state(true);
   let searchOpen = $state(false);
   let chip = $state('all');
@@ -576,15 +596,7 @@
           </dl>
           <div class="panel-block">
             <span class="panel-section">Step outputs</span>
-            <pre class="output">{'{'}
-  "id": "8c850567-3704-405c-a561-6751efa46d76",
-  "data": {'{'}
-    "base_sha": "d572586325b7",
-    "head_sha": "b677665e15b3",
-    "waited_seconds": 0,
-    "cold_review_status": "ready"
-  {'}'}
-{'}'}</pre>
+            <pre class="output">{#each jsonTokens(stepOutput) as t}{#if t.k}<span class="j-{t.k}">{t.v}</span>{:else}{t.v}{/if}{/each}</pre>
           </div>
           <div class="panel-block">
             <span class="panel-section">Knowledge used</span>
@@ -747,7 +759,11 @@
   .panel-block { display: flex; flex-direction: column; gap: 8px; }
   .panel-section { display: block; padding: 4px 0; font-size: var(--oai-font-size-xs); line-height: var(--oai-font-line-height-xs); font-weight: var(--oai-font-weight-semibold); text-transform: uppercase; letter-spacing: 0.04em; color: var(--oai-color-muted-fg); }
   .panel-section.pad { padding: 4px 8px; }
-  .output { margin: 0; padding: 12px 13px; border-radius: 4px; background: var(--oai-color-sidebar-hover); border: 1px solid var(--oai-color-border-soft); font-family: var(--oai-font-family-mono); font-size: var(--oai-font-size-xs); line-height: var(--oai-font-line-height-xs); color: var(--oai-color-fg); overflow: auto; }
+  /* Syntax colors from Figma's Step output viewer. */
+  .j-key { color: var(--oai-color-code-key); }
+  .j-string { color: var(--oai-color-code-string); }
+  .j-number { color: var(--oai-color-code-number); }
+  .output { margin: 0; padding: 12px 13px; border-radius: 4px; background: color-mix(in srgb, var(--oai-color-sidebar-hover) 10%, transparent); border: 1px solid var(--oai-color-border-soft); font-family: var(--oai-font-family-mono); font-size: var(--oai-font-size-xs); line-height: var(--oai-font-line-height-xs); color: var(--oai-color-fg); overflow: auto; }
   .panel-text { margin: 16px 0; font-size: var(--oai-font-size-sm); line-height: var(--oai-font-line-height-sm); color: var(--oai-color-fg); }
   .task-form { display: flex; flex-direction: column; gap: 12px; }
   .form-title { margin: 0; font-size: 28px; line-height: 34px; font-weight: var(--oai-font-weight-normal); color: var(--oai-color-primary); }

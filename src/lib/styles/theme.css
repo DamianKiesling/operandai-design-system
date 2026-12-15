@@ -39,6 +39,9 @@
   --color-oai-sheet-border: var(--oai-color-sheet-border);
   --color-oai-option-number-bg: var(--oai-color-option-number-bg);
   --color-oai-eyebrow: var(--oai-color-eyebrow);
+  --color-oai-code-key: var(--oai-color-code-key);
+  --color-oai-code-string: var(--oai-color-code-string);
+  --color-oai-code-number: var(--oai-color-code-number);
   --color-oai-status-info-bg: var(--oai-status-info-bg);
   --color-oai-status-info-bg-subtle: var(--oai-status-info-bg-subtle);
   --color-oai-status-info-fg: var(--oai-status-info-fg);

@@ -158,6 +158,12 @@
     window.addEventListener('hashchange', go);
     return () => window.removeEventListener('hashchange', go);
   });
+  const navTasks: { label: string; title: string; meta: string; dot: 'human-input' | 'running'; context: string[]; claim?: boolean }[] = [
+    { label: 'Process Catalog', title: 'Review Process Catalog changes', meta: 'Nov 23', dot: 'human-input', context: ['UX session 1', 'Process Catalog'] },
+    { label: 'Code review · UX session 1', title: 'Code review', meta: 'Nov 23', dot: 'running', context: ['UX session 1', 'PR Findings Loop Bitbucket'] },
+    { label: 'Resolve plan · Roles CRUD', title: 'Resolve PR Findings Issue', meta: 'Nov 23', dot: 'human-input', context: ['Roles CRUD', 'PR Findings Loop Bitbucket'], claim: true },
+    { label: 'Requirements · Users', title: 'Confirm requirements', meta: 'Nov 22', dot: 'human-input', context: ['Users', 'Requirements Loop'] }
+  ];
 </script>
 
 <div class="shell">
@@ -449,7 +455,7 @@
   <section id="nav" hidden={page !== 'nav'}>
     <h1>Navigation</h1>
     <h2 id="sidebar">Sidebar</h2>
-    <p class="note">One sidebar. Use the panel button to collapse it; when collapsed, hover the logo to get the button back and expand it.</p>
+    <p class="note">One sidebar. Use the panel button to collapse it; when collapsed, hover the logo to get the button back and expand it. Hover or tab to a task under Task Inbox to open its Nav popover.</p>
     <div class="row top">
       <div class="sidebar-frame">
         <Sidebar userName="Jamie Robertson" bind:collapsed={sidebarCollapsed} onsearch={() => (searchOpen = true)}>
@@ -459,18 +465,20 @@
             <NavItem icon="play" label="Runs" />
           {/snippet}
           <NavItem icon="inbox" label="Task Inbox" active />
-          <NavItem type="child" label="Process Catalog">{#snippet trailing()}<StatusDot status="human-input" />{/snippet}</NavItem>
-          <NavItem type="child" label="Code review · UX session 1">{#snippet trailing()}<StatusDot status="running" />{/snippet}</NavItem>
-          <NavItem type="child" label="Resolve plan · Roles CRUD">{#snippet trailing()}<StatusDot status="human-input" />{/snippet}</NavItem>
-          <NavItem type="child" label="Requirements · Users">{#snippet trailing()}<StatusDot status="human-input" />{/snippet}</NavItem>
+          {#each navTasks as t (t.label)}
+            <NavItem type="child" label={t.label}>
+              {#snippet trailing()}<StatusDot status={t.dot} />{/snippet}
+              {#snippet popover()}
+                <NavPopover title={t.title} meta={t.meta} status={t.dot} context={t.context}>
+                  {#snippet action()}{#if t.claim}<Button variant="secondary" size="small">Claim</Button>{/if}{/snippet}
+                </NavPopover>
+              {/snippet}
+            </NavItem>
+          {/each}
           <NavItem type="more" label="See all" />
         </Sidebar>
       </div>
       <div class="stack">
-        <NavPopover title="Resolve PR Findings Issue" meta="Nov 23" status="Needs you" context={['UX session 1', 'PR Findings Loop Bitbucket']}>
-          {#snippet action()}<Button variant="secondary" size="small">Claim</Button>{/snippet}
-        </NavPopover>
-        <Button variant="secondary" size="small" onclick={() => (searchOpen = true)}>Open global search (⌘K)</Button>
         <FolderList bind:selected={folder}
           views={[{ id: 'pinned', label: 'Pinned', count: 2 }]}
           folders={[{ id: 'eng', label: 'Engineering', count: 2, children: [{ id: 'research', label: 'Research', count: 2 }] }, { id: 'ops', label: 'Operations', count: 2 }, { id: 'itm', label: 'Idea to Market', count: 2 }]} />

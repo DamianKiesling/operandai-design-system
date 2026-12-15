@@ -91,6 +91,7 @@
   $effect(() => { document.documentElement.dataset.theme = dark ? 'dark' : 'light'; });
 
   const ago = (mins: number) => new Date(Date.now() - mins * 60_000);
+  let questionOpen = $state(true);
   let searchOpen = $state(false);
   let chip = $state('all');
   let answer = $state<string | undefined>(undefined);
@@ -646,11 +647,12 @@
       <HumanChat sentAt={ago(4)}>I would like to see more about option 2</HumanChat>
     </div>
     <h2 id="composer">Composer</h2>
-    <p class="note">Shown with a question sheet open above the input.</p>
+    <p class="note">"1 agent question" opens and closes the Question sheet above the input; the sheet's X closes it too.</p>
     <div class="chat-demo">
       <Composer>
         {#snippet sheet()}
-          <QuestionSheet question="How do you want to handle this PR?" bind:value={answer} onclose={() => {}}
+          {#if questionOpen}<div id="composer-question">
+          <QuestionSheet question="How do you want to handle this PR?" bind:value={answer} onclose={() => (questionOpen = false)}
             options={[
               { value: 'approve', label: 'Approve', description: 'You will manually review and merge PR #18 in Bitbucket yourself', recommended: true },
               { value: 'revise', label: 'Revise', description: 'Have platform team add Bitbucket integration, then retry.' },
@@ -658,8 +660,9 @@
             ]}>
             {#snippet actions()}<Button variant="secondary" size="small">I will answer in chat</Button><Button size="small">Send answers</Button>{/snippet}
           </QuestionSheet>
+          </div>{/if}
         {/snippet}
-        {#snippet toolbar()}<Badge tone="neutral">Checks 0 of 1</Badge><Badge tone="agent">1 agent question</Badge>{/snippet}
+        {#snippet toolbar()}<Badge tone="neutral">Checks 0 of 1</Badge><Badge tone="agent" onclick={() => (questionOpen = !questionOpen)} expanded={questionOpen} controls="composer-question">1 agent question</Badge>{/snippet}
         {#snippet tools()}<IconButton icon="search" label="Search the conversation" variant="ghost" /><IconButton icon="plus" label="Add" variant="ghost" />{/snippet}
         {#snippet status()}<Badge tone="neutral">claude-opus-4.5</Badge>{/snippet}
       </Composer>

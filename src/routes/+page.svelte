@@ -4,11 +4,9 @@
   import keel from '../../keel.json';
   import {
     Button, IconButton, Badge, StatusBadge, StatusDot, Meta, Avatar, Timestamp, FilterChip, FilterChipSet, LabelValue,
-    Input, Select, InlineFilter, CollectionSearch, NavItem, Sidebar, NavPopover, FolderList, SummaryTile, SummaryRow,
+    Input, Select, InlineFilter, CollectionSearch, StepRow, NavItem, Sidebar, NavPopover, FolderList, SummaryTile, SummaryRow,
     TableHeader, RunRow, ProcessCard, DetailAppBar, HumanChat, QuestionSheet, Composer, RoleAssignmentRow, GlobalSearchDialog,
-    RunStatus, RunType, RunStep, Tab, TabList, Tooltip, DropdownMenu, Checkbox, Radio, Switch, PageNotification,
-    CollectionToolbar, RightPanel, AgentCard, AIChat, DetailHeader,
-    Icon, icons, runStatuses, runStatusDefs, suggestedTiles, type IconName, type RunStatusName
+    Icon, icons, runStatuses, suggestedTiles, type IconName
   } from '$lib';
 
   type Tok = { type?: string; light: string; dark?: string; description?: string; keel?: string[]; darkProvisional?: boolean };
@@ -95,21 +93,6 @@
   let answer = $state<string | undefined>('retry');
   let actor = $state('');
   let folder = $state('pinned');
-  let panelTab = $state('task');
-  let viewTab = $state('my');
-  let selectedStep = $state(1);
-  let agree = $state(true);
-  let notify = $state(false);
-  let followUp = $state(true);
-  let urgency = $state('normal');
-  let menuOpen = $state(false);
-  const runStatusNames = Object.keys(runStatusDefs) as RunStatusName[];
-  const steps = [
-    { title: 'Evaluator Router', status: 'Done', type: 'Router', description: 'Routes the run on the evaluator’s verdict.', duration: '1s' },
-    { title: 'Evaluate Code', status: 'Retried', type: 'Agent', note: '2 tries', description: 'Agent checks the finding responses against the new commit.', duration: '1m 18s' },
-    { title: 'Resolve PR Findings Issue', status: 'Needs you', type: 'Human', role: 'Software Engineer', description: 'A person helps a step that got stuck or wasn’t confident enough to carry on.', duration: '3h' },
-    { title: 'Cleanup Agent Workspace', status: 'Queued', type: 'System', description: 'Removes the run’s working copy of the code.' }
-  ] as const;
 
   // Left-nav pages. Each shows on its own; Basics also lists its parts.
   const pages = [
@@ -121,22 +104,19 @@
       { id: 'button', label: 'Button' }, { id: 'icon-button', label: 'Icon button' }
     ] },
     { id: 'status', label: 'Status', parts: [
-      { id: 'avatar', label: 'Avatar' }, { id: 'badge', label: 'Badge' }, { id: 'status-badge', label: 'Status badge' }, { id: 'status-dot', label: 'Status dot' }, { id: 'run-status', label: 'Run status' }, { id: 'run-type', label: 'Run type' }, { id: 'meta', label: 'Meta' }, { id: 'tooltip', label: 'Tooltip' }, { id: 'timestamp', label: 'Timestamp' }
+      { id: 'avatar', label: 'Avatar' }, { id: 'badge', label: 'Badge' }, { id: 'status-badge', label: 'Status badge' }, { id: 'status-dot', label: 'Status dot' }, { id: 'meta', label: 'Meta' }, { id: 'timestamp', label: 'Timestamp' }
     ] },
     { id: 'forms', label: 'Forms', parts: [
-      { id: 'input-select', label: 'Input & select' }, { id: 'collection-search', label: 'Collection search' }, { id: 'filter-chips', label: 'Filter chips' }, { id: 'label-value', label: 'Label value' }, { id: 'role-assignment-row', label: 'Role assignment row' }, { id: 'choices', label: 'Checkbox, radio & switch' }
+      { id: 'input-select', label: 'Input & select' }, { id: 'collection-search', label: 'Collection search' }, { id: 'filter-chips', label: 'Filter chips' }, { id: 'label-value', label: 'Label value' }, { id: 'role-assignment-row', label: 'Role assignment row' }
     ] },
     { id: 'nav', label: 'Navigation', parts: [
-      { id: 'sidebar', label: 'Sidebar' }, { id: 'detail-app-bar', label: 'Detail app bar' }, { id: 'tabs', label: 'Tabs' }, { id: 'dropdown-menu', label: 'Dropdown menu' }
+      { id: 'sidebar', label: 'Sidebar' }, { id: 'detail-app-bar', label: 'Detail app bar' }
     ] },
     { id: 'collections', label: 'Collections', parts: [
-      { id: 'summary-tiles', label: 'Summary tiles' }, { id: 'collection-toolbar', label: 'Collection toolbar' }, { id: 'run-list', label: 'Run list' }, { id: 'run-step', label: 'Run step' }, { id: 'process-card', label: 'Process card' }
-    ] },
-    { id: 'detail', label: 'Detail', parts: [
-      { id: 'detail-header', label: 'Detail header' }, { id: 'page-notification', label: 'Page notification' }, { id: 'right-panel', label: 'Right panel' }, { id: 'agent-card', label: 'Agent card' }
+      { id: 'summary-tiles', label: 'Summary tiles' }, { id: 'run-list', label: 'Run list' }, { id: 'step-row', label: 'Step row' }, { id: 'process-card', label: 'Process card' }
     ] },
     { id: 'chat', label: 'Chat', parts: [
-      { id: 'ai-message', label: 'AI message' }, { id: 'human-message', label: 'Human message' }, { id: 'composer', label: 'Composer' }
+      { id: 'human-message', label: 'Human message' }, { id: 'composer', label: 'Composer' }
     ] }
   ];
   const pageOf = (id: string) => pages.find((p) => p.id === id || p.parts.some((s) => s.id === id))?.id ?? 'basics';
@@ -349,29 +329,10 @@
     <div class="row">
       {#each ['running', 'human-input', 'done', 'failed'] as const as s}<span class="inline"><StatusDot status={s} /> <code>{s}</code></span>{/each}
     </div>
-    <h2 id="run-status">Run status</h2>
-    <p class="note">Run and step status: one glyph and one or two words. The icon, tone and label come with the status, so each shape means one thing (Keel K3, K4). Default (14px) for lists and tables, large (20px) for the run route and page notifications.</p>
-    <div class="card status-defs-card">
-      <dl class="status-defs">
-        {#each runStatusNames as s}<dt><RunStatus status={s} /></dt><dd>{runStatusDefs[s].meaning}</dd>{/each}
-      </dl>
-    </div>
-    <div class="row wrap">{#each runStatusNames as s}<RunStatus status={s} size="large" />{/each}</div>
-    <p class="note">Icon only, for the run route, tables and the sidebar. The word moves into the tooltip and accessible name.</p>
-    <div class="row wrap">{#each runStatusNames as s}<Tooltip text={s}><RunStatus status={s} size="large" showLabel={false} /></Tooltip>{/each}</div>
-    <h2 id="run-type">Run type</h2>
-    <p class="note">Who does a step. People show by role.</p>
-    <div class="row wrap"><RunType type="Agent" /><RunType type="Router" /><RunType type="System" /><RunType type="Human" role="Software Engineer" /></div>
     <h2 id="meta">Meta</h2>
     <div class="row wrap">
       {#each ['neutral', 'warning', 'info', 'success', 'danger', 'purple'] as const as t}<Meta tone={t} icon="message-circle">{t}</Meta>{/each}
     </div>
-    <div class="row wrap">
-      {#each ['neutral', 'warning', 'info', 'success', 'danger', 'purple'] as const as t}<Meta tone={t} size="large" icon="message-circle">{t}</Meta>{/each}
-    </div>
-    <h2 id="tooltip">Tooltip</h2>
-    <p class="note">Hover or focus the button.</p>
-    <div class="row"><Tooltip text="Hide panel"><IconButton icon="panel-right" label="Hide panel" variant="ghost" /></Tooltip></div>
     <h2 id="timestamp">Timestamp</h2>
     <p class="note"><strong>Rule: the month is always a 3-letter abbreviation (Nov) or written in full (November), never a number.</strong> 03/04/2026 is March 4 in the US and 3 April in most other countries; Mar 4, 2026 means the same thing to everyone.</p>
     <div class="row wrap">
@@ -422,26 +383,6 @@
         responsibilities={[{ label: 'Label', value: 'Value' }, { label: 'Label', value: 'Value' }]}
         actors={[{ value: 'jamie', label: 'Jamie Robertson' }, { value: 'yufeng', label: 'Yufeng Lin' }]} />
     </div>
-    <h2 id="choices">Checkbox, radio &amp; switch</h2>
-    <div class="row top">
-      <div class="stack">
-        <Checkbox label="Accept terms and conditions" bind:checked={agree} />
-        <Checkbox label="Notify the reviewer" bind:checked={notify} />
-        <Checkbox label="Some steps selected" indeterminate />
-        <Checkbox label="Disabled" disabled />
-      </div>
-      <fieldset class="stack plain">
-        <legend class="note">Urgency</legend>
-        <Radio name="urgency" label="Normal" value="normal" bind:group={urgency} />
-        <Radio name="urgency" label="High" value="high" bind:group={urgency} />
-        <Radio name="urgency" label="Disabled" value="off" disabled bind:group={urgency} />
-      </fieldset>
-      <div class="stack">
-        <span class="inline"><Switch label="Follow up automatically" bind:checked={followUp} /> Follow up automatically</span>
-        <span class="inline"><Switch label="Email me" /> Email me</span>
-        <span class="inline"><Switch label="Disabled" disabled /> Disabled</span>
-      </div>
-    </div>
   </section>
 
   <section id="nav" hidden={page !== 'nav'}>
@@ -481,15 +422,6 @@
     </div>
     <h2 id="detail-app-bar">Detail app bar</h2>
     <div class="panel pad"><DetailAppBar parent={{ label: 'Runs', href: '#collections', icon: 'play' }} title="UX session 1" onexpand={() => {}} onpanel={() => {}} /></div>
-    <h2 id="tabs">Tabs</h2>
-    <p class="note">Left and right arrow keys move between tabs.</p>
-    <TabList label="Runs" bind:value={viewTab} tabs={[{ value: 'my', label: 'My runs' }, { value: 'active', label: 'Active' }, { value: 'history', label: 'History' }]} />
-    <h2 id="dropdown-menu">Dropdown menu</h2>
-    <div class="row top">
-      <DropdownMenu label="Run actions" items={[
-        { label: 'Open task', shortcut: ['⌘', 'O'] }, { label: 'Copy run link', shortcut: ['⌘', 'L'] }, { label: 'Diagnose' }, 'separator', { label: 'Cancel run', disabled: true }
-      ]} />
-    </div>
   </section>
 
   <section id="collections" hidden={page !== 'collections'}>
@@ -501,21 +433,15 @@
       <SummaryTile value={4} label={suggestedTiles[1]} onclick={() => {}} selected />
       <SummaryTile value={2} label={suggestedTiles[2]} />
     </SummaryRow>
-    <h2 id="collection-toolbar">Collection toolbar</h2>
-    <CollectionToolbar>
-      {#snippet chips()}<FilterChipSet size="40" bind:value={chip} options={[{ value: 'all', label: 'All', count: 17 }, { value: 'needs', label: 'Needs you', count: 3 }, { value: 'running', label: 'Running', count: 9 }]} />{/snippet}
-      {#snippet search()}<Input label="Search runs" placeholder="Search runs…" />{/snippet}
-    </CollectionToolbar>
     <h2 id="run-list">Run list (Header + Run row)</h2>
     <div class="panel" role="table" aria-label="Runs">
       <TableHeader titles={['Run', 'Status', 'Where it is', 'Waiting', 'Started']} />
       <RunRow name="Org CRUD REST APIs" process="Requirements to Pull Request" status="Stopped, needs a person" stepType="Human" stepIcon="user" stepName="Create feature branch" waited="4 days ago" waitingOn="by you" startedBy="Jamie Robertson" href="#collections" />
     </div>
-    <h2 id="run-step">Run step</h2>
-    <p class="note">Click a row to open it in the right panel (grey = selected). The left bar and “Current” tag mark the step the run is on, so it reads apart from selection. Replaces Step row.</p>
-    <div class="panel pad">
-      {#each steps as st, i}
-        <RunStep {...st} selected={selectedStep === i} current={st.status === 'Needs you'} onclick={() => (selectedStep = i)} onmore={() => {}} />
+    <h2 id="step-row">Step row</h2>
+    <div class="panel">
+      {#each ['done', 'active', 'waiting', 'failed', 'pending'] as const as st}
+        <StepRow state={st} title="Step name" description="What the step does." duration="0s" />
       {/each}
     </div>
     <h2 id="process-card">Process card</h2>
@@ -524,52 +450,8 @@
     </div>
   </section>
 
-  <section id="detail" hidden={page !== 'detail'}>
-    <h1>Detail</h1>
-    <h2 id="detail-header">Detail header</h2>
-    <DetailHeader title="UX session 1" description="PR Findings Loop Bitbucket · Started by Jeff">
-      {#snippet badge()}<RunStatus status="Needs you" />{/snippet}
-      {#snippet titleAction()}<IconButton icon="folder" label="Move to folder" variant="ghost" />{/snippet}
-      {#snippet actions()}<Button variant="ghost" size="small">Diagnose</Button><Button variant="ghost" size="small">Pause</Button><IconButton icon="ellipsis" label="Run actions" variant="ghost" />{/snippet}
-      {#snippet progress()}8 of 13 steps complete{/snippet}
-      {#snippet time()}<Meta tone="success">In sync</Meta> Total time: 334h 34m 48s{/snippet}
-    </DetailHeader>
-    <h2 id="page-notification">Page notification</h2>
-    <div class="stack wide">
-      <PageNotification type="warning" status="Needs you" message="Stuck on step, Resolve PR Findings Issue">{#snippet action()}<Button variant="ghost" size="small">Open task</Button>{/snippet}</PageNotification>
-      <PageNotification type="danger" status="Failed" message="Create Feature Branch failed: the branch is already checked out">{#snippet action()}<Button variant="ghost" size="small">Diagnose</Button>{/snippet}</PageNotification>
-      <PageNotification type="info" status="Running" message="Develop Code is running, try 3" />
-      <PageNotification status="Queued" message="Waiting for a runner" />
-    </div>
-    <h2 id="right-panel">Right panel</h2>
-    <p class="note">Opens, closes and resizes sideways with the layout motion: 1000ms ease-in-and-out, panel and content together.</p>
-    <div class="panel-frame">
-      <RightPanel title="Org CRUD REST APIs" description="Requirements to Pull Request" bind:tab={panelTab}
-        tabs={[{ value: 'task', label: 'Task' }, { value: 'run', label: 'Run' }, { value: 'activity', label: 'Activity' }, { value: 'code', label: 'Code' }, { value: 'artifacts', label: 'Artifacts' }]}
-        onmaximize={() => {}} onhide={() => {}}>
-        <AgentCard title="Evaluate Develop Code stopped" confidence="0%" problem="Missing integration">
-          Checked platform_action tool availability: the “Available actions” list is empty, so the PR can’t be read.
-        </AgentCard>
-        {#snippet actions()}<Button size="small">Complete task</Button>{/snippet}
-      </RightPanel>
-    </div>
-    <h2 id="agent-card">Agent card</h2>
-    <div style="max-width:540px">
-      <AgentCard title="Evaluate Develop Code stopped" confidence="0%" problem="Missing integration">
-        Checked platform_action tool availability: the “Available actions” list is empty, so the PR can’t be read.
-      </AgentCard>
-    </div>
-  </section>
-
   <section id="chat" hidden={page !== 'chat'}>
     <h1>Chat</h1>
-    <h2 id="ai-message">AI message</h2>
-    <div class="chat">
-      <AIChat sentAt={ago(12)}>
-        The review loop stopped because it can’t read PR #18: the Bitbucket integration isn’t set up for this tenant.
-        {#snippet status()}<RunStatus status="Stuck" />{/snippet}
-      </AIChat>
-    </div>
     <h2 id="human-message">Human message</h2>
     <div class="chat">
       <HumanChat sentAt={ago(4)}>I would like to see more about option 2</HumanChat>
@@ -653,10 +535,6 @@
   .wrap { flex-wrap: wrap; }
   .inline { display: inline-flex; align-items: center; gap: 6px; }
   .stack { display: flex; flex-direction: column; gap: 16px; align-items: flex-start; }
-  .stack.wide { align-items: stretch; max-width: 900px; }
-  fieldset.plain { border: 0; margin: 0; padding: 0; }
-  .status-defs-card { padding: 16px 20px; margin-bottom: 16px; max-width: 640px; }
-  .panel-frame { height: 640px; max-width: 640px; background: var(--oai-color-bg); border: 1px dashed var(--oai-color-border-soft); border-radius: var(--oai-radius-card); }
   .grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
   .card, .panel { background: var(--oai-color-bg); border: 1px solid var(--oai-color-border-soft); border-radius: var(--oai-radius-card); }
   .card { padding: 16px; }

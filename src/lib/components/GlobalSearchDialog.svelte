@@ -1,10 +1,11 @@
 <!--
   Global search dialog — Figma: Global search dialog (383:4347). Opened from Global search (⌘K).
   "Before typing: needs your attention, my tasks, recent, quick actions. Typing searches tasks, runs, processes and files,
-  grouped by type." Keyboard: ↑ ↓ to move, Enter to open, Esc to close. Uses <dialog> for focus trapping.
+  grouped by type." Keyboard: ↑ ↓ to move, Enter to open, Esc to close. The X button also closes it. Uses <dialog> for focus trapping.
 -->
 <script lang="ts">
   import Icon from './Icon.svelte';
+  import IconButton from './IconButton.svelte';
   import StatusBadge, { type Status } from './StatusBadge.svelte';
 
   export type SearchResult = { id: string; kind: 'Task' | 'Run' | 'Process' | 'File'; title: string; subtitle?: string; status?: Status; href?: string };
@@ -36,7 +37,7 @@
     <!-- svelte-ignore a11y_autofocus -->
     <input autofocus type="search" placeholder="Search tasks, runs, processes and files…" bind:value={query} {onkeydown}
       role="combobox" aria-expanded="true" aria-controls="oai-search-results" aria-activedescendant={flat[active] ? `r-${flat[active]!.id}` : undefined} />
-    <kbd>esc</kbd>
+    <IconButton icon="x" label="Close search" variant="ghost" onclick={() => (open = false)} />
   </div>
   <div class="results" id="oai-search-results" role="listbox">
     {#each sections as s}
@@ -68,8 +69,7 @@
   .search { display: flex; align-items: center; gap: 10px; height: 56px; padding: 0 16px; border-bottom: 1px solid var(--oai-color-border-soft); color: var(--oai-color-fg-alt); }
   input { flex: 1; border: 0; outline: 0; background: transparent; font: inherit; font-size: var(--oai-font-size-base); line-height: var(--oai-font-line-height-base); color: var(--oai-color-fg); }
   input::placeholder { color: var(--oai-color-fg-alt); }
-  kbd, footer { font-size: var(--oai-font-size-xs); line-height: var(--oai-font-line-height-xs); color: var(--oai-color-fg-alt); }
-  kbd { font: inherit; font-size: 11px; font-weight: var(--oai-font-weight-medium); padding: 2px 6px; border: 1px solid var(--oai-color-border-soft); border-radius: 6px; }
+  footer { font-size: var(--oai-font-size-xs); line-height: var(--oai-font-line-height-xs); color: var(--oai-color-fg-alt); }
   .results { flex: 1; overflow: auto; padding: 8px; }
   .heading { padding: 10px 10px 4px; font-size: 11px; line-height: 17px; font-weight: var(--oai-font-weight-semibold); color: var(--oai-color-fg-alt); text-transform: uppercase; }
   .result { display: flex; align-items: center; gap: 12px; padding: 6px 10px; border-radius: var(--oai-radius-small); cursor: pointer; }

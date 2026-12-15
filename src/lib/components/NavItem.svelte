@@ -7,15 +7,20 @@
   Labels stay on one line and end in "…" when they don't fit, as in Figma.
 -->
 <script lang="ts">
-  import type { Snippet } from 'svelte';
+  import { getContext, type Snippet } from 'svelte';
   import Icon from './Icon.svelte';
   import type { IconName } from '../icons/icons.js';
 
   type Props = { label: string; href?: string; icon?: IconName; type?: 'icon+label' | 'icon' | 'child' | 'more'; active?: boolean; trailing?: Snippet; onclick?: (e: MouseEvent) => void };
-  let { label, href, icon, type = 'icon+label', active = false, trailing, onclick }: Props = $props();
+  let { label, href, icon, type: given = 'icon+label', active = false, trailing, onclick }: Props = $props();
+  // Inside a collapsed Sidebar, labelled items show as icons and child rows are hidden.
+  const sidebar = getContext<{ collapsed: boolean } | undefined>('oai-sidebar');
+  const type = $derived(sidebar?.collapsed && given === 'icon+label' ? 'icon' : given);
+  const hidden = $derived(!!sidebar?.collapsed && (given === 'child' || given === 'more'));
 </script>
 
 <!-- svelte-ignore a11y_no_static_element_interactions (renders as <a> or <button>; keys 1–9 pick an option) -->
+{#if !hidden}
 <svelte:element
   this={href ? 'a' : 'button'}
   {href}
@@ -31,6 +36,7 @@
   {#if type !== 'icon'}<span class="label">{label}</span>{/if}
   {@render trailing?.()}
 </svelte:element>
+{/if}
 
 <style>
   .oai-nav-item { display: flex; align-items: center; gap: 10px; width: 100%; padding: 12px; border: 0; border-radius: var(--oai-radius-input);

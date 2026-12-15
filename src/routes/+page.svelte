@@ -96,6 +96,7 @@
   let actor = $state('');
   let folder = $state('pinned');
   let panelTab = $state('task');
+  let sidebarCollapsed = $state(false);
   let taskChip = $state('my');
   let viewTab = $state('my');
   let selectedStep = $state(1);
@@ -448,9 +449,10 @@
   <section id="nav" hidden={page !== 'nav'}>
     <h1>Navigation</h1>
     <h2 id="sidebar">Sidebar</h2>
+    <p class="note">One sidebar. Use the panel button to collapse it; when collapsed, hover the logo to get the button back and expand it.</p>
     <div class="row top">
       <div class="sidebar-frame">
-        <Sidebar userName="Jamie Robertson" onsearch={() => (searchOpen = true)}>
+        <Sidebar userName="Jamie Robertson" bind:collapsed={sidebarCollapsed} onsearch={() => (searchOpen = true)}>
           {#snippet views()}
             <NavItem icon="house" label="Home" />
             <NavItem icon="gallery-vertical-end" label="Process Catalog" />
@@ -462,16 +464,6 @@
           <NavItem type="child" label="Resolve plan · Roles CRUD">{#snippet trailing()}<StatusDot status="human-input" />{/snippet}</NavItem>
           <NavItem type="child" label="Requirements · Users">{#snippet trailing()}<StatusDot status="human-input" />{/snippet}</NavItem>
           <NavItem type="more" label="See all" />
-        </Sidebar>
-      </div>
-      <div class="sidebar-frame">
-        <Sidebar collapsed userName="Jamie Robertson" onsearch={() => (searchOpen = true)}>
-          {#snippet views()}
-            <NavItem type="icon" icon="house" label="Home" />
-            <NavItem type="icon" icon="gallery-vertical-end" label="Process Catalog" />
-            <NavItem type="icon" icon="play" label="Runs" />
-          {/snippet}
-          <NavItem type="icon" icon="inbox" label="Task Inbox" />
         </Sidebar>
       </div>
       <div class="stack">

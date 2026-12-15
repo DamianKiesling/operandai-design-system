@@ -5,10 +5,14 @@
   section (Task Inbox and its tasks), and the Account footer pinned to the bottom. Sections are 24px apart.
   Logo row (expanded): Sidebar logo, the OPERANDAI wordmark (exported from Figma as outlined type,
   assets/operandai-wordmark.svg), and Collapse sidebar on the right.
-  Collapsed: the Sidebar logo centered in a 44px box.
+  Collapsed: the Sidebar logo centered in a 44px box. Hovering or focusing it swaps the logo for the
+  panel toggle, and clicking it expands the sidebar again.
+  One sidebar, not two: `collapsed` is bindable and the toggle changes it. Nav items inside read the
+  state, so the same markup shows labels when expanded and icons only when collapsed (child rows hide).
+  The width change uses the layout motion: 1000ms ease-in-and-out (Motion guideline).
 -->
 <script lang="ts">
-  import type { Snippet } from 'svelte';
+  import { setContext, type Snippet } from 'svelte';
   import GlobalSearch from './GlobalSearch.svelte';
   import AccountFooter from './AccountFooter.svelte';
   import SidebarLogo from './SidebarLogo.svelte';
@@ -19,18 +23,23 @@
     collapsed?: boolean; userName: string; views?: Snippet; children?: Snippet;
     onsearch?: () => void; ontoggle?: () => void; label?: string;
   };
-  let { collapsed = false, userName, views, children, onsearch, ontoggle, label = 'Main' }: Props = $props();
+  let { collapsed = $bindable(false), userName, views, children, onsearch, ontoggle, label = 'Main' }: Props = $props();
+  setContext('oai-sidebar', { get collapsed() { return collapsed; } });
+  const toggle = () => { collapsed = !collapsed; ontoggle?.(); };
 </script>
 
 <nav class="oai-sidebar" class:collapsed aria-label={label}>
   <div class="heading">
     <div class="logo">
       {#if collapsed}
-        <SidebarLogo label="Operandai" />
+        <button type="button" class="expand" aria-label="Expand sidebar" aria-expanded="false" onclick={toggle}>
+          <span class="mark"><SidebarLogo /></span>
+          <span class="swap"><Icon name="panel-left" /></span>
+        </button>
       {:else}
         <SidebarLogo />
         <span class="wordmark"><img src={wordmark} width="99" height="12" alt="Operandai" /></span>
-        <button type="button" class="toggle" aria-label="Collapse sidebar" onclick={ontoggle}><Icon name="panel-left" /></button>
+        <button type="button" class="toggle" aria-label="Collapse sidebar" aria-expanded="true" onclick={toggle}><Icon name="panel-left" /></button>
       {/if}
     </div>
     <GlobalSearch {collapsed} onclick={onsearch} />
@@ -41,12 +50,20 @@
 </nav>
 
 <style>
-  .oai-sidebar { display: flex; flex-direction: column; gap: 24px; width: 252px; height: 100%; padding: 32px 6px; box-sizing: border-box;
-    background: var(--oai-color-sidebar-bg); border-right: 1px solid var(--oai-color-border); color: var(--oai-color-canvas); }
+  .oai-sidebar { display: flex; flex-direction: column; gap: 24px; width: 252px; height: 100%; padding: 32px 6px; box-sizing: border-box; overflow: hidden;
+    background: var(--oai-color-sidebar-bg); border-right: 1px solid var(--oai-color-border); color: var(--oai-color-canvas);
+    transition: width 1000ms ease-in-out, padding 1000ms ease-in-out; }
   .collapsed { width: 73px; padding: 32px 12px; align-items: center; }
+  @media (prefers-reduced-motion: reduce) { .oai-sidebar { transition-duration: 150ms; } }
+  .expand { position: relative; display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; padding: 0; border: 0;
+    border-radius: var(--oai-radius-input); background: transparent; color: var(--oai-color-canvas); cursor: pointer; }
+  .expand .swap { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; opacity: 0; }
+  .expand:hover, .expand:focus-visible { background: var(--oai-color-sidebar-hover); outline: none; }
+  .expand:hover .mark, .expand:focus-visible .mark { opacity: 0; }
+  .expand:hover .swap, .expand:focus-visible .swap { opacity: 1; }
   .heading { display: flex; flex-direction: column; gap: 12px; width: 100%; }
   .logo { height: 44px; display: flex; align-items: center; gap: 10px; padding: 0 12px; }
-  .collapsed .logo { width: 44px; padding: 0; justify-content: center; border-radius: var(--oai-radius-input); }
+  .collapsed .logo { width: 44px; padding: 0; justify-content: center; }
   .wordmark { flex: 1; min-width: 0; display: flex; align-items: center; height: 24px; }
   .wordmark img { display: block; }
   .toggle { display: flex; padding: 0; border: 0; background: transparent; color: var(--oai-color-canvas); cursor: pointer; border-radius: 4px; }

@@ -6,8 +6,8 @@
   import StatusBadge, { type Status } from './StatusBadge.svelte';
   import IconButton from './IconButton.svelte';
   import Button from './Button.svelte';
-  type Props = { title: string; description?: string; eyebrow?: string; status?: Status; actionLabel?: string; onaction?: () => void; onmenu?: () => void };
-  let { title, description, eyebrow, status, actionLabel = 'Start', onaction, onmenu }: Props = $props();
+  type Props = { title: string; description?: string; eyebrow?: string; status?: Status; actionLabel?: string; pinned?: boolean; onaction?: () => void; onpin?: () => void; onmenu?: () => void };
+  let { title, description, eyebrow, status, actionLabel = 'Start process', pinned = false, onaction, onpin, onmenu }: Props = $props();
 </script>
 
 <article class="oai-process-card">
@@ -15,7 +15,7 @@
     <header>
       {#if eyebrow}<span class="eyebrow">{eyebrow}</span>{:else}<span class="eyebrow"></span>{/if}
       {#if status}<StatusBadge {status} size="large" />{/if}
-      <IconButton icon="ellipsis" label="More actions for {title}" variant="ghost" onclick={onmenu} />
+      {#if onmenu}<IconButton icon="ellipsis" label="More actions for {title}" variant="ghost" onclick={onmenu} />{:else}<IconButton icon={pinned ? 'pin-filled' : 'pin'} label={pinned ? `Unpin ${title}` : `Pin ${title}`} aria-pressed={pinned} variant="ghost" onclick={onpin} />{/if}
     </header>
     <div class="body">
       <h3>{title}</h3>

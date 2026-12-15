@@ -92,10 +92,11 @@
   const ago = (mins: number) => new Date(Date.now() - mins * 60_000);
   let searchOpen = $state(false);
   let chip = $state('all');
-  let answer = $state<string | undefined>('retry');
+  let answer = $state<string | undefined>(undefined);
   let actor = $state('');
   let folder = $state('pinned');
   let panelTab = $state('task');
+  let taskChip = $state('my');
   let viewTab = $state('my');
   let selectedStep = $state(1);
   let agree = $state(true);
@@ -334,7 +335,7 @@
     <p class="note">What each run status means. In progress runs can still change; finished runs cannot.</p>
     <div class="status-groups">
       {#each runStatuses as g}
-        <div class="card">
+        <div>
           <h3>{g.group}</h3>
           <dl class="status-defs">
             {#each g.items as item}
@@ -451,22 +452,25 @@
       <div class="sidebar-frame">
         <Sidebar userName="Jamie Robertson" onsearch={() => (searchOpen = true)}>
           {#snippet views()}
-            <NavItem icon="inbox" label="Tasks" active />
-            <NavItem icon="book-open" label="Process Catalog" />
+            <NavItem icon="house" label="Home" />
+            <NavItem icon="gallery-vertical-end" label="Process Catalog" />
             <NavItem icon="play" label="Runs" />
           {/snippet}
-          <NavItem type="child" label="Resolve PR Findings Issue">{#snippet trailing()}<StatusDot status="human-input" />{/snippet}</NavItem>
-          <NavItem type="child" label="Org CRUD REST APIs">{#snippet trailing()}<StatusDot status="running" />{/snippet}</NavItem>
-          <NavItem type="child" label="Creditor Group CRUD">{#snippet trailing()}<StatusDot status="done" />{/snippet}</NavItem>
+          <NavItem icon="inbox" label="Task Inbox" active />
+          <NavItem type="child" label="Process Catalog">{#snippet trailing()}<StatusDot status="human-input" />{/snippet}</NavItem>
+          <NavItem type="child" label="Code review · UX session 1">{#snippet trailing()}<StatusDot status="running" />{/snippet}</NavItem>
+          <NavItem type="child" label="Resolve plan · Roles CRUD">{#snippet trailing()}<StatusDot status="human-input" />{/snippet}</NavItem>
+          <NavItem type="child" label="Requirements · Users">{#snippet trailing()}<StatusDot status="human-input" />{/snippet}</NavItem>
         </Sidebar>
       </div>
       <div class="sidebar-frame">
         <Sidebar collapsed userName="Jamie Robertson" onsearch={() => (searchOpen = true)}>
           {#snippet views()}
-            <NavItem type="icon" icon="inbox" label="Tasks" active />
-            <NavItem type="icon" icon="book-open" label="Process Catalog" />
+            <NavItem type="icon" icon="house" label="Home" />
+            <NavItem type="icon" icon="gallery-vertical-end" label="Process Catalog" />
             <NavItem type="icon" icon="play" label="Runs" />
           {/snippet}
+          <NavItem type="icon" icon="inbox" label="Task Inbox" active />
         </Sidebar>
       </div>
       <div class="stack">
@@ -504,12 +508,19 @@
     <h2 id="collection-toolbar">Collection toolbar</h2>
     <CollectionToolbar>
       {#snippet chips()}<FilterChipSet size="40" bind:value={chip} options={[{ value: 'all', label: 'All', count: 17 }, { value: 'needs', label: 'Needs you', count: 3 }, { value: 'running', label: 'Running', count: 9 }]} />{/snippet}
-      {#snippet search()}<Input label="Search runs" placeholder="Search runs…" />{/snippet}
+      {#snippet search()}<Input label="Search runs" hideLabel placeholder="Search by run or process name…" />{/snippet}
+    </CollectionToolbar>
+    <div style="height:16px"></div>
+    <CollectionToolbar>
+      {#snippet chips()}<FilterChipSet size="40" bind:value={taskChip} options={[{ value: 'my', label: 'My tasks', count: 17 }, { value: 'unclaimed', label: 'Unclaimed tasks', count: 56 }, { value: 'closed', label: 'Closed tasks', count: 73 }, { value: 'all', label: 'All tasks' }]} />{/snippet}
+      {#snippet search()}<Input label="Search tasks" hideLabel placeholder="Search tasks…" />{/snippet}
+      {#snippet filter()}<Select label="Type" inline value="all" options={[{ value: 'all', label: 'All types' }, { value: 'human', label: 'Human' }]} />{/snippet}
     </CollectionToolbar>
     <h2 id="run-list">Run list (Header + Run row)</h2>
     <div role="table" aria-label="Runs">
       <TableHeader titles={['Run', 'Status', 'Where it is', 'Waiting', 'Started']} />
-      <RunRow name="Org CRUD REST APIs" process="Requirements to Pull Request" status="Stopped, needs a person" stepType="Human" stepIcon="user" stepName="Create feature branch" waited="4 days ago" waitingOn="by you" startedBy="Jamie Robertson" href="#collections" />
+      <RunRow name="Org CRUD REST APIs" assignment="Assigned to me" process="Requirements to Pull Request" status="Stopped, needs a person" stepType="System" stepIcon="plug" stepName="Create feature branch" waited="4 days ago" waitingOn="by you" openTasks="1 open task" href="#collections" />
+      <RunRow name="PR Findings Loop" assignment="Assigned to me" process="PR Findings Loop Bitbucket" status="Waiting on a person" stepType="Human" stepIcon="user" stepName="Resolve PR Findings Issue" waited="3 min ago" waitingOn="by you" openTasks="1 open task" href="#collections" />
     </div>
     <h2 id="run-step">Run step</h2>
     <p class="note">Click a row to open it in the right panel (grey = selected). The left bar and “Current” tag mark the step the run is on, so it reads apart from selection. Replaces Step row.</p>
@@ -520,7 +531,7 @@
     </div>
     <h2 id="process-card">Process card</h2>
     <div class="grid3">
-      <ProcessCard eyebrow="Version 1" status="Active" title="Pricing Change Review" description="Model and review a pricing change." />
+      <ProcessCard eyebrow="Version 1" status="Active" title="Pricing Change Review" description="Model and review a pricing change." onpin={() => {}} />
     </div>
   </section>
 
@@ -636,14 +647,16 @@
         {#snippet sheet()}
           <QuestionSheet question="How do you want to handle this PR?" bind:value={answer} onclose={() => {}}
             options={[
-              { value: 'retry', label: 'Retry', description: 'You will manually review and merge PR #18 in Bitbucket yourself' },
+              { value: 'approve', label: 'Approve', description: 'You will manually review and merge PR #18 in Bitbucket yourself', recommended: true },
               { value: 'revise', label: 'Revise', description: 'Have platform team add Bitbucket integration, then retry.' },
-              { value: 'other', label: 'Other', description: 'Have platform team add Bitbucket integration, then retry.' }
+              { value: 'reject', label: 'Reject', description: 'Close this run entirely. The PR needs to be rethought or the branch isn’t ready.' }
             ]}>
-            {#snippet actions()}<Button variant="secondary" size="small">Button</Button><Button size="small">Button</Button>{/snippet}
+            {#snippet actions()}<Button variant="secondary" size="small">I will answer in chat</Button><Button size="small">Send answers</Button>{/snippet}
           </QuestionSheet>
         {/snippet}
-        {#snippet toolbar()}<Badge tone="neutral">Badge</Badge><Badge tone="agent">Badge</Badge>{/snippet}
+        {#snippet toolbar()}<Badge tone="neutral">Checks 0 of 1</Badge><Badge tone="agent">1 agent question</Badge>{/snippet}
+        {#snippet tools()}<IconButton icon="search" label="Search the conversation" variant="ghost" /><IconButton icon="plus" label="Add" variant="ghost" />{/snippet}
+        {#snippet status()}<Badge tone="neutral">claude-opus-4.5</Badge>{/snippet}
       </Composer>
     </div>
   </section>
@@ -771,5 +784,5 @@
   .shadow { border-radius: var(--oai-radius-small); border-color: transparent; }
   .icons { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 8px; color: var(--oai-color-fg-alt); }
   .icon { display: flex; align-items: center; gap: 10px; padding: 8px; }
-  .sidebar-frame { height: 640px; border-radius: 12px; overflow: hidden; }
+  .sidebar-frame { height: 760px; }
 </style>

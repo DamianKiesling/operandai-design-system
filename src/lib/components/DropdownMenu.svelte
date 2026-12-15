@@ -26,6 +26,6 @@
 
 <style>
   .oai-dropdown-menu { display: flex; flex-direction: column; min-width: 230px; padding: 4px; border-radius: 12px;
-    background: var(--oai-color-bg); border: 1px solid var(--oai-color-border); box-shadow: var(--oai-shadow-popover); }
+    background: var(--oai-color-bg); border: 1px solid var(--oai-color-border-soft); box-shadow: var(--oai-shadow-popover); }
   .sep { height: 1px; margin: 4px 0; background: var(--oai-color-border); }
 </style>

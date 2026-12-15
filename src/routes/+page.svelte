@@ -650,11 +650,11 @@
       <HumanChat sentAt={ago(4)}>I would like to see more about option 2</HumanChat>
     </div>
     <h2 id="composer">Composer</h2>
-    <p class="note">"1 agent question" opens and closes the Question sheet above the input; the sheet's X closes it too. The sheet slides down into the Composer (500ms ease-in-out) and the Composer stays anchored at the bottom, the way it sits in a chat.</p>
+    <p class="note">"1 agent question" opens and closes the Question sheet above the input; the sheet's X closes it too. The sheet slides down into the Composer (800ms ease-in-out) and the Composer stays anchored at the bottom, the way it sits in a chat.</p>
     <div class="chat-demo composer-stage">
       <Composer>
         {#snippet sheet()}
-          {#if questionOpen}<div id="composer-question" transition:slide={{ duration: reduceMotion ? 0 : 500, easing: cubicInOut }}>
+          {#if questionOpen}<div id="composer-question" transition:slide={{ duration: reduceMotion ? 0 : 800, easing: cubicInOut }}>
           <QuestionSheet question="How do you want to handle this PR?" bind:value={answer} onclose={() => (questionOpen = false)}
             options={[
               { value: 'approve', label: 'Approve', description: 'You will manually review and merge PR #18 in Bitbucket yourself', recommended: true },

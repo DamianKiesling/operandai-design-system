@@ -25,7 +25,10 @@
   };
   let { collapsed = $bindable(false), userName, views, children, onsearch, ontoggle, label = 'Main' }: Props = $props();
   setContext('oai-sidebar', { get collapsed() { return collapsed; } });
-  const toggle = () => { collapsed = !collapsed; ontoggle?.(); };
+  // Set when the person expands it, so the wordmark and collapse button wait for the width change to
+  // finish instead of sliding across the logo while the sidebar is still narrow.
+  let expanding = $state(false);
+  const toggle = () => { expanding = collapsed; collapsed = !collapsed; ontoggle?.(); };
 </script>
 
 <nav class="oai-sidebar" class:collapsed aria-label={label}>
@@ -38,8 +41,8 @@
         </button>
       {:else}
         <SidebarLogo />
-        <span class="wordmark"><img src={wordmark} width="99" height="12" alt="Operandai" /></span>
-        <button type="button" class="toggle" aria-label="Collapse sidebar" aria-expanded="true" onclick={toggle}><Icon name="panel-left" /></button>
+        <span class="wordmark" class:wait={expanding}><img src={wordmark} width="99" height="12" alt="Operandai" /></span>
+        <button type="button" class="toggle" class:wait={expanding} aria-label="Collapse sidebar" aria-expanded="true" onclick={toggle}><Icon name="panel-left" /></button>
       {/if}
     </div>
     <GlobalSearch {collapsed} onclick={onsearch} />
@@ -54,7 +57,9 @@
     background: var(--oai-color-sidebar-bg); border-right: 1px solid var(--oai-color-border); color: var(--oai-color-canvas);
     transition: width 1000ms ease-in-out, padding 1000ms ease-in-out; }
   .collapsed { width: 73px; padding: 32px 12px; align-items: center; }
-  @media (prefers-reduced-motion: reduce) { .oai-sidebar { transition-duration: 150ms; } }
+  .wait { animation: oai-sidebar-reveal 150ms ease-out 1000ms both; }
+  @keyframes oai-sidebar-reveal { from { opacity: 0; } to { opacity: 1; } }
+  @media (prefers-reduced-motion: reduce) { .oai-sidebar { transition-duration: 150ms; } .wait { animation-delay: 150ms; } }
   .expand { position: relative; display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; padding: 0; border: 0;
     border-radius: var(--oai-radius-input); background: transparent; color: var(--oai-color-canvas); cursor: pointer; }
   .expand .swap { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; opacity: 0; }

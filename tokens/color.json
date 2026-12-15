@@ -442,19 +442,6 @@
       },
       "$description": "A person is needed. Amber (was #c2410c orange), matched to the Waiting on a person status dot."
     },
-    "warning-subtle": {
-      "$value": "#fff7ec",
-      "$description": "Soft warning halo behind the Waiting on a person dot.",
-      "$extensions": {
-        "mode": {
-          "dark": "#3a2410"
-        },
-        "darkProvisional": true,
-        "keel": [
-          "K3-status-color"
-        ]
-      }
-    },
     "danger-bg": {
       "$value": "#ffe4e6",
       "$description": "Stopped by a problem: Failed, Stopped, needs a person, Abandoned.",

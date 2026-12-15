@@ -2,20 +2,25 @@
   Nav popover — Figma: Nav popover (237:2551).
   "Opens on hover (after ~300ms) or keyboard focus of a nav row, and on long-press for touch. Holds the status in
   words, so the dot is never the only signal. Esc closes it. Actions are optional: Claim for unclaimed tasks."
+  The status uses Run status, the same indicator as the run steps.
   This component is the popover body; position it with your floating/popover primitive (e.g. Bits UI Popover).
 -->
 <script lang="ts">
   import type { Snippet } from 'svelte';
-  import StatusDot from './StatusDot.svelte';
-  type Props = { title: string; meta?: string; status: 'running' | 'human-input' | 'done' | 'failed'; statusLabel: string; context?: string[]; action?: Snippet };
+  import RunStatus, { type RunStatusName } from './RunStatus.svelte';
+  type Legacy = 'running' | 'human-input' | 'done' | 'failed';
+  type Props = { title: string; meta?: string; status: RunStatusName | Legacy; /** Replaces the status word if needed. */ statusLabel?: string; context?: string[]; action?: Snippet };
   let { title, meta, status, statusLabel, context = [], action }: Props = $props();
+  // Older Status dot names still work and map to the matching Run status.
+  const legacy: Record<Legacy, RunStatusName> = { running: 'Running', 'human-input': 'Needs you', done: 'Done', failed: 'Failed' };
+  const runStatus = $derived((legacy as Record<string, RunStatusName>)[status] ?? (status as RunStatusName));
 </script>
 
 <div class="oai-nav-popover" role="dialog" aria-label={title}>
   <p class="title">{title}</p>
   <div class="row">
     {#if meta}<span class="meta">{meta}</span>{/if}
-    <span class="pill {status}"><StatusDot {status} label={statusLabel} />{statusLabel}</span>
+    <RunStatus status={runStatus} label={statusLabel} />
   </div>
   {#if context.length}
     <p class="context">{#each context as c, i}{#if i > 0}<span aria-hidden="true">&nbsp;•&nbsp;</span>{/if}<span class:first={i === 0}>{c}</span>{/each}</p>
@@ -28,12 +33,9 @@
     border: 1px solid var(--oai-color-border-soft); border-radius: var(--oai-radius-card); box-shadow: var(--oai-shadow-popover); }
   p { margin: 0; }
   .title { font-size: var(--oai-font-size-sm); line-height: var(--oai-font-line-height-sm); font-weight: var(--oai-font-weight-medium); color: var(--oai-color-fg); }
-  .row { display: flex; align-items: center; gap: 6px; }
+  .row { display: flex; align-items: center; gap: 8px; }
   .meta, .context .first { color: var(--oai-color-fg-alt); }
   .meta, .context { font-size: var(--oai-font-size-xs); line-height: var(--oai-font-line-height-xs); }
   .context { color: var(--oai-color-fg); white-space: nowrap; overflow: hidden; }
-  .pill { display: inline-flex; align-items: center; gap: 2px; padding: 1px 5px; border-radius: 16px; border: 1px solid transparent;
-    font-size: var(--oai-font-size-xs); line-height: var(--oai-font-line-height-xs); color: var(--oai-color-fg-alt); }
-  .pill.human-input { background: var(--oai-status-warning-subtle); border-color: color-mix(in srgb, var(--oai-status-warning-fg) 20%, transparent); }
   .action :global(.oai-button) { width: 100%; }
 </style>

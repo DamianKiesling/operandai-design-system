@@ -27,7 +27,7 @@
   const statusGroup = {
     title: 'Status',
     note: 'One meaning per color (Keel K3). Purple is a meta tone, not a status.',
-    names: ['info-bg', 'info-bg-subtle', 'info-fg', 'warning-subtle', 'warning-bg', 'warning-bg-subtle', 'warning-fg', 'danger-bg', 'danger-bg-subtle', 'danger-fg', 'success-bg', 'success-bg-subtle', 'success-fg', 'purple-bg', 'purple-fg'].map((n) => 'status-' + n)
+    names: ['info-bg', 'info-bg-subtle', 'info-fg', 'warning-bg', 'warning-bg-subtle', 'warning-fg', 'danger-bg', 'danger-bg-subtle', 'danger-fg', 'success-bg', 'success-bg-subtle', 'success-fg', 'purple-bg', 'purple-fg'].map((n) => 'status-' + n)
   };
   // Any color token not placed above still shows, under Other, so nothing goes missing.
   const placed = new Set([...colorGroups, statusGroup].flatMap((g) => g.names));
@@ -467,7 +467,7 @@
         </Sidebar>
       </div>
       <div class="stack">
-        <NavPopover title="Resolve PR Findings Issue" meta="Nov 23" status="human-input" statusLabel="Waiting on you" context={['UX session 1', 'PR Findings Loop Bitbucket']}>
+        <NavPopover title="Resolve PR Findings Issue" meta="Nov 23" status="Needs you" context={['UX session 1', 'PR Findings Loop Bitbucket']}>
           {#snippet action()}<Button variant="secondary" size="small">Claim</Button>{/snippet}
         </NavPopover>
         <Button variant="secondary" size="small" onclick={() => (searchOpen = true)}>Open global search (⌘K)</Button>

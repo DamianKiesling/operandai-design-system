@@ -62,28 +62,37 @@ Dark mode: set `data-theme="dark"` (or a `.dark` class) on `<html>`.
 | IconButton | Icon button `103:1035` |
 | Badge | Badge `106:870` |
 | StatusBadge | Status badge `266:2672` |
-| StatusDot | Status dot `237:2536` |
-| Meta | Meta `263:2538` |
+| StatusDot | Status dot `610:30536` |
+| Meta | Meta `263:2538` (Size, Show label) |
+| RunStatus, RunType | Run status `754:810`, Run type `750:15932` |
+| Tooltip | Tooltip `106:880` |
 | Avatar | Avatar `106:879` |
-| Timestamp | Timestamp `645:11808` |
+| Timestamp | Timestamp `276:2607` |
 | FilterChip, FilterChipSet | Filter chip `514:8207`, Filter chip set `515:8248` |
 | LabelValue | Label Value `634:37893` |
 | Input, Select, Label | Input `105:884`, Select `105:933`, Label `105:974` (Component Architecture page, used on this page) |
+| Checkbox, Radio, Switch | Checkbox `105:950`, Radio `105:960`, Switch `105:973` |
 | InlineFilter, CollectionSearch | Inline filter `314:2831`, Collection search `314:2840` |
-| StepRow | Step row `73:101` |
-| NavItem, AccountFooter, GlobalSearch, Sidebar | Nav item `109:872`, Account footer `604:30196`, Global search `379:4005`, Sidebar `172:1185` |
+| RunStep | Run step `786:30246` (replaces Step row `73:101`; StepRow is removed) |
+| NavItem, AccountFooter, GlobalSearch, Sidebar | Nav item `109:872`, Account footer `604:30196`, Global search `379:4005`, Sidebar `733:13295` |
+| Tab, TabList | Tab `106:848`, Tab list `106:849` |
+| MenuItem, DropdownMenu | Menu item `106:906`, Dropdown menu `106:907` |
 | NavPopover | Nav popover `237:2551` |
 | FolderItem, FolderList | Folder item `615:32155`, Folder list `615:32221` |
 | SummaryTile, SummaryRow | Summary tile `610:30608`, Summary row `610:30637` |
 | TableHeader, RunRow | Header `313:4857`, Run row `419:6510` |
+| CollectionToolbar | Collection toolbar `802:40527` |
 | ProcessCard | Process card `614:31695` |
-| DetailAppBar | Detail app bar/Default `217:1418` |
+| DetailAppBar | Detail app bar/Default `217:1418` (now named breadcrumb in Figma) |
+| DetailHeader, PageNotification | Detail Header `763:25033`, Page level notification `777:28340` |
+| RightPanel, AgentCard | Right Panel `813:44588`, Agent card `813:45143` |
+| AIChat | AI Chat `819:54398` |
 | HumanChat | Human chat `648:12414` |
 | QuestionSheet, Composer | Composer `132:238` |
 | RoleAssignmentRow | Input/Role assignment row `527:8469` |
 | GlobalSearchDialog | Global search dialog `383:4347` |
 
-The App shell frames on the page (Collection · Runs, Collection · Process Catalog, Detail · Run) are views built from these components. They aren't components themselves.
+The page templates (Collection page, Detail page, Task page) and the App shell frames on the page (Collection · Runs, Collection · Process Catalog, Detail · Run) are views built from these components. They are layouts, not library components, so they stay in Figma.
 
 ## Open items to settle in Figma
 
@@ -91,5 +100,9 @@ The App shell frames on the page (Collection · Runs, Collection · Process Cata
 - **Warning is amber.** `status/warning-fg` is now `#af6300`, the color of the Waiting on a person dot (it was `#c2410c`). Its dark value, `#fb923c`, is unchanged.
 - **Spacing.** There are no spacing variables in Figma. `spacing.json` now records the scale the components use (the Tailwind 4px steps 2 to 48) plus named defaults such as `space-inset-card` and `space-gap-inline`. Components still write px values directly. A few values sit off the scale and need a decision: Badge (3px 10px), Nav popover pill (1px 5px), Global search (11px 8px 11px 13px), Human chat (14px gap, 18px padding), Run row (18px vertical), child Nav item indent (44px) and Select chevron room (46px).
 - **Small inconsistencies, copied from Figma as they are.** Destructive Small is 40px tall, while the other small buttons are 36px; code uses 36px. Destructive and default Secondary buttons have a `border-strong` outline. Small Secondary buttons use `border-soft`.
+- **Off-scale type in the new components.** AI chat's message body is 15px in Figma and Agent card's confidence number is 32px. Neither is on the type scale, so code uses 16px (base) and 30px (3xl). Pick one in Figma or add the sizes as tokens.
+- **Hard-coded colors in Figma.** Agent card, AI chat and Detail header use raw hex (`#169b92`, `#18181b`, `#55595f`) rather than variables. Code maps them to `agent-accent`, `primary` and `fg-alt`.
+- **Agent avatar.** AI chat uses the generic person-icon Avatar for the agent, which Keel K2 says is for people. Code follows Figma for now.
+- **Run step "Current" color.** In Figma the Current bar and tag are always orange. Code takes the color from the step's status tone, so a Running step's bar is blue.
 - **Logo.** There is no Operandai logo in the system. The Sidebar shows a plain `LOGO` placeholder until brand is settled (Keel K6).
 - **Fonts.** Figma shows SF Pro and IBM Plex Mono as stand-ins. Code uses the system stacks (`font-sans` / `font-mono`) the same way the app does.

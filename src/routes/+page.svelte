@@ -682,6 +682,7 @@
 ]} />
 
 <style>
+  :global(body) { margin: 0; background: var(--oai-color-bg); }
   .shell { display: grid; grid-template-columns: 240px minmax(0, 1fr); min-height: 100vh; }
   /* Styled like the Sidebar component (733:13295): dark fill, light text, its hover and active fills. */
   .side { position: sticky; top: 0; height: 100vh; overflow-y: auto; display: flex; flex-direction: column; gap: 24px; align-items: flex-start;

@@ -115,6 +115,7 @@
     if (last < text.length) out.push({ v: text.slice(last) });
     return out;
   }
+  let summaryPick = $state(1);
   let questionOpen = $state(true);
   let searchOpen = $state(false);
   let chip = $state('all');
@@ -529,11 +530,11 @@
   <section id="collections" hidden={page !== 'collections'}>
     <h1>Collections</h1>
     <h2 id="summary-tiles">Summary tiles</h2>
-    <p class="note">The suggested counts above a run list: {suggestedTiles.join(', ')}. Shown here as clickable, selected and display only.</p>
+    <p class="note">The suggested counts above a run list: {suggestedTiles.join(', ')}. Click a tile to filter by it; the selected one gets the strong border. Click it again to clear.</p>
     <SummaryRow label="Run summary">
-      <SummaryTile value={11} label={suggestedTiles[0]} onclick={() => {}} />
-      <SummaryTile value={4} label={suggestedTiles[1]} onclick={() => {}} selected />
-      <SummaryTile value={2} label={suggestedTiles[2]} />
+      {#each [11, 4, 2] as n, i}
+        <SummaryTile value={n} label={suggestedTiles[i]} selected={summaryPick === i} onclick={() => (summaryPick = summaryPick === i ? -1 : i)} />
+      {/each}
     </SummaryRow>
     <h2 id="collection-toolbar">Collection toolbar</h2>
     <CollectionToolbar>

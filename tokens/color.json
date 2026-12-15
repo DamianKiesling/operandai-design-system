@@ -383,6 +383,18 @@
         ]
       }
     },
+    "info-bg-subtle": {
+      "$value": "#e0f2fe99",
+      "$description": "Lighter info fill (60%), as on large Badges in Figma: Running and active.",
+      "$extensions": {
+        "mode": {
+          "dark": "#0c2a3f"
+        },
+        "keel": [
+          "K3-status-color"
+        ]
+      }
+    },
     "info-fg": {
       "$value": "#0369a1",
       "$extensions": {
@@ -397,6 +409,18 @@
     "warning-bg": {
       "$value": "#ffedd5",
       "$description": "A person is needed: Waiting on a person, Unclaimed.",
+      "$extensions": {
+        "mode": {
+          "dark": "#3a2410"
+        },
+        "keel": [
+          "K3-status-color"
+        ]
+      }
+    },
+    "warning-bg-subtle": {
+      "$value": "#ffedd599",
+      "$description": "Lighter warning fill (60%), as on large Badges in Figma: Waiting on a person.",
       "$extensions": {
         "mode": {
           "dark": "#3a2410"
@@ -443,6 +467,18 @@
         ]
       }
     },
+    "danger-bg-subtle": {
+      "$value": "#ffe4e699",
+      "$description": "Lighter danger fill (60%), as on large Badges in Figma: Failed and stopped.",
+      "$extensions": {
+        "mode": {
+          "dark": "#3b111c"
+        },
+        "keel": [
+          "K3-status-color"
+        ]
+      }
+    },
     "danger-fg": {
       "$value": "#be123c",
       "$extensions": {
@@ -457,6 +493,18 @@
     "success-bg": {
       "$value": "#dcfce7",
       "$description": "Finished or available: Completed, Active, Done.",
+      "$extensions": {
+        "mode": {
+          "dark": "#0f2e1f"
+        },
+        "keel": [
+          "K3-status-color"
+        ]
+      }
+    },
+    "success-bg-subtle": {
+      "$value": "#dcfce799",
+      "$description": "Lighter success fill (60%), as on large Badges in Figma: Done and Completed.",
       "$extensions": {
         "mode": {
           "dark": "#0f2e1f"

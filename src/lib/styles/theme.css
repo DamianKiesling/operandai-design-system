@@ -40,13 +40,17 @@
   --color-oai-option-number-bg: var(--oai-color-option-number-bg);
   --color-oai-eyebrow: var(--oai-color-eyebrow);
   --color-oai-status-info-bg: var(--oai-status-info-bg);
+  --color-oai-status-info-bg-subtle: var(--oai-status-info-bg-subtle);
   --color-oai-status-info-fg: var(--oai-status-info-fg);
   --color-oai-status-warning-bg: var(--oai-status-warning-bg);
+  --color-oai-status-warning-bg-subtle: var(--oai-status-warning-bg-subtle);
   --color-oai-status-warning-fg: var(--oai-status-warning-fg);
   --color-oai-status-warning-subtle: var(--oai-status-warning-subtle);
   --color-oai-status-danger-bg: var(--oai-status-danger-bg);
+  --color-oai-status-danger-bg-subtle: var(--oai-status-danger-bg-subtle);
   --color-oai-status-danger-fg: var(--oai-status-danger-fg);
   --color-oai-status-success-bg: var(--oai-status-success-bg);
+  --color-oai-status-success-bg-subtle: var(--oai-status-success-bg-subtle);
   --color-oai-status-success-fg: var(--oai-status-success-fg);
   --color-oai-status-purple-bg: var(--oai-status-purple-bg);
   --color-oai-status-purple-fg: var(--oai-status-purple-fg);

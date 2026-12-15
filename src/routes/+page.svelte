@@ -27,7 +27,7 @@
   const statusGroup = {
     title: 'Status',
     note: 'One meaning per color (Keel K3). Purple is a meta tone, not a status.',
-    names: ['info-bg', 'info-fg', 'warning-subtle', 'warning-bg', 'warning-fg', 'danger-bg', 'danger-fg', 'success-bg', 'success-fg', 'purple-bg', 'purple-fg'].map((n) => 'status-' + n)
+    names: ['info-bg', 'info-bg-subtle', 'info-fg', 'warning-subtle', 'warning-bg', 'warning-bg-subtle', 'warning-fg', 'danger-bg', 'danger-bg-subtle', 'danger-fg', 'success-bg', 'success-bg-subtle', 'success-fg', 'purple-bg', 'purple-fg'].map((n) => 'status-' + n)
   };
   // Any color token not placed above still shows, under Other, so nothing goes missing.
   const placed = new Set([...colorGroups, statusGroup].flatMap((g) => g.names));

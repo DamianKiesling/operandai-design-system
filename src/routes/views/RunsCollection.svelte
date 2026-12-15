@@ -120,7 +120,7 @@
   .grid { display: flex; flex-direction: column; border-radius: 4px; }
   /* Loading more · skeleton (Figma): bars in fg at 8% and 6%, 12px and 10px tall. */
   .skeleton { display: grid; column-gap: 36px; padding: 14px 24px 19px; }
-  .skeleton span { display: flex; flex-direction: column; gap: 8px; }
+  .skeleton span { display: flex; flex-direction: column; gap: 8px; min-width: 0; overflow: hidden; }
   .skeleton span:nth-child(2) { justify-content: center; }
   .skeleton i { display: block; height: 12px; border-radius: 6px; background: color-mix(in srgb, var(--oai-color-fg) 8%, transparent); }
   .skeleton i.sm { height: 10px; border-radius: 5px; background: color-mix(in srgb, var(--oai-color-fg) 6%, transparent); }

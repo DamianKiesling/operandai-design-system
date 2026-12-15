@@ -6,7 +6,7 @@
   import {
     Button, IconButton, Badge, StatusBadge, StatusDot, Meta, Avatar, Timestamp, FilterChip, FilterChipSet, LabelValue,
     Input, Select, InlineFilter, CollectionSearch, NavItem, Sidebar, NavPopover, FolderList, SummaryTile, SummaryRow,
-    TableHeader, RunRow, ProcessCard, DetailAppBar, HumanChat, QuestionSheet, Composer, RoleAssignmentRow, GlobalSearchDialog,
+    TableHeader, RunRow, ProcessCard, Breadcrumb, HumanChat, QuestionSheet, Composer, RoleAssignmentRow, GlobalSearchDialog,
     RunStatus, RunType, RunStep, Tab, TabList, Tooltip, DropdownMenu, Checkbox, Radio, Switch, PageNotification,
     CollectionToolbar, RightPanel, AgentCard, AIChat, DetailHeader,
     Icon, icons, runStatuses, runStatusDefs, suggestedTiles, type IconName, type RunStatusName
@@ -130,7 +130,7 @@
       { id: 'input-select', label: 'Input & select' }, { id: 'collection-search', label: 'Collection search' }, { id: 'filter-chips', label: 'Filter chips' }, { id: 'label-value', label: 'Label value' }, { id: 'role-assignment-row', label: 'Role assignment row' }, { id: 'choices', label: 'Checkbox, radio & switch' }
     ] },
     { id: 'nav', label: 'Navigation', parts: [
-      { id: 'sidebar', label: 'Sidebar' }, { id: 'detail-app-bar', label: 'Detail app bar' }, { id: 'tabs', label: 'Tabs' }, { id: 'folder-list', label: 'Folder list' }, { id: 'dropdown-menu', label: 'Dropdown menu' }
+      { id: 'sidebar', label: 'Sidebar' }, { id: 'breadcrumb', label: 'Breadcrumb' }, { id: 'tabs', label: 'Tabs' }, { id: 'folder-list', label: 'Folder list' }, { id: 'dropdown-menu', label: 'Dropdown menu' }
     ] },
     { id: 'collections', label: 'Collections', parts: [
       { id: 'summary-tiles', label: 'Summary tiles' }, { id: 'collection-toolbar', label: 'Collection toolbar' }, { id: 'run-list', label: 'Run list' }, { id: 'run-step', label: 'Run step' }, { id: 'process-card', label: 'Process card' }
@@ -484,8 +484,8 @@
         </Sidebar>
       </div>
     </div>
-    <h2 id="detail-app-bar">Detail app bar</h2>
-    <div><DetailAppBar parent={{ label: 'Runs', href: '#collections', icon: 'play' }} title="UX session 1" onexpand={() => {}} onpanel={() => {}} /></div>
+    <h2 id="breadcrumb">Breadcrumb</h2>
+    <Breadcrumb back={{ label: 'Runs', href: '#collections' }} title="UX session 1" link={{ label: 'Org CRUD REST APIs', href: '#run-list' }} />
     <h2 id="tabs">Tabs</h2>
     <p class="note">Left and right arrow keys move between tabs.</p>
     <TabList label="Runs" bind:value={viewTab} tabs={[{ value: 'my', label: 'My runs' }, { value: 'active', label: 'Active' }, { value: 'history', label: 'History' }]} />

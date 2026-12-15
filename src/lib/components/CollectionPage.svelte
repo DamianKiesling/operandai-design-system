@@ -1,6 +1,6 @@
 <!--
   Collection page — Figma: Collection page (802:37714). A full page: Sidebar on the left, then the main column
-  (36px 64px padding, 24px gap) with the page title in display type, an optional summary line with the
+  (36px 46px padding, 24px gap) with the page title in display type, an optional summary line with the
   Operandguy mark (text-2xl), the summary tiles, and the page's own content (the "Detail content" slot).
   A ghost Panel toggle sits top right (hidden in Figma's Runs page; pass `onpanel` to show it).
 -->
@@ -38,7 +38,7 @@
 
 <style>
   .oai-collection-page { position: relative; display: flex; height: 100%; min-height: 0; background: var(--oai-color-bg); overflow: hidden; }
-  .main { flex: 1; min-width: 0; overflow: auto; display: flex; flex-direction: column; gap: 24px; padding: 36px 64px; box-sizing: border-box; }
+  .main { flex: 1; min-width: 0; overflow: auto; display: flex; flex-direction: column; gap: 24px; padding: 36px 46px; box-sizing: border-box; }
   .heading { display: flex; flex-direction: column; gap: 31px; }
   h1 { margin: 0; font-family: var(--oai-font-family-display); font-size: var(--oai-font-size-5xl); line-height: 72px; font-weight: var(--oai-font-weight-normal); color: var(--oai-color-primary); }
   .summary { display: flex; flex-direction: column; gap: 16px; }

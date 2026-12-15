@@ -351,7 +351,7 @@
     </div>
     <h2 id="run-status">Run status</h2>
     <p class="note">Run and step status: one glyph and one or two words. The icon, tone and label come with the status, so each shape means one thing (Keel K3, K4). Default (14px) for lists and tables, large (20px) for the run route and page notifications.</p>
-    <div class="card status-defs-card">
+    <div class="status-defs-card">
       <dl class="status-defs">
         {#each runStatusNames as s}<dt><RunStatus status={s} /></dt><dd>{runStatusDefs[s].meaning}</dd>{/each}
       </dl>
@@ -411,7 +411,7 @@
     <div style="height:12px"></div>
     <FilterChipSet size="40" bind:value={chip} options={[{ value: 'all', label: 'All', count: 17 }, { value: 'needs', label: 'Needs you', count: 3 }, { value: 'running', label: 'Running', count: 9 }, { value: 'done', label: 'Done', count: 5 }]} />
     <h2 id="label-value">Label value</h2>
-    <dl class="panel pad" style="max-width:400px">
+    <dl class="plain-dl" style="max-width:400px">
       <LabelValue label="Process">Requirements to Pull Request</LabelValue>
       <LabelValue label="Label" type="single">Value</LabelValue>
       <LabelValue label="Label" type="vertical">Value</LabelValue>
@@ -480,7 +480,7 @@
       </div>
     </div>
     <h2 id="detail-app-bar">Detail app bar</h2>
-    <div class="panel pad"><DetailAppBar parent={{ label: 'Runs', href: '#collections', icon: 'play' }} title="UX session 1" onexpand={() => {}} onpanel={() => {}} /></div>
+    <div><DetailAppBar parent={{ label: 'Runs', href: '#collections', icon: 'play' }} title="UX session 1" onexpand={() => {}} onpanel={() => {}} /></div>
     <h2 id="tabs">Tabs</h2>
     <p class="note">Left and right arrow keys move between tabs.</p>
     <TabList label="Runs" bind:value={viewTab} tabs={[{ value: 'my', label: 'My runs' }, { value: 'active', label: 'Active' }, { value: 'history', label: 'History' }]} />
@@ -507,13 +507,13 @@
       {#snippet search()}<Input label="Search runs" placeholder="Search runs…" />{/snippet}
     </CollectionToolbar>
     <h2 id="run-list">Run list (Header + Run row)</h2>
-    <div class="panel" role="table" aria-label="Runs">
+    <div role="table" aria-label="Runs">
       <TableHeader titles={['Run', 'Status', 'Where it is', 'Waiting', 'Started']} />
       <RunRow name="Org CRUD REST APIs" process="Requirements to Pull Request" status="Stopped, needs a person" stepType="Human" stepIcon="user" stepName="Create feature branch" waited="4 days ago" waitingOn="by you" startedBy="Jamie Robertson" href="#collections" />
     </div>
     <h2 id="run-step">Run step</h2>
     <p class="note">Click a row to open it in the right panel (grey = selected). The left bar and “Current” tag mark the step the run is on, so it reads apart from selection. Replaces Step row.</p>
-    <div class="panel pad">
+    <div style="max-width:664px">
       {#each steps as st, i}
         <RunStep {...st} selected={selectedStep === i} current={st.status === 'Needs you'} onclick={() => (selectedStep = i)} onmore={() => {}} />
       {/each}
@@ -542,16 +542,71 @@
       <PageNotification status="Queued" message="Waiting for a runner" />
     </div>
     <h2 id="right-panel">Right panel</h2>
-    <p class="note">Opens, closes and resizes sideways with the layout motion: 1000ms ease-in-and-out, panel and content together.</p>
-    <div class="panel-frame">
-      <RightPanel title="Org CRUD REST APIs" description="Requirements to Pull Request" bind:tab={panelTab}
-        tabs={[{ value: 'task', label: 'Task' }, { value: 'run', label: 'Run' }, { value: 'activity', label: 'Activity' }, { value: 'code', label: 'Code' }, { value: 'artifacts', label: 'Artifacts' }]}
-        onmaximize={() => {}} onhide={() => {}}>
-        <AgentCard title="Evaluate Develop Code stopped" confidence="0%" problem="Missing integration">
-          Checked platform_action tool availability: the “Available actions” list is empty, so the PR can’t be read.
-        </AgentCard>
-        {#snippet actions()}<Button size="small">Complete task</Button>{/snippet}
-      </RightPanel>
+    <p class="note">Three types: Step detail, Task and Run. The body is a slot. Opens, closes and resizes sideways with the layout motion: 1000ms ease-in-and-out, panel and content together.</p>
+    <div class="panels">
+      <div class="panel-col">
+        <RightPanel type="step" title="Resolve PR Findings Issue" onmaximize={() => {}} onhide={() => {}}>
+          {#snippet badge()}<Badge tone="success" size="large">Success</Badge>{/snippet}
+          <dl class="plain-dl">
+            <LabelValue label="Started">Nov 23, 2026, 2:35 PM</LabelValue>
+            <LabelValue label="Completed">Nov 23, 2026, 2:35 PM</LabelValue>
+            <LabelValue label="Duration">0s</LabelValue>
+          </dl>
+          <div class="panel-block">
+            <span class="panel-section">Step outputs</span>
+            <pre class="output">{'{'}
+  "id": "8c850567-3704-405c-a561-6751efa46d76",
+  "data": {'{'}
+    "base_sha": "d572586325b7",
+    "head_sha": "b677665e15b3",
+    "waited_seconds": 0,
+    "cold_review_status": "ready"
+  {'}'}
+{'}'}</pre>
+          </div>
+          <div class="panel-block">
+            <span class="panel-section">Knowledge used</span>
+            <p class="panel-text">This step didn’t read or search any knowledge.</p>
+          </div>
+        </RightPanel>
+      </div>
+      <div class="panel-col">
+        <RightPanel type="task" title="Org CRUD REST APIs" description="Requirements to Pull Request" bind:tab={panelTab}
+          tabs={[{ value: 'task', label: 'Task' }, { value: 'run', label: 'Run' }, { value: 'activity', label: 'Activity' }, { value: 'code', label: 'Code' }, { value: 'artifacts', label: 'Artifacts' }]}
+          onmaximize={() => {}} onhide={() => {}}>
+          <AgentCard title="Evaluate Develop Code stopped" confidence="0%" problem="External dependency">
+            Checked platform_action tool availability: the “Available actions” list is empty. Tried several action names (list-comments, get-pr, list-actions); all…
+          </AgentCard>
+          <div class="task-form">
+            <div><h3 class="form-title">Complete task</h3><p class="form-sub">Filled in by the agent from your answer. Check it, then complete.</p></div>
+            <LabelValue label="Decision" type="vertical">Waiting for your response in chat</LabelValue>
+            <Input label="What went wrong" multiline rows={4} value="The Bitbucket integration is not configured for this environment. The automated review loop could not read PR 18’s review comments or record finding decisions because the required platform actions (list-comments, get-pr) aren’t available." />
+            <Input label="Instructions for retry" multiline rows={1} value="No verdict: the tool had no available actions." />
+            <Input label="Chat summary" multiline rows={1} value="Explained the stall; recommended a retry." />
+            <div class="files"><LabelValue label="Files you changed" type="vertical">Upload changed files while working through this problem.</LabelValue><Button variant="secondary" size="small">Upload file</Button></div>
+            <Input label="Notes (optional)" multiline rows={1} />
+          </div>
+          {#snippet actions()}<Button size="small">Complete task</Button>{/snippet}
+        </RightPanel>
+      </div>
+      <div class="panel-col">
+        <RightPanel type="run" title="Org CRUD REST APIs" description="Requirements to Pull Request" tab="run"
+          tabs={[{ value: 'task', label: 'Task' }, { value: 'run', label: 'Run' }, { value: 'activity', label: 'Activity' }, { value: 'code', label: 'Code' }, { value: 'artifacts', label: 'Artifacts' }]}
+          onmaximize={() => {}} onhide={() => {}}>
+          <div class="run-head"><span>Run Details</span><a href="#run-step">Full map ↗</a></div>
+          <div class="run-steps">
+            <span class="panel-section pad">Previous run steps</span>
+            <RunStep title="Resolve PR Findings Issue" status="Stuck" type="Agent" description="Agent works through the reviewer’s open findings on the PR" duration="1m 18s" />
+            <RunStep title="Evaluate Code" status="Stuck" type="Agent" note="escalate" description="Agent checks the finding responses against the new commit" duration="1m 18s" />
+            <RunStep title="Evaluator Router" status="Done" type="Router" description="A person helps a step that got stuck or wasn’t confident enough to carry on." duration="1m 18s" />
+            <span class="panel-section pad">This run step</span>
+            <RunStep title="Resolve PR Findings Issue" status="Needs you" type="Human" role="Software Engineer" description="A person helps a step that got stuck or wasn’t confident enough to carry on." duration="1m 18s" selected current />
+            <span class="panel-section pad">Next run steps</span>
+            <RunStep title="Resolve PR Findings Issue" status="Queued" type="Router" description="A person helps a step that got stuck or wasn’t confident enough to carry on." />
+            <RunStep title="Cleanup Agent Workspace" status="Queued" type="System" description="Removes the run’s working copy of the code." />
+          </div>
+        </RightPanel>
+      </div>
     </div>
     <h2 id="agent-card">Agent card</h2>
     <div style="max-width:540px">
@@ -564,19 +619,19 @@
   <section id="chat" hidden={page !== 'chat'}>
     <h1>Chat</h1>
     <h2 id="ai-message">AI message</h2>
-    <div class="chat">
+    <div class="chat-demo">
       <AIChat sentAt={ago(12)}>
         The review loop stopped because it can’t read PR #18: the Bitbucket integration isn’t set up for this tenant.
         {#snippet status()}<RunStatus status="Stuck" />{/snippet}
       </AIChat>
     </div>
     <h2 id="human-message">Human message</h2>
-    <div class="chat">
+    <div class="chat-demo">
       <HumanChat sentAt={ago(4)}>I would like to see more about option 2</HumanChat>
     </div>
     <h2 id="composer">Composer</h2>
     <p class="note">Shown with a question sheet open above the input.</p>
-    <div class="chat">
+    <div class="chat-demo">
       <Composer>
         {#snippet sheet()}
           <QuestionSheet question="How do you want to handle this PR?" bind:value={answer} onclose={() => {}}
@@ -621,6 +676,7 @@
   .side .parts { margin: 2px 0 6px 12px; padding-left: 8px; border-left: 1px solid var(--oai-color-border); }
   .side .parts a[aria-current='location'] { color: var(--oai-color-fg); }
   .page { min-width: 0; max-width: 1240px; padding: 40px 40px 120px; }
+  .shell { background: var(--oai-color-bg); }
   [hidden] { display: none !important; }
   .swatch-group { margin: 28px 0 10px; font-size: var(--oai-font-size-lg); font-weight: var(--oai-font-weight-semibold); }
   .theme-toggle { display: flex; align-items: center; gap: 8px; padding: 0 12px; font-size: var(--oai-font-size-sm); color: var(--oai-color-fg-alt); }
@@ -656,9 +712,25 @@
   .stack.wide { align-items: stretch; max-width: 900px; }
   fieldset.plain { border: 0; margin: 0; padding: 0; }
   .status-defs-card { padding: 16px 20px; margin-bottom: 16px; max-width: 640px; }
-  .panel-frame { height: 640px; max-width: 640px; background: var(--oai-color-bg); border: 1px dashed var(--oai-color-border-soft); border-radius: var(--oai-radius-card); }
+  .panels { display: flex; gap: 0; overflow-x: auto; }
+  .panels > * { flex: none; }
+  .panel-col { height: 1080px; }
+  .plain-dl { margin: 0; display: flex; flex-direction: column; gap: 8px; }
+  .panel-block { display: flex; flex-direction: column; gap: 8px; }
+  .panel-section { display: block; padding: 4px 0; font-size: var(--oai-font-size-xs); line-height: var(--oai-font-line-height-xs); font-weight: var(--oai-font-weight-semibold); text-transform: uppercase; letter-spacing: 0.04em; color: var(--oai-color-muted-fg); }
+  .panel-section.pad { padding: 4px 8px; }
+  .output { margin: 0; padding: 12px 13px; border-radius: 4px; background: var(--oai-color-sidebar-hover); border: 1px solid var(--oai-color-border-soft); font-family: var(--oai-font-family-mono); font-size: var(--oai-font-size-xs); line-height: var(--oai-font-line-height-xs); color: var(--oai-color-fg); overflow: auto; }
+  .panel-text { margin: 16px 0; font-size: var(--oai-font-size-sm); line-height: var(--oai-font-line-height-sm); color: var(--oai-color-fg); }
+  .task-form { display: flex; flex-direction: column; gap: 12px; }
+  .form-title { margin: 0; font-size: 28px; line-height: 34px; font-weight: var(--oai-font-weight-normal); color: var(--oai-color-primary); }
+  .form-sub { margin: 0; font-size: var(--oai-font-size-13px); line-height: var(--oai-font-line-height-sm); color: var(--oai-color-fg-alt); }
+  .files { display: flex; flex-direction: column; gap: 2px; align-items: flex-start; }
+  .run-head { display: flex; justify-content: space-between; align-items: center; padding-top: 6px; font-size: var(--oai-font-size-sm); font-weight: var(--oai-font-weight-medium); color: var(--oai-color-fg); }
+  .run-head a { font-size: var(--oai-font-size-13px); font-weight: var(--oai-font-weight-normal); color: var(--oai-status-info-fg); text-decoration: none; }
+  .run-steps { display: flex; flex-direction: column; gap: 24px; }
+  .chat-demo { max-width: 760px; display: flex; flex-direction: column; gap: 16px; }
   .grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
-  .card, .panel { background: var(--oai-color-bg); border: 1px solid var(--oai-color-border-soft); border-radius: var(--oai-radius-card); }
+  .card { background: var(--oai-color-bg); border: 1px solid var(--oai-color-border-soft); border-radius: var(--oai-radius-card); }
   .card { padding: 16px; }
   .card p { margin: 0; color: var(--oai-color-fg-alt); font-size: var(--oai-font-size-sm); }
   .pad { padding: 0 24px; }
@@ -700,5 +772,4 @@
   .icons { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 8px; color: var(--oai-color-fg-alt); }
   .icon { display: flex; align-items: center; gap: 10px; padding: 8px; }
   .sidebar-frame { height: 640px; border-radius: 12px; overflow: hidden; }
-  .chat { max-width: 760px; display: flex; flex-direction: column; gap: 16px; padding: 24px; background: var(--oai-color-canvas); border: 1px solid var(--oai-color-border); border-radius: var(--oai-radius-card); }
 </style>

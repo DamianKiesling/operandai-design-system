@@ -1,5 +1,6 @@
 <!--
-  Input — Figma: Input (105:884). Label above a 48px field.
+  Input — Figma: Input (105:884). Label above a 48px field. `multiline` shows a growing text box
+  (Content=Filled with long text in Figma, e.g. the Complete task form).
   States: hover, focus (ring), error (destructive border), disabled (muted fill, 50% opacity).
 -->
 <script lang="ts">
@@ -8,19 +9,23 @@
   import Icon from './Icon.svelte';
   import type { IconName } from '../icons/icons.js';
 
-  type Props = HTMLInputAttributes & { label?: string; hideLabel?: boolean; error?: string; icon?: IconName; trailing?: Snippet; value?: string };
-  let { label, hideLabel = false, error, icon, trailing, id, value = $bindable(''), disabled, class: cls = '', ...rest }: Props = $props();
+  type Props = HTMLInputAttributes & { label?: string; hideLabel?: boolean; error?: string; icon?: IconName; trailing?: Snippet; value?: string; multiline?: boolean; rows?: number };
+  let { label, hideLabel = false, error, icon, trailing, id, value = $bindable(''), disabled, multiline = false, rows = 3, class: cls = '', ...rest }: Props = $props();
   const uid = $props.id();
   const inputId = $derived(id ?? `in-${uid}`);
 </script>
 
 <div class="oai-input {cls}" class:disabled class:invalid={!!error}>
   {#if label}<label for={inputId} class:oai-sr-only={hideLabel}>{label}</label>{/if}
-  <div class="field">
-    {#if icon}<Icon name={icon} />{/if}
-    <input id={inputId} bind:value {disabled} aria-invalid={error ? true : undefined} aria-describedby={error ? `${inputId}-err` : undefined} {...rest} />
-    {@render trailing?.()}
-  </div>
+  {#if multiline}
+    <div class="field multi"><textarea id={inputId} bind:value {disabled} {rows} aria-invalid={error ? true : undefined} aria-describedby={error ? `${inputId}-err` : undefined} placeholder={rest.placeholder}></textarea></div>
+  {:else}
+    <div class="field">
+      {#if icon}<Icon name={icon} />{/if}
+      <input id={inputId} bind:value {disabled} aria-invalid={error ? true : undefined} aria-describedby={error ? `${inputId}-err` : undefined} {...rest} />
+      {@render trailing?.()}
+    </div>
+  {/if}
   {#if error}<p id="{inputId}-err" class="error">{error}</p>{/if}
 </div>
 
@@ -32,6 +37,9 @@
   .field:hover { border-color: var(--oai-color-input-border-hover); }
   .field:focus-within { border-color: var(--oai-color-input-border-hover); box-shadow: var(--oai-shadow-focus); }
   input { flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; padding: 0;
+    font: inherit; font-size: var(--oai-font-size-sm); line-height: var(--oai-font-line-height-sm); color: var(--oai-color-fg); }
+  .multi { height: auto; padding: 12px 13px; align-items: stretch; }
+  textarea { flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; padding: 0; resize: none;
     font: inherit; font-size: var(--oai-font-size-sm); line-height: var(--oai-font-line-height-sm); color: var(--oai-color-fg); }
   input::placeholder { color: var(--oai-color-placeholder); }
   .invalid .field { border-color: var(--oai-color-destructive); }

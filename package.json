@@ -6,7 +6,7 @@
   "license": "UNLICENSED",
   "private": true,
   "scripts": {
-    "tokens": "node scripts/build-tokens.mjs",
+    "tokens": "node scripts/build-tokens.mjs && node scripts/build-guide.mjs",
     "dev": "npm run tokens && vite dev",
     "build": "npm run tokens && vite build && npm run package",
     "package": "svelte-kit sync && svelte-package",

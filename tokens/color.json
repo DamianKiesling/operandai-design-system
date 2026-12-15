@@ -4,7 +4,7 @@
     "$type": "color",
     "bg": {
       "$value": "#f6f5f3",
-      "$description": "Card and panel surface: where a person takes action.",
+      "$description": "Page background behind cards: information and context.",
       "$extensions": {
         "mode": {
           "dark": "#1d1d1d"
@@ -16,7 +16,7 @@
     },
     "canvas": {
       "$value": "#fafafa",
-      "$description": "Page background behind cards: information and context.",
+      "$description": "Card and panel surface (right panel, composer, sheets): where a person takes action.",
       "$extensions": {
         "mode": {
           "dark": "#151515"

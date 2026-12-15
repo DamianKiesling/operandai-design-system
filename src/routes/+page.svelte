@@ -130,7 +130,7 @@
       { id: 'input-select', label: 'Input & select' }, { id: 'collection-search', label: 'Collection search' }, { id: 'filter-chips', label: 'Filter chips' }, { id: 'label-value', label: 'Label value' }, { id: 'role-assignment-row', label: 'Role assignment row' }, { id: 'choices', label: 'Checkbox, radio & switch' }
     ] },
     { id: 'nav', label: 'Navigation', parts: [
-      { id: 'sidebar', label: 'Sidebar' }, { id: 'detail-app-bar', label: 'Detail app bar' }, { id: 'tabs', label: 'Tabs' }, { id: 'dropdown-menu', label: 'Dropdown menu' }
+      { id: 'sidebar', label: 'Sidebar' }, { id: 'detail-app-bar', label: 'Detail app bar' }, { id: 'tabs', label: 'Tabs' }, { id: 'folder-list', label: 'Folder list' }, { id: 'dropdown-menu', label: 'Dropdown menu' }
     ] },
     { id: 'collections', label: 'Collections', parts: [
       { id: 'summary-tiles', label: 'Summary tiles' }, { id: 'collection-toolbar', label: 'Collection toolbar' }, { id: 'run-list', label: 'Run list' }, { id: 'run-step', label: 'Run step' }, { id: 'process-card', label: 'Process card' }
@@ -483,17 +483,16 @@
           <NavItem type="more" label="See all" />
         </Sidebar>
       </div>
-      <div class="stack">
-        <FolderList bind:selected={folder}
-          views={[{ id: 'pinned', label: 'Pinned', count: 2 }]}
-          folders={[{ id: 'eng', label: 'Engineering', count: 2, children: [{ id: 'research', label: 'Research', count: 2 }] }, { id: 'ops', label: 'Operations', count: 2 }, { id: 'itm', label: 'Idea to Market', count: 2 }]} />
-      </div>
     </div>
     <h2 id="detail-app-bar">Detail app bar</h2>
     <div><DetailAppBar parent={{ label: 'Runs', href: '#collections', icon: 'play' }} title="UX session 1" onexpand={() => {}} onpanel={() => {}} /></div>
     <h2 id="tabs">Tabs</h2>
     <p class="note">Left and right arrow keys move between tabs.</p>
     <TabList label="Runs" bind:value={viewTab} tabs={[{ value: 'my', label: 'My runs' }, { value: 'active', label: 'Active' }, { value: 'history', label: 'History' }]} />
+    <h2 id="folder-list">Folder list</h2>
+    <FolderList bind:selected={folder}
+      views={[{ id: 'pinned', label: 'Pinned', count: 2 }]}
+      folders={[{ id: 'eng', label: 'Engineering', count: 2, children: [{ id: 'research', label: 'Research', count: 2 }] }, { id: 'ops', label: 'Operations', count: 2 }, { id: 'itm', label: 'Idea to Market', count: 2 }]} />
     <h2 id="dropdown-menu">Dropdown menu</h2>
     <div class="row top">
       <DropdownMenu label="Run actions" items={[

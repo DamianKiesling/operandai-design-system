@@ -18,7 +18,7 @@
   .oai-menu-item { display: flex; align-items: center; gap: 10px; width: 100%; height: 40px; padding: 0 12px; border: 0; border-radius: 5px;
     background: transparent; color: var(--oai-color-fg); text-align: left; cursor: pointer;
     font: inherit; font-size: var(--oai-font-size-sm); line-height: var(--oai-font-line-height-sm); font-weight: var(--oai-font-weight-medium); }
-  .oai-menu-item:hover:not(:disabled), .oai-menu-item:focus-visible { background: var(--oai-color-muted); outline: none; }
+  .oai-menu-item:hover:not(:disabled), .oai-menu-item:focus-visible { background: var(--oai-color-hover-subtle); outline: none; }
   .oai-menu-item:disabled { opacity: 0.5; cursor: not-allowed; }
   .label { flex: 1; min-width: 0; }
   .keys { display: flex; gap: 4px; }

@@ -17,7 +17,7 @@
   .oai-tab { display: inline-flex; align-items: center; justify-content: center; height: 32px; padding: 0 16px; border: 0; border-radius: 7px;
     background: transparent; color: var(--oai-color-fg-subtle); cursor: pointer; white-space: nowrap;
     font: inherit; font-size: var(--oai-font-size-sm); line-height: var(--oai-font-line-height-sm); font-weight: var(--oai-font-weight-semibold); }
-  .oai-tab:hover { color: var(--oai-color-fg); }
+  .oai-tab:hover:not(.active) { background: var(--oai-color-hover-subtle); color: var(--oai-color-fg); }
   .active { background: color-mix(in srgb, var(--oai-color-fg) 12%, transparent); color: var(--oai-color-fg); box-shadow: var(--oai-shadow-control); }
   .oai-tab:focus-visible { outline: none; box-shadow: var(--oai-shadow-focus); }
 </style>

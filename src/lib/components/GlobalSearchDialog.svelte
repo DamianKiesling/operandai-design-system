@@ -73,7 +73,7 @@
   .results { flex: 1; overflow: auto; padding: 8px; }
   .heading { padding: 10px 10px 4px; font-size: 11px; line-height: 17px; font-weight: var(--oai-font-weight-semibold); color: var(--oai-color-fg-alt); text-transform: uppercase; }
   .result { display: flex; align-items: center; gap: 12px; padding: 6px 10px; border-radius: var(--oai-radius-small); cursor: pointer; }
-  .result.active { background: var(--oai-color-muted); }
+  .result.active { background: var(--oai-color-hover-subtle); }
   .glyph { width: 28px; height: 28px; flex: none; display: flex; align-items: center; justify-content: center; border-radius: 8px; background: var(--oai-color-muted);
     font-size: 11px; font-weight: var(--oai-font-weight-semibold); color: var(--oai-color-fg-alt); }
   .text { flex: 1; min-width: 0; display: flex; flex-direction: column; }

@@ -55,7 +55,7 @@
   .destructive:hover:not(:disabled), .destructive.loading { background: var(--oai-color-destructive-hover); }
 
   .ghost { background: transparent; color: var(--oai-color-fg); border-color: var(--oai-color-border-ghost); }
-  .ghost:hover:not(:disabled), .ghost.loading { background: var(--oai-color-muted-hover); }
+  .ghost:hover:not(:disabled), .ghost.loading { background: var(--oai-color-hover-subtle); }
 
   .oai-button:disabled { cursor: not-allowed; }
   .oai-button:disabled:not(.loading) { opacity: 0.5; }

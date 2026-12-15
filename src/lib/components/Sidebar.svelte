@@ -3,7 +3,8 @@
   Expanded 252px (32px top and bottom, 6px sides) / collapsed 73px (12px sides).
   Top to bottom: heading (logo row + Global search, 12px apart), views (Nav items, 4px apart), the tasks
   section (Task Inbox and its tasks), and the Account footer pinned to the bottom. Sections are 24px apart.
-  Logo row (expanded): Sidebar logo, the OPERANDAI wordmark, and Collapse sidebar on the right.
+  Logo row (expanded): Sidebar logo, the OPERANDAI wordmark (exported from Figma as outlined type,
+  assets/operandai-wordmark.svg), and Collapse sidebar on the right.
   Collapsed: the Sidebar logo centered in a 44px box.
 -->
 <script lang="ts">
@@ -12,6 +13,7 @@
   import AccountFooter from './AccountFooter.svelte';
   import SidebarLogo from './SidebarLogo.svelte';
   import Icon from './Icon.svelte';
+  import wordmark from '../assets/operandai-wordmark.svg';
 
   type Props = {
     collapsed?: boolean; userName: string; views?: Snippet; children?: Snippet;
@@ -27,7 +29,7 @@
         <SidebarLogo label="Operandai" />
       {:else}
         <SidebarLogo />
-        <span class="wordmark">OPERANDAI</span>
+        <span class="wordmark"><img src={wordmark} width="99" height="12" alt="Operandai" /></span>
         <button type="button" class="toggle" aria-label="Collapse sidebar" onclick={ontoggle}><Icon name="panel-left" /></button>
       {/if}
     </div>
@@ -45,8 +47,8 @@
   .heading { display: flex; flex-direction: column; gap: 12px; width: 100%; }
   .logo { height: 44px; display: flex; align-items: center; gap: 10px; padding: 0 12px; }
   .collapsed .logo { width: 44px; padding: 0; justify-content: center; border-radius: var(--oai-radius-input); }
-  .wordmark { flex: 1; min-width: 0; font-size: var(--oai-font-size-base); line-height: 24px; font-weight: var(--oai-font-weight-semibold);
-    letter-spacing: 0.05em; color: var(--oai-color-canvas); white-space: nowrap; }
+  .wordmark { flex: 1; min-width: 0; display: flex; align-items: center; height: 24px; }
+  .wordmark img { display: block; }
   .toggle { display: flex; padding: 0; border: 0; background: transparent; color: var(--oai-color-canvas); cursor: pointer; border-radius: 4px; }
   .toggle:focus-visible { outline: none; box-shadow: var(--oai-shadow-focus); }
   .views { display: flex; flex-direction: column; gap: 4px; width: 100%; }

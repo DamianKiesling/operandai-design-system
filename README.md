@@ -104,5 +104,5 @@ The page templates (Collection page, Detail page, Task page) and the App shell f
 - **Hard-coded colors in Figma.** Agent card, AI chat and Detail header use raw hex (`#169b92`, `#18181b`, `#55595f`) rather than variables. Code maps them to `agent-accent`, `primary` and `fg-alt`.
 - **Agent avatar.** AI chat uses the generic person-icon Avatar for the agent, which Keel K2 says is for people. Code follows Figma for now.
 - **Run step "Current" color.** In Figma the Current bar and tag are always orange. Code takes the color from the step's status tone, so a Running step's bar is blue.
-- **Logo.** The Sidebar uses the Operandai mark exported from Figma (Sidebar logo `313:4867`) with the OPERANDAI wordmark set in type, as in Figma. Replace both if brand ships a final logo file.
+- **Logo.** The Sidebar uses files exported straight from Figma: the mark as Figma's own 4x render of Sidebar logo `313:4867` (`src/lib/assets/operandai-mark@4x.png`) and the wordmark as outlined type (`operandai-wordmark.svg`). Swap the files if brand ships final logo artwork.
 - **Fonts.** Figma shows SF Pro and IBM Plex Mono as stand-ins. Code uses the system stacks (`font-sans` / `font-mono`) the same way the app does.

@@ -74,7 +74,7 @@ Dark mode: set `data-theme="dark"` (or a `.dark` class) on `<html>`.
 | Checkbox, Radio, Switch | Checkbox `105:950`, Radio `105:960`, Switch `105:973` |
 | InlineFilter, CollectionSearch | Inline filter `314:2831`, Collection search `314:2840` |
 | RunStep | Run step `786:30246` (replaces Step row `73:101`; StepRow is removed) |
-| NavItem, AccountFooter, GlobalSearch, Sidebar | Nav item `109:872`, Account footer `604:30196`, Global search `379:4005`, Sidebar `733:13295` |
+| NavItem, AccountFooter, GlobalSearch, Sidebar, SidebarLogo | Nav item `109:872`, Account footer `604:30196`, Global search `379:4005`, Sidebar `733:13295`, Sidebar logo `313:4867` |
 | Tab, TabList | Tab `106:848`, Tab list `106:849` |
 | MenuItem, DropdownMenu | Menu item `106:906`, Dropdown menu `106:907` |
 | NavPopover | Nav popover `237:2551` |
@@ -104,5 +104,5 @@ The page templates (Collection page, Detail page, Task page) and the App shell f
 - **Hard-coded colors in Figma.** Agent card, AI chat and Detail header use raw hex (`#169b92`, `#18181b`, `#55595f`) rather than variables. Code maps them to `agent-accent`, `primary` and `fg-alt`.
 - **Agent avatar.** AI chat uses the generic person-icon Avatar for the agent, which Keel K2 says is for people. Code follows Figma for now.
 - **Run step "Current" color.** In Figma the Current bar and tag are always orange. Code takes the color from the step's status tone, so a Running step's bar is blue.
-- **Logo.** There is no Operandai logo in the system. The Sidebar shows a plain `LOGO` placeholder until brand is settled (Keel K6).
+- **Logo.** The Sidebar uses the Operandai mark exported from Figma (Sidebar logo `313:4867`) with the OPERANDAI wordmark set in type, as in Figma. Replace both if brand ships a final logo file.
 - **Fonts.** Figma shows SF Pro and IBM Plex Mono as stand-ins. Code uses the system stacks (`font-sans` / `font-mono`) the same way the app does.

@@ -461,6 +461,7 @@
           <NavItem type="child" label="Code review · UX session 1">{#snippet trailing()}<StatusDot status="running" />{/snippet}</NavItem>
           <NavItem type="child" label="Resolve plan · Roles CRUD">{#snippet trailing()}<StatusDot status="human-input" />{/snippet}</NavItem>
           <NavItem type="child" label="Requirements · Users">{#snippet trailing()}<StatusDot status="human-input" />{/snippet}</NavItem>
+          <NavItem type="more" label="See all" />
         </Sidebar>
       </div>
       <div class="sidebar-frame">
@@ -470,7 +471,7 @@
             <NavItem type="icon" icon="gallery-vertical-end" label="Process Catalog" />
             <NavItem type="icon" icon="play" label="Runs" />
           {/snippet}
-          <NavItem type="icon" icon="inbox" label="Task Inbox" active />
+          <NavItem type="icon" icon="inbox" label="Task Inbox" />
         </Sidebar>
       </div>
       <div class="stack">
@@ -784,5 +785,5 @@
   .shadow { border-radius: var(--oai-radius-small); border-color: transparent; }
   .icons { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 8px; color: var(--oai-color-fg-alt); }
   .icon { display: flex; align-items: center; gap: 10px; padding: 8px; }
-  .sidebar-frame { height: 760px; }
+  .sidebar-frame { height: 736px; }
 </style>

@@ -5,14 +5,14 @@
 </script>
 
 <button type="button" class="oai-account-footer" class:collapsed {onclick} aria-label={collapsed ? name : undefined}>
-  <Avatar {name} size={32} />
+  <Avatar {name} size={36} />
   {#if !collapsed}<span class="name">{name}</span>{/if}
 </button>
 
 <style>
   .oai-account-footer { display: flex; align-items: center; gap: 10px; width: 100%; padding: 6px 12px 6px 8px; border: 0; background: transparent; cursor: pointer;
-    border-radius: var(--oai-radius-input); color: var(--oai-color-muted); text-align: left; font-size: 13px; line-height: 1.5; font-weight: var(--oai-font-weight-medium); }
+    border-radius: var(--oai-radius-input); color: var(--oai-color-canvas); text-align: left; font-size: 13px; line-height: 1.5; font-weight: var(--oai-font-weight-medium); }
   .oai-account-footer:hover { background: var(--oai-color-sidebar-hover); }
-  .collapsed { width: 44px; padding: 6px; }
+  .collapsed { width: 48px; padding: 6px; }
   .name { white-space: nowrap; overflow: hidden; }
 </style>

@@ -42,6 +42,7 @@ export { default as RunStep } from './components/RunStep.svelte';
 export { default as RunType } from './components/RunType.svelte';
 export { default as Select } from './components/Select.svelte';
 export { default as Sidebar } from './components/Sidebar.svelte';
+export { default as SidebarLogo } from './components/SidebarLogo.svelte';
 export { default as Spinner } from './components/Spinner.svelte';
 export { default as StatusBadge } from './components/StatusBadge.svelte';
 export { default as StatusDot } from './components/StatusDot.svelte';

@@ -1,5 +1,7 @@
 <script lang="ts">
   import { tick } from 'svelte';
+  import { slide } from 'svelte/transition';
+  import { cubicInOut } from 'svelte/easing';
   import logoMark from '$lib/assets/operandai-mark@4x.png';
   import tokens from '$lib/tokens.json';
   import keel from '../../keel.json';
@@ -91,6 +93,7 @@
   $effect(() => { document.documentElement.dataset.theme = dark ? 'dark' : 'light'; });
 
   const ago = (mins: number) => new Date(Date.now() - mins * 60_000);
+  const reduceMotion = typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   let questionOpen = $state(true);
   let searchOpen = $state(false);
   let chip = $state('all');
@@ -647,11 +650,11 @@
       <HumanChat sentAt={ago(4)}>I would like to see more about option 2</HumanChat>
     </div>
     <h2 id="composer">Composer</h2>
-    <p class="note">"1 agent question" opens and closes the Question sheet above the input; the sheet's X closes it too.</p>
-    <div class="chat-demo">
+    <p class="note">"1 agent question" opens and closes the Question sheet above the input; the sheet's X closes it too. The sheet slides down into the Composer (300ms ease-in-out) and the Composer stays anchored at the bottom, the way it sits in a chat.</p>
+    <div class="chat-demo composer-stage">
       <Composer>
         {#snippet sheet()}
-          {#if questionOpen}<div id="composer-question">
+          {#if questionOpen}<div id="composer-question" transition:slide={{ duration: reduceMotion ? 0 : 300, easing: cubicInOut }}>
           <QuestionSheet question="How do you want to handle this PR?" bind:value={answer} onclose={() => (questionOpen = false)}
             options={[
               { value: 'approve', label: 'Approve', description: 'You will manually review and merge PR #18 in Bitbucket yourself', recommended: true },
@@ -757,6 +760,8 @@
   .run-head a { font-size: var(--oai-font-size-13px); font-weight: var(--oai-font-weight-normal); color: var(--oai-status-info-fg); text-decoration: none; }
   .run-steps { display: flex; flex-direction: column; gap: 24px; }
   .chat-demo { max-width: 760px; display: flex; flex-direction: column; gap: 16px; }
+  /* The Composer sits at the bottom of a chat: keep its bottom edge still when the sheet opens or closes. */
+  .composer-stage { justify-content: flex-end; min-height: 540px; }
   .grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
   .card { background: var(--oai-color-bg); border: 1px solid var(--oai-color-border-soft); border-radius: var(--oai-radius-card); }
   .card { padding: 16px; }

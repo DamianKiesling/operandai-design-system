@@ -4,24 +4,13 @@
   (filter by status, click again to clear), filter chips, live search, and the lazy-load row at the end.
 -->
 <script lang="ts">
-  import {
-    CollectionPage, Sidebar, NavItem, NavPopover, StatusDot, Button, SummaryRow, SummaryTile,
-    CollectionToolbar, FilterChipSet, Input, TableHeader, RunRow, GlobalSearchDialog
-  } from '$lib';
+  import { CollectionPage, SummaryRow, SummaryTile, CollectionToolbar, FilterChipSet, Input, TableHeader, RunRow } from '$lib';
+  import AppSidebar from './AppSidebar.svelte';
   import type { Status } from '$lib/components/StatusBadge.svelte';
 
-  let collapsed = $state(false);
-  let searchOpen = $state(false);
   let chip = $state('mine');
   let query = $state('');
   let tile = $state(-1);
-
-  const navTasks: { label: string; title: string; meta: string; dot: 'human-input' | 'running'; context: string[]; claim?: boolean }[] = [
-    { label: 'Process Catalog', title: 'Review Process Catalog changes', meta: 'Nov 23', dot: 'human-input', context: ['UX session 1', 'Process Catalog'] },
-    { label: 'Code review · UX session 1', title: 'Code review', meta: 'Nov 23', dot: 'running', context: ['UX session 1', 'PR Findings Loop Bitbucket'] },
-    { label: 'Resolve plan · Roles CRUD', title: 'Resolve PR Findings Issue', meta: 'Nov 23', dot: 'human-input', context: ['Roles CRUD', 'PR Findings Loop Bitbucket'], claim: true },
-    { label: 'Requirements · Users', title: 'Confirm requirements', meta: 'Nov 22', dot: 'human-input', context: ['Users', 'Requirements Loop'] }
-  ];
 
   // Summary tiles and the status each one filters to.
   const tiles: { value: number; label: string; status: Status }[] = [
@@ -53,27 +42,7 @@
 </script>
 
 <CollectionPage title="Runs" summaryText="Placeholder for conversational information from system or agent">
-  {#snippet sidebar()}
-    <Sidebar userName="Jamie Robertson" bind:collapsed onsearch={() => (searchOpen = true)}>
-      {#snippet views()}
-        <NavItem icon="house" label="Home" />
-        <NavItem icon="gallery-vertical-end" label="Process Catalog" />
-        <NavItem icon="play" label="Runs" active />
-      {/snippet}
-      <NavItem icon="inbox" label="Task Inbox" />
-      {#each navTasks as t (t.label)}
-        <NavItem type="child" label={t.label}>
-          {#snippet trailing()}<StatusDot status={t.dot} />{/snippet}
-          {#snippet popover()}
-            <NavPopover title={t.title} meta={t.meta} status={t.dot} context={t.context}>
-              {#snippet action()}{#if t.claim}<Button variant="secondary" size="small">Claim</Button>{/if}{/snippet}
-            </NavPopover>
-          {/snippet}
-        </NavItem>
-      {/each}
-      <NavItem type="more" label="See all" />
-    </Sidebar>
-  {/snippet}
+  {#snippet sidebar()}<AppSidebar />{/snippet}
 
   {#snippet summary()}
     <SummaryRow label="Run summary">
@@ -114,7 +83,6 @@
   </div>
 </CollectionPage>
 
-<GlobalSearchDialog bind:open={searchOpen} sections={[]} />
 
 <style>
   .grid { display: flex; flex-direction: column; border-radius: 4px; }

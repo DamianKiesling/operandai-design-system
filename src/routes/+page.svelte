@@ -1,6 +1,7 @@
 <script lang="ts">
   import { tick } from 'svelte';
   import { base } from '$app/paths';
+  import { jsonTokens } from './views/json';
   import { slide } from 'svelte/transition';
   import { cubicInOut } from 'svelte/easing';
   import logoMark from '$lib/assets/operandai-mark@4x.png';
@@ -101,21 +102,6 @@
     id: '8c850567-3704-405c-a561-6751efa46d76',
     data: { base_sha: 'd572586325b7', head_sha: 'b677665e15b3', snapshot_id: 'fc7304b8-5d33-4f5a-b141-5abfbde39854', waited_seconds: 0, cold_review_status: 'ready' }
   };
-  // Split pretty-printed JSON into keys, strings and numbers so each gets its Figma color; punctuation stays plain.
-  function jsonTokens(value: unknown) {
-    const text = JSON.stringify(value, null, 2);
-    const out: { k?: 'key' | 'string' | 'number'; v: string }[] = [];
-    const re = /("(?:\\.|[^"\\])*")(\s*:)?|(-?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?)|(true|false|null)/g;
-    let last = 0;
-    for (const m of text.matchAll(re)) {
-      if (m.index > last) out.push({ v: text.slice(last, m.index) });
-      if (m[1]) { out.push({ k: m[2] ? 'key' : 'string', v: m[1] }); if (m[2]) out.push({ v: m[2] }); }
-      else out.push({ k: 'number', v: m[0] });
-      last = m.index + m[0].length;
-    }
-    if (last < text.length) out.push({ v: text.slice(last) });
-    return out;
-  }
   let summaryPick = $state(1);
   let questionOpen = $state(true);
   let searchOpen = $state(false);
@@ -169,7 +155,8 @@
       { id: 'ai-message', label: 'AI message' }, { id: 'human-message', label: 'Human message' }, { id: 'composer', label: 'Composer' }
     ] },
     { id: 'views', label: 'Page views', parts: [
-      { id: 'run-collection', label: 'Run collection', href: '/views/runs' }
+      { id: 'run-collection', label: 'Run collection', href: '/views/runs' },
+      { id: 'run-detail', label: 'Run detail', href: '/views/run' }
     ] }
   ];
   const pageOf = (id: string) => pages.find((p) => p.id === id || p.parts.some((s) => s.id === id))?.id ?? 'basics';
@@ -692,6 +679,7 @@
     <p class="note">Whole screens built only from the library. Each opens full screen as a working view; its back button returns here.</p>
     <ul class="view-list">
       <li id="run-collection"><a href="{base}/views/runs"><span class="view-name">Run collection</span><span class="view-desc">Figma: Collection page (802:37714) with the Runs content. Sidebar collapse and task popovers, summary tiles that filter, chips, live search, lazy-load row.</span></a></li>
+      <li id="run-detail"><a href="{base}/views/run"><span class="view-name">Run detail</span><span class="view-desc">Figma: Detail page (813:46272) with a run's steps. Click a step to show it in the Step panel; hide the panel and bring it back (1000ms layout motion); Pause and Resume.</span></a></li>
     </ul>
   </section>
   </main>

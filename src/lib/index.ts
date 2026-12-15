@@ -61,3 +61,4 @@ export type { BadgeTone } from './components/Badge.svelte';
 export { icons, type IconName } from './icons/icons.js';
 export { relativeTime, fullTime } from './time.js';
 export { default as CollectionPage } from './components/CollectionPage.svelte';
+export { default as DetailPage } from './components/DetailPage.svelte';

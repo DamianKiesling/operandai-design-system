@@ -1,5 +1,6 @@
 <script lang="ts">
   import { tick } from 'svelte';
+  import logoMark from '$lib/assets/operandai-mark@4x.png';
   import tokens from '$lib/tokens.json';
   import keel from '../../keel.json';
   import {
@@ -168,7 +169,10 @@
 
 <div class="shell">
   <aside class="side">
-    <a class="brand" href="#basics">Operandai design system</a>
+    <a class="brand" href="#basics">
+      <img src={logoMark} alt="" width="24" height="24" />
+      <span><span class="brand-name">OPERANDAI</span><span class="brand-sub">Design system</span></span>
+    </a>
     <nav aria-label="Style guide">
       <ul>
         {#each pages as p}
@@ -679,33 +683,39 @@
 
 <style>
   .shell { display: grid; grid-template-columns: 240px minmax(0, 1fr); min-height: 100vh; }
+  /* Styled like the Sidebar component (733:13295): dark fill, light text, its hover and active fills. */
   .side { position: sticky; top: 0; height: 100vh; overflow-y: auto; display: flex; flex-direction: column; gap: 24px; align-items: flex-start;
-    padding: 32px 16px; border-right: 1px solid var(--oai-color-border); background: var(--oai-color-canvas); }
-  .brand { padding: 0 12px; font-weight: var(--oai-font-weight-semibold); color: var(--oai-color-fg); text-decoration: none; }
+    padding: 32px 6px; border-right: 1px solid var(--oai-color-border); background: var(--oai-color-sidebar-bg); color: var(--oai-color-canvas); }
+  .brand { display: flex; align-items: center; gap: 10px; padding: 0 12px; color: var(--oai-color-canvas); text-decoration: none; }
+  .brand img { display: block; flex: none; }
+  .brand > span { display: flex; flex-direction: column; }
+  .brand-name { font-size: var(--oai-font-size-sm); line-height: var(--oai-font-line-height-sm); font-weight: var(--oai-font-weight-semibold); letter-spacing: 0.08em; }
+  .brand-sub { font-size: var(--oai-font-size-xs); line-height: var(--oai-font-line-height-xs); font-weight: var(--oai-font-weight-normal); color: var(--oai-color-muted-hover); }
   .side nav { align-self: stretch; flex: 1; }
   .side ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px; }
-  .side a:not(.brand) { display: block; padding: 6px 12px; border-radius: 8px; color: var(--oai-color-fg-alt); font-size: var(--oai-font-size-sm); text-decoration: none; }
-  .side a:not(.brand):hover { background: var(--oai-color-tile-hover); color: var(--oai-color-fg); }
-  .side a[aria-current='page'] { background: var(--oai-color-selected); color: var(--oai-color-fg); font-weight: var(--oai-font-weight-medium); }
-  .side .parts { margin: 2px 0 6px 12px; padding-left: 8px; border-left: 1px solid var(--oai-color-border); }
-  .side .parts a[aria-current='location'] { color: var(--oai-color-fg); }
+  .side a:not(.brand) { display: block; padding: 8px 12px; border-radius: var(--oai-radius-input); color: var(--oai-color-canvas); font-size: var(--oai-font-size-sm); text-decoration: none; }
+  .side a:not(.brand):hover { background: var(--oai-color-sidebar-hover); }
+  .side a[aria-current='page'] { background: var(--oai-color-sidebar-active); font-weight: var(--oai-font-weight-medium); }
+  .side .parts { margin: 2px 0 6px 12px; padding-left: 8px; border-left: 1px solid var(--oai-color-border-on-dark); }
+  .side .parts a { color: var(--oai-color-muted-hover); font-size: 13px; padding: 6px 12px; }
+  .side .parts a[aria-current='location'] { color: var(--oai-color-canvas); }
   .page { min-width: 0; max-width: 1240px; padding: 40px 40px 120px; }
   .shell { background: var(--oai-color-bg); }
   [hidden] { display: none !important; }
   .swatch-group { margin: 28px 0 10px; font-size: var(--oai-font-size-lg); font-weight: var(--oai-font-weight-semibold); }
-  .theme-toggle { display: flex; align-items: center; gap: 8px; padding: 0 12px; font-size: var(--oai-font-size-sm); color: var(--oai-color-fg-alt); }
-  .theme-toggle .on { color: var(--oai-color-fg); font-weight: var(--oai-font-weight-medium); }
+  .theme-toggle { display: flex; align-items: center; gap: 8px; padding: 0 12px; font-size: var(--oai-font-size-sm); color: var(--oai-color-sidebar-muted-fg); }
+  .theme-toggle .on { color: var(--oai-color-canvas); font-weight: var(--oai-font-weight-medium); }
   .switch { position: relative; width: 36px; height: 20px; padding: 0; border: 0; border-radius: 999px; cursor: pointer;
-    background: var(--oai-color-fg-alt); transition: background 0.15s; }
-  .switch[aria-checked='true'] { background: var(--oai-color-fg); }
+    background: var(--oai-color-sidebar-hover); transition: background 0.15s; }
+  .switch[aria-checked='true'] { background: var(--oai-color-sidebar-active); }
   .switch:focus-visible { outline: none; box-shadow: var(--oai-shadow-focus); }
-  .knob { position: absolute; top: 2px; left: 2px; width: 16px; height: 16px; border-radius: 50%; background: var(--oai-color-bg); transition: transform 0.15s; }
+  .knob { position: absolute; top: 2px; left: 2px; width: 16px; height: 16px; border-radius: 50%; background: var(--oai-color-canvas); transition: transform 0.15s; }
   .switch[aria-checked='true'] .knob { transform: translateX(16px); }
   @media (prefers-reduced-motion: reduce) { .switch, .knob { transition: none; } }
   .page > section { padding-top: 0; }
   @media (max-width: 800px) {
     .shell { grid-template-columns: minmax(0, 1fr); }
-    .side { position: static; height: auto; border-right: 0; border-bottom: 1px solid var(--oai-color-border); padding: 16px; gap: 12px; }
+    .side { position: static; height: auto; border-right: 0; padding: 16px; gap: 12px; }
     .side > nav > ul { flex-direction: row; flex-wrap: wrap; }
     .page { padding: 24px 16px 80px; }
   }

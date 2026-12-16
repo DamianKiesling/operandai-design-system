@@ -33,7 +33,7 @@
     background: color-mix(in srgb, var(--oai-color-agent-accent) 10%, transparent); border: 2px solid var(--oai-color-agent-accent); }
   .head { display: flex; flex-direction: column; gap: 2px; }
   .eyebrow { font-size: var(--oai-font-size-xs); line-height: var(--oai-font-line-height-xs); font-weight: var(--oai-font-weight-semibold); text-transform: uppercase; letter-spacing: 0.04em; color: var(--oai-color-agent-accent); }
-  h3 { margin: 0; font-size: var(--oai-font-size-xl); line-height: 1.5; font-weight: var(--oai-font-weight-normal); color: var(--oai-color-fg); }
+  h3 { margin: 0; font-family: var(--oai-font-family-display); font-size: var(--oai-font-size-xl); line-height: 1.5; font-weight: var(--oai-font-weight-normal); color: var(--oai-color-fg); }
   .box { display: flex; flex-direction: column; gap: 14px; padding: 16px; border-radius: 12px; background: color-mix(in srgb, var(--oai-color-bg) 60%, transparent); }
   .score { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
   .problem { padding-bottom: 8px; align-self: flex-start; padding-top: 8px; }

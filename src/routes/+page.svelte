@@ -249,7 +249,7 @@
 
   <section id="type">
     <h2>Typography</h2>
-    <p class="note">System sans (SF Pro on Mac) up to 30px. Display type, 36px and up, is Lucida Grande (<code>--oai-font-family-display</code>), regular weight only, never bold. Sizes and line heights are the Tailwind defaults used in HIOps.</p>
+    <p class="note">Lucida Grande (<code>--oai-font-family-display</code>) is for titles (20, 24 and 30px) and display type (36px and up), regular weight only, never bold. Everything else, including semibold headings, is system sans (SF Pro on Mac). Sizes and line heights are the Tailwind defaults used in HIOps.</p>
     {#each typeScale as s}
       <div class="type-row">
         <code>text-{s}</code><span class="mono">{all[`font-size-${s}`]?.light} / {all[`font-line-height-${s}`]?.light}</span>

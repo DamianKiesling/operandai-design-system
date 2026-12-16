@@ -51,9 +51,11 @@ Parts of this file are generated from the code (marked *generated*), so it stays
 - **Code and JSON:** mono font; keys `color/code-key`, strings `code-string`, numbers `code-number`; punctuation `color/fg`.
 
 ### Type
-- System sans (SF Pro on Mac) for everything up to 30px, including titles (Agent card headline 20px, Composer question 24px, Detail header and panel task titles 30px, all regular).
-- **Display type, 36px and up** (`display/4xl`, `5xl`, `6xl` in Figma: page titles, Summary tile numbers): `--oai-font-family-display`, Lucida Grande. **Regular weight only, never bold.**
-- **The text styles (29 in Figma):** 11px medium, semibold, bold; 12px (`xs`) and 14px (`sm`) regular, medium, semibold, bold; 13px regular, medium, semibold; 16px (`base`) regular, medium, semibold; semibold headings at 18, 20, 24 and 30px; regular titles at 20, 24 and 30px; display at 36, 48 and 60px; code at 12 and 13px. Nothing smaller than 11px.
+- **Lucida Grande (`--oai-font-family-display`) is for titles and display type. Regular weight only, never bold.**
+  - Titles (`title/xl`, `2xl`, `3xl` in Figma): Agent card headline 20px, Composer question 24px, Detail header and panel task titles 30px.
+  - Display, 36px and up (`display/4xl`, `5xl`, `6xl` in Figma): page titles, Summary tile numbers.
+- System sans (SF Pro on Mac) for everything else, including the semibold headings.
+- **The text styles (29 in Figma):** 11px medium, semibold, bold; 12px (`xs`) and 14px (`sm`) regular, medium, semibold, bold; 13px regular, medium, semibold; 16px (`base`) regular, medium, semibold; semibold headings at 18, 20, 24 and 30px; Lucida Grande titles at 20, 24 and 30px; display at 36, 48 and 60px; code at 12 and 13px. Nothing smaller than 11px.
 - **Bold is for symbols,** such as the • between meta items, step status marks and avatar initials. Words use semibold.
 - Sizes and line heights are the Tailwind defaults (see the token tables), plus 11px and 13px.
 
@@ -186,7 +188,7 @@ Whole screens built only from the library. They are the reference for how the pi
 | Variable | Value | Use |
 |---|---|---|
 | `--oai-font-family-sans` | `ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif` | Tailwind font-sans. Renders as SF Pro on Mac, Segoe UI on Windows. |
-| `--oai-font-family-display` | `"Lucida Grande", "Lucida Sans Unicode", "Lucida Sans", ui-sans-serif, system-ui, sans-serif` | Display type: sizes 36px and up (text-4xl, 5xl, 6xl), regular weight only, never bold. Lucida Grande is on every Mac; other systems fall back to Lucida Sans, then the system sans. |
+| `--oai-font-family-display` | `"Lucida Grande", "Lucida Sans Unicode", "Lucida Sans", ui-sans-serif, system-ui, sans-serif` | Titles (20, 24 and 30px) and display type (36px and up), regular weight only, never bold. Lucida Grande is on every Mac; other systems fall back to Lucida Sans, then the system sans. |
 | `--oai-font-family-mono` | `ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace` | Tailwind font-mono. Figma uses IBM Plex Mono as a stand-in because SF Mono isn't available there. |
 | `--oai-font-weight-normal` | `400` | .font-normal |
 | `--oai-font-weight-medium` | `500` | .font-medium |

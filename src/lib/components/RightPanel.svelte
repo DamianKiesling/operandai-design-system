@@ -47,7 +47,7 @@
 <style>
   .oai-right-panel { display: flex; width: 638px; max-width: 100%; height: 100%; padding: 16px; box-sizing: border-box; }
   .card { position: relative; flex: 1; min-width: 0; display: flex; flex-direction: column; border-radius: 20px; overflow: hidden;
-    background: var(--oai-color-canvas); border: 1px solid var(--oai-color-sheet-border); box-shadow: var(--oai-shadow-sheet); }
+    background: var(--oai-color-canvas); border: 1px solid var(--oai-color-border); box-shadow: var(--oai-shadow-sheet); }
   header { display: flex; align-items: flex-start; gap: 14px; padding: 16px; }
   .lead { flex: none; max-width: 60%; padding: 7px 0; display: flex; flex-direction: column; gap: 2px; }
   h2 { margin: 0; font-size: var(--oai-font-size-base); line-height: var(--oai-font-line-height-base); font-weight: var(--oai-font-weight-medium); color: var(--oai-color-fg); }

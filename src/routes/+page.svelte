@@ -20,14 +20,13 @@
   const all = tokens as Record<string, Tok>;
   // Color tokens grouped by what they are used for, lightest to darkest within each group.
   const colorGroups = [
-    { title: 'Surfaces', names: ['canvas', 'bg', 'muted', 'track'] },
-    { title: 'Text', names: ['fg', 'fg-alt', 'fg-subtle', 'muted-fg', 'placeholder', 'eyebrow', 'primary', 'primary-fg', 'on-dark'] },
-    { title: 'Borders', names: ['border', 'border-soft', 'border-ghost', 'border-strong', 'input-border', 'input-border-hover', 'border-on-dark', 'fg-inverse-border'] },
-    { title: 'Interaction states', names: ['muted-hover', 'hover-subtle', 'tile-hover', 'selected'] },
+    { title: 'Surfaces', names: ['canvas', 'bg', 'muted'] },
+    { title: 'Text', names: ['fg', 'fg-alt', 'fg-subtle', 'fg-muted', 'fg-inverse'] },
+    { title: 'Borders', names: ['border', 'input-border', 'input-border-hover', 'border-strong', 'border-on-dark'] },
+    { title: 'Interaction states', names: ['hover-subtle', 'muted-hover', 'selected'] },
     { title: 'Actions', names: ['destructive', 'destructive-hover'] },
     { title: 'Agent', names: ['agent-bg', 'agent-fg', 'agent-accent'] },
     { title: 'Sidebar', names: ['sidebar-bg', 'sidebar-hover', 'sidebar-active', 'sidebar-search-bg', 'sidebar-search-border', 'sidebar-muted-fg'] },
-    { title: 'Composer', names: ['sheet-border', 'option-number-bg'] },
     { title: 'Code', names: ['code-key', 'code-string', 'code-number'] }
   ].map((g) => ({ ...g, names: g.names.map((n) => 'color-' + n) }));
   const statusGroup = {
@@ -756,7 +755,7 @@
   .status-defs-card { padding: 16px 20px; margin-bottom: 16px; max-width: 640px; }
   /* One fixed, full height for every panel and tab, tall enough for the Task form, so the panel never collapses. */
   .view-list { list-style: none; margin: 16px 0 0; padding: 0; display: flex; flex-direction: column; gap: 8px; max-width: 640px; }
-  .view-list a { display: flex; flex-direction: column; gap: 4px; padding: 16px; border-radius: var(--oai-radius-input); border: 1px solid var(--oai-color-border-soft); text-decoration: none; color: var(--oai-color-fg); }
+  .view-list a { display: flex; flex-direction: column; gap: 4px; padding: 16px; border-radius: var(--oai-radius-input); border: 1px solid var(--oai-color-input-border); text-decoration: none; color: var(--oai-color-fg); }
   .view-list a:hover { background: var(--oai-color-hover-subtle); }
   .view-list a:focus-visible { outline: none; box-shadow: var(--oai-shadow-focus); }
   .view-name { font-size: var(--oai-font-size-base); line-height: var(--oai-font-line-height-base); font-weight: var(--oai-font-weight-semibold); }
@@ -764,16 +763,16 @@
   .panel-col { margin-top: 16px; height: 1170px; }
   .plain-dl { margin: 0; display: flex; flex-direction: column; gap: 8px; }
   .panel-block { display: flex; flex-direction: column; gap: 8px; }
-  .panel-section { display: block; padding: 4px 0; font-size: var(--oai-font-size-xs); line-height: var(--oai-font-line-height-xs); font-weight: var(--oai-font-weight-semibold); text-transform: uppercase; letter-spacing: 0.04em; color: var(--oai-color-muted-fg); }
+  .panel-section { display: block; padding: 4px 0; font-size: var(--oai-font-size-xs); line-height: var(--oai-font-line-height-xs); font-weight: var(--oai-font-weight-semibold); text-transform: uppercase; letter-spacing: 0.04em; color: var(--oai-color-fg-muted); }
   .panel-section.pad { padding: 4px 8px; }
   /* Syntax colors from Figma's Step output viewer. */
   .j-key { color: var(--oai-color-code-key); }
   .j-string { color: var(--oai-color-code-string); }
   .j-number { color: var(--oai-color-code-number); }
-  .output { margin: 0; padding: 12px 13px; border-radius: 4px; background: color-mix(in srgb, var(--oai-color-sidebar-hover) 10%, transparent); border: 1px solid var(--oai-color-border-soft); font-family: var(--oai-font-family-mono); font-size: var(--oai-font-size-xs); line-height: var(--oai-font-line-height-xs); color: var(--oai-color-fg); overflow: auto; }
+  .output { margin: 0; padding: 12px 13px; border-radius: 4px; background: color-mix(in srgb, var(--oai-color-sidebar-hover) 10%, transparent); border: 1px solid var(--oai-color-input-border); font-family: var(--oai-font-family-mono); font-size: var(--oai-font-size-xs); line-height: var(--oai-font-line-height-xs); color: var(--oai-color-fg); overflow: auto; }
   .panel-text { margin: 16px 0; font-size: var(--oai-font-size-sm); line-height: var(--oai-font-line-height-sm); color: var(--oai-color-fg); }
   .task-form { display: flex; flex-direction: column; gap: 12px; }
-  .form-title { margin: 0; font-size: 28px; line-height: 34px; font-weight: var(--oai-font-weight-normal); color: var(--oai-color-primary); }
+  .form-title { margin: 0; font-size: 28px; line-height: 34px; font-weight: var(--oai-font-weight-normal); color: var(--oai-color-fg); }
   .form-sub { margin: 0; font-size: var(--oai-font-size-13px); line-height: var(--oai-font-line-height-sm); color: var(--oai-color-fg-alt); }
   .files { display: flex; flex-direction: column; gap: 2px; align-items: flex-start; }
   .run-head { display: flex; justify-content: space-between; align-items: center; padding-top: 6px; font-size: var(--oai-font-size-sm); font-weight: var(--oai-font-weight-medium); color: var(--oai-color-fg); }
@@ -783,7 +782,7 @@
   /* The Composer sits at the bottom of a chat: keep its bottom edge still when the sheet opens or closes. */
   .composer-stage { justify-content: flex-end; min-height: 540px; }
   .grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
-  .card { background: var(--oai-color-bg); border: 1px solid var(--oai-color-border-soft); border-radius: var(--oai-radius-card); }
+  .card { background: var(--oai-color-bg); border: 1px solid var(--oai-color-input-border); border-radius: var(--oai-radius-card); }
   .card { padding: 16px; }
   .card p { margin: 0; color: var(--oai-color-fg-alt); font-size: var(--oai-font-size-sm); }
   .pad { padding: 0 24px; }
@@ -805,7 +804,7 @@
   .space-defaults { display: grid; grid-template-columns: 112px 1fr; gap: 12px 16px; align-items: center; }
   .space-demo { display: flex; }
   .space-box { display: inline-flex; background: var(--oai-color-agent-bg); border: 1px dashed var(--oai-color-agent-accent); border-radius: 4px; }
-  .space-box > span { width: 24px; height: 16px; background: var(--oai-color-bg); border: 1px solid var(--oai-color-border-soft); border-radius: 2px; }
+  .space-box > span { width: 24px; height: 16px; background: var(--oai-color-bg); border: 1px solid var(--oai-color-input-border); border-radius: 2px; }
   .space-defaults .meta { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: baseline; }
   .space-defaults .desc { flex-basis: 100%; color: var(--oai-color-fg-alt); font-size: var(--oai-font-size-sm); }
   .usage { display: grid; grid-template-columns: minmax(0, 240px) minmax(0, 1fr); gap: 20px 24px; align-items: center; margin-bottom: 24px; }
@@ -820,7 +819,7 @@
   .df-head { font-weight: var(--oai-font-weight-semibold); padding-bottom: 4px; border-bottom: 1px solid var(--oai-color-border); }
   .df-when { color: var(--oai-color-fg-alt); }
   @media (max-width: 800px) { .date-formats { grid-template-columns: minmax(0, 1fr); } .df-head { display: none; } }
-  .radius, .shadow { width: 140px; height: 80px; display: flex; align-items: flex-end; padding: 10px; background: var(--oai-color-bg); border: 1px solid var(--oai-color-border-soft); }
+  .radius, .shadow { width: 140px; height: 80px; display: flex; align-items: flex-end; padding: 10px; background: var(--oai-color-bg); border: 1px solid var(--oai-color-input-border); }
   .shadow { border-radius: var(--oai-radius-small); border-color: transparent; }
   .icons { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 8px; color: var(--oai-color-fg-alt); }
   .icon { display: flex; align-items: center; gap: 10px; padding: 8px; }

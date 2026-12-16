@@ -100,21 +100,9 @@
         "$value": "60px",
         "$description": ".text-6xl: 3.75rem"
       },
-      "9px": {
-        "$value": "9px",
-        "$description": "One-off .text-[9px] used in the app; no line-height set, inherits 1.5."
-      },
-      "10px": {
-        "$value": "10px",
-        "$description": "One-off .text-[10px]; inherits line-height 1.5."
-      },
       "11px": {
         "$value": "11px",
         "$description": "One-off .text-[11px]; inherits line-height 1.5."
-      },
-      "12px": {
-        "$value": "12px",
-        "$description": "One-off .text-[12px]; inherits line-height 1.5."
       },
       "13px": {
         "$value": "13px",

@@ -51,9 +51,11 @@ Parts of this file are generated from the code (marked *generated*), so it stays
 - **Code and JSON:** mono font; keys `color/code-key`, strings `code-string`, numbers `code-number`; punctuation `color/fg`.
 
 ### Type
-- System sans (SF Pro on Mac) for everything up to 30px.
-- **Display type, 36px and up** (`text-4xl`, `5xl`, `6xl`, page titles, Summary tile numbers): `--oai-font-family-display`, Lucida Grande. **Regular weight only, never bold.**
-- Sizes and line heights are the Tailwind defaults (see the token tables).
+- System sans (SF Pro on Mac) for everything up to 30px, including titles (Agent card headline 20px, Composer question 24px, Detail header and panel task titles 30px, all regular).
+- **Display type, 36px and up** (`display/4xl`, `5xl`, `6xl` in Figma: page titles, Summary tile numbers): `--oai-font-family-display`, Lucida Grande. **Regular weight only, never bold.**
+- **The text styles (29 in Figma):** 11px medium, semibold, bold; 12px (`xs`) and 14px (`sm`) regular, medium, semibold, bold; 13px regular, medium, semibold; 16px (`base`) regular, medium, semibold; semibold headings at 18, 20, 24 and 30px; regular titles at 20, 24 and 30px; display at 36, 48 and 60px; code at 12 and 13px. Nothing smaller than 11px.
+- **Bold is for symbols,** such as the • between meta items, step status marks and avatar initials. Words use semibold.
+- Sizes and line heights are the Tailwind defaults (see the token tables), plus 11px and 13px.
 
 ### Interaction
 - **Hover:** one fill everywhere on light surfaces, `color/hover-subtle` (Folder items, Tabs, Menu items, ghost buttons, search results, Run rows). Filled buttons darken instead; the Sidebar has its own `sidebar-hover`; the Summary tile uses `muted-hover`.
@@ -205,10 +207,7 @@ Whole screens built only from the library. They are the reference for how the pi
 | `--oai-font-size-4xl` | `36px` | .text-4xl: 2.25rem |
 | `--oai-font-size-5xl` | `48px` | .text-5xl: 3rem |
 | `--oai-font-size-6xl` | `60px` | .text-6xl: 3.75rem |
-| `--oai-font-size-9px` | `9px` | One-off .text-[9px] used in the app; no line-height set, inherits 1.5. |
-| `--oai-font-size-10px` | `10px` | One-off .text-[10px]; inherits line-height 1.5. |
 | `--oai-font-size-11px` | `11px` | One-off .text-[11px]; inherits line-height 1.5. |
-| `--oai-font-size-12px` | `12px` | One-off .text-[12px]; inherits line-height 1.5. |
 | `--oai-font-size-13px` | `13px` | One-off .text-[13px]; inherits line-height 1.5. Used for nav children and dense rows. |
 | `--oai-font-line-height-xs` | `16px` | .text-xs line-height: 1rem |
 | `--oai-font-line-height-sm` | `20px` | .text-sm line-height: 1.25rem |

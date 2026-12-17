@@ -181,7 +181,7 @@
     { label: 'Resolve plan · Roles CRUD', title: 'Resolve PR Findings Issue', meta: 'Nov 23', dot: 'human-input', context: ['Roles CRUD', 'PR Findings Loop Bitbucket'], claim: true },
     { label: 'Requirements · Users', title: 'Confirm requirements', meta: 'Nov 22', dot: 'human-input', context: ['Users', 'Requirements Loop'] }
   ];
-  const displaySizes = ['4xl', '3xl', '2xl', 'xl'];
+  const displaySizes = ['4xl', '3xl', '2xl'];
 </script>
 
 <div class="shell">
@@ -249,7 +249,7 @@
 
   <section id="type">
     <h2>Typography</h2>
-    <p class="note">Two kinds of type. <b>Headings</b>, every size from 20px up (20, 24, 30 and 36px), are Lucida Grande (<code>--oai-font-family-heading</code>), regular weight only, never bold. <b>Text</b>, 18px and below, is system sans (SF Pro on Mac).</p>
+    <p class="note">Two kinds of type. <b>Headings</b>, every size above 20px (24, 30 and 36px), are Lucida Grande (<code>--oai-font-family-heading</code>), regular weight only, never bold. <b>Text</b>, 20px and below, is system sans (SF Pro on Mac).</p>
     {#each typeScale as s}
       <div class="type-row">
         <code>text-{s}</code><span class="mono">{all[`font-size-${s}`]?.light} / {all[`font-line-height-${s}`]?.light}</span>
@@ -741,7 +741,7 @@
   section { padding-top: 24px; scroll-margin-top: 16px; }
   h2[id] { scroll-margin-top: 24px; }
   section > h1 + h2, #basics > .lede + section > h2:first-child { margin-top: 16px; }
-  h2 { margin: 32px 0 12px; font-family: var(--oai-font-family-heading); font-size: var(--oai-font-size-xl); line-height: var(--oai-font-line-height-xl); font-weight: var(--oai-font-weight-normal); }
+  h2 { margin: 32px 0 12px; font-size: var(--oai-font-size-xl); line-height: var(--oai-font-line-height-xl); font-weight: var(--oai-font-weight-semibold); }
   h3 { margin: 6px 0 4px; font-size: var(--oai-font-size-base); }
   .note { margin: -4px 0 16px; color: var(--oai-color-fg-alt); font-size: var(--oai-font-size-sm); }
   code, .mono { font-family: var(--oai-font-family-mono); font-size: 12px; }

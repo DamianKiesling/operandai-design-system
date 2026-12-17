@@ -51,10 +51,10 @@ Parts of this file are generated from the code (marked *generated*), so it stays
 - **Code and JSON:** mono font; keys `color/code-key`, strings `code-string`, numbers `code-number`; punctuation `color/fg`.
 
 ### Type
-- **Two prefixes, by size.** 20px and up every style is a heading; 18px and below is text.
-  - **`heading/` (Lucida Grande, `--oai-font-family-heading`), regular weight only, never bold:** `heading/xl` 20px (Agent card headline, the guide's section headings), `heading/2xl` 24px (Composer question, Summary section titles), `heading/3xl` 30px (Detail header, panel task titles, Agent card values, "Start a run"), `heading/4xl` 36px (page titles, Summary tile numbers, library section headings). Nothing larger.
-  - **`text-` (system sans, SF Pro on Mac):** everything 18px and below, including the semibold headings at 18px.
-- **The text styles (24 in Figma):** 11px medium, semibold, bold; 12px (`xs`) and 14px (`sm`) regular, medium, semibold, bold; 13px regular, medium, semibold; 16px (`base`) regular, medium, semibold; 18px (`lg`) semibold; headings at 20, 24, 30 and 36px; code at 12 and 13px. Nothing smaller than 11px.
+- **Two prefixes, by size.** Above 20px every style is a heading; 20px and below is text.
+  - **`heading/` (Lucida Grande, `--oai-font-family-heading`), regular weight only, never bold:** `heading/2xl` 24px (Composer question, Summary section titles), `heading/3xl` 30px (Detail header, panel task titles, Agent card values, "Start a run"), `heading/4xl` 36px (page titles, Summary tile numbers, library section headings). Nothing larger.
+  - **`text-` (system sans, SF Pro on Mac):** everything 20px and below, including the Agent card headline (`text-xl/normal`) and the semibold headings at 18 and 20px.
+- **The text styles (25 in Figma):** 11px medium, semibold, bold; 12px (`xs`) and 14px (`sm`) regular, medium, semibold, bold; 13px regular, medium, semibold; 16px (`base`) regular, medium, semibold; 18px (`lg`) semibold; 20px (`xl`) regular and semibold; headings at 24, 30 and 36px; code at 12 and 13px. Nothing smaller than 11px.
 - **Bold is for symbols,** such as the • between meta items, step status marks and avatar initials. Words use semibold.
 - Sizes and line heights are the Tailwind defaults (see the token tables), plus 11px and 13px.
 
@@ -187,7 +187,7 @@ Whole screens built only from the library. They are the reference for how the pi
 | Variable | Value | Use |
 |---|---|---|
 | `--oai-font-family-sans` | `ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif` | Tailwind font-sans. Renders as SF Pro on Mac, Segoe UI on Windows. |
-| `--oai-font-family-heading` | `"Lucida Grande", "Lucida Sans Unicode", "Lucida Sans", ui-sans-serif, system-ui, sans-serif` | Headings: every style from 20px up (20, 24, 30 and 36px), regular weight only, never bold. Lucida Grande is on every Mac; other systems fall back to Lucida Sans, then the system sans. |
+| `--oai-font-family-heading` | `"Lucida Grande", "Lucida Sans Unicode", "Lucida Sans", ui-sans-serif, system-ui, sans-serif` | Headings: every style above 20px (24, 30 and 36px), regular weight only, never bold. Lucida Grande is on every Mac; other systems fall back to Lucida Sans, then the system sans. |
 | `--oai-font-family-mono` | `ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace` | Tailwind font-mono. Figma uses IBM Plex Mono as a stand-in because SF Mono isn't available there. |
 | `--oai-font-weight-normal` | `400` | .font-normal |
 | `--oai-font-weight-medium` | `500` | .font-medium |

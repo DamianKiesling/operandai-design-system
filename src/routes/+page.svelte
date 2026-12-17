@@ -89,7 +89,7 @@
     { title: 'Time', points: ['12-hour clock with AM or PM: 2:50 PM, 9:05 AM.', 'No leading zero on the hour; always two digits for minutes.', 'Show the time zone (2:50 PM CST) only when people in different zones need to coordinate.'] },
     { title: 'Behavior', points: ['Always render dates in a <time datetime> element.', 'A relative time always offers the full date and time on hover or focus.', 'Order: month, day, year, with a comma after the day.'] }
   ];
-  const typeScale = ['6xl', '5xl', '4xl', '3xl', '2xl', 'xl', 'lg', 'base', 'sm', 'xs'];
+  const typeScale = ['4xl', '3xl', '2xl', 'xl', 'lg', 'base', 'sm', 'xs'];
 
   let dark = $state(false);
   $effect(() => { document.documentElement.dataset.theme = dark ? 'dark' : 'light'; });
@@ -181,7 +181,7 @@
     { label: 'Resolve plan · Roles CRUD', title: 'Resolve PR Findings Issue', meta: 'Nov 23', dot: 'human-input', context: ['Roles CRUD', 'PR Findings Loop Bitbucket'], claim: true },
     { label: 'Requirements · Users', title: 'Confirm requirements', meta: 'Nov 22', dot: 'human-input', context: ['Users', 'Requirements Loop'] }
   ];
-  const displaySizes = ['4xl', '5xl', '6xl'];
+  const displaySizes = ['4xl'];
 </script>
 
 <div class="shell">
@@ -249,7 +249,7 @@
 
   <section id="type">
     <h2>Typography</h2>
-    <p class="note">Lucida Grande (<code>--oai-font-family-display</code>) is for titles (20, 24 and 30px) and display type (36px and up), regular weight only, never bold. Everything else, including semibold headings, is system sans (SF Pro on Mac). Sizes and line heights are the Tailwind defaults used in HIOps.</p>
+    <p class="note">Lucida Grande (<code>--oai-font-family-display</code>) is for titles (20, 24 and 30px) and display type (36px), regular weight only, never bold. Everything else, including semibold headings, is system sans (SF Pro on Mac). Sizes and line heights are the Tailwind defaults used in HIOps.</p>
     {#each typeScale as s}
       <div class="type-row">
         <code>text-{s}</code><span class="mono">{all[`font-size-${s}`]?.light} / {all[`font-line-height-${s}`]?.light}</span>

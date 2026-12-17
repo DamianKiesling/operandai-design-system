@@ -53,9 +53,9 @@ Parts of this file are generated from the code (marked *generated*), so it stays
 ### Type
 - **Lucida Grande (`--oai-font-family-display`) is for titles and display type. Regular weight only, never bold.**
   - Titles (`title/xl`, `2xl`, `3xl` in Figma): Agent card headline 20px, Composer question 24px, Detail header and panel task titles 30px.
-  - Display, 36px and up (`display/4xl`, `5xl`, `6xl` in Figma): page titles, Summary tile numbers.
+  - Display, 36px only (`display/4xl` in Figma): page titles, Summary tile numbers, library section headings. There is no larger size.
 - System sans (SF Pro on Mac) for everything else, including the semibold headings.
-- **The text styles (29 in Figma):** 11px medium, semibold, bold; 12px (`xs`) and 14px (`sm`) regular, medium, semibold, bold; 13px regular, medium, semibold; 16px (`base`) regular, medium, semibold; semibold headings at 18, 20, 24 and 30px; Lucida Grande titles at 20, 24 and 30px; display at 36, 48 and 60px; code at 12 and 13px. Nothing smaller than 11px.
+- **The text styles (27 in Figma):** 11px medium, semibold, bold; 12px (`xs`) and 14px (`sm`) regular, medium, semibold, bold; 13px regular, medium, semibold; 16px (`base`) regular, medium, semibold; semibold headings at 18, 20, 24 and 30px; Lucida Grande titles at 20, 24 and 30px; display at 36px; code at 12 and 13px. Nothing smaller than 11px.
 - **Bold is for symbols,** such as the • between meta items, step status marks and avatar initials. Words use semibold.
 - Sizes and line heights are the Tailwind defaults (see the token tables), plus 11px and 13px.
 
@@ -188,7 +188,7 @@ Whole screens built only from the library. They are the reference for how the pi
 | Variable | Value | Use |
 |---|---|---|
 | `--oai-font-family-sans` | `ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif` | Tailwind font-sans. Renders as SF Pro on Mac, Segoe UI on Windows. |
-| `--oai-font-family-display` | `"Lucida Grande", "Lucida Sans Unicode", "Lucida Sans", ui-sans-serif, system-ui, sans-serif` | Titles (20, 24 and 30px) and display type (36px and up), regular weight only, never bold. Lucida Grande is on every Mac; other systems fall back to Lucida Sans, then the system sans. |
+| `--oai-font-family-display` | `"Lucida Grande", "Lucida Sans Unicode", "Lucida Sans", ui-sans-serif, system-ui, sans-serif` | Titles (20, 24 and 30px) and display type (36px), regular weight only, never bold. Lucida Grande is on every Mac; other systems fall back to Lucida Sans, then the system sans. |
 | `--oai-font-family-mono` | `ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace` | Tailwind font-mono. Figma uses IBM Plex Mono as a stand-in because SF Mono isn't available there. |
 | `--oai-font-weight-normal` | `400` | .font-normal |
 | `--oai-font-weight-medium` | `500` | .font-medium |
@@ -207,8 +207,6 @@ Whole screens built only from the library. They are the reference for how the pi
 | `--oai-font-size-2xl` | `24px` | .text-2xl: 1.5rem |
 | `--oai-font-size-3xl` | `30px` | .text-3xl: 1.875rem |
 | `--oai-font-size-4xl` | `36px` | .text-4xl: 2.25rem |
-| `--oai-font-size-5xl` | `48px` | .text-5xl: 3rem |
-| `--oai-font-size-6xl` | `60px` | .text-6xl: 3.75rem |
 | `--oai-font-size-11px` | `11px` | One-off .text-[11px]; inherits line-height 1.5. |
 | `--oai-font-size-13px` | `13px` | One-off .text-[13px]; inherits line-height 1.5. Used for nav children and dense rows. |
 | `--oai-font-line-height-xs` | `16px` | .text-xs line-height: 1rem |
@@ -219,8 +217,6 @@ Whole screens built only from the library. They are the reference for how the pi
 | `--oai-font-line-height-2xl` | `32px` | .text-2xl line-height: 2rem |
 | `--oai-font-line-height-3xl` | `36px` | .text-3xl line-height: 2.25rem |
 | `--oai-font-line-height-4xl` | `40px` | .text-4xl line-height: 2.5rem |
-| `--oai-font-line-height-5xl` | `48px` | .text-5xl line-height: 3rem |
-| `--oai-font-line-height-6xl` | `60px` | .text-6xl line-height: 3.75rem |
 | `--oai-font-line-height-inherit` | `1.5` | html default; used by the one-off pixel sizes. |
 
 ### Shadows

@@ -42,7 +42,7 @@
   .oai-question-sheet { display: flex; flex-direction: column; gap: 4px; padding: 16px; background: var(--oai-color-canvas);
     border: 1px solid var(--oai-color-border); border-radius: 20px; box-shadow: var(--oai-shadow-sheet); }
   header { display: flex; align-items: center; gap: 12px; }
-  h2 { flex: 1; margin: 0; font-family: var(--oai-font-family-display); font-size: var(--oai-font-size-2xl); line-height: 34px; font-weight: var(--oai-font-weight-normal); color: var(--oai-color-fg); }
+  h2 { flex: 1; margin: 0; font-family: var(--oai-font-family-heading); font-size: var(--oai-font-size-2xl); line-height: 34px; font-weight: var(--oai-font-weight-normal); color: var(--oai-color-fg); }
   .close { display: flex; padding: 4px; border: 0; background: transparent; color: var(--oai-color-fg-alt); cursor: pointer; border-radius: 6px; }
   .close:hover { background: var(--oai-color-hover-subtle); }
   .options { display: flex; flex-direction: column; gap: 4px; }

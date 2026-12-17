@@ -181,7 +181,7 @@
     { label: 'Resolve plan · Roles CRUD', title: 'Resolve PR Findings Issue', meta: 'Nov 23', dot: 'human-input', context: ['Roles CRUD', 'PR Findings Loop Bitbucket'], claim: true },
     { label: 'Requirements · Users', title: 'Confirm requirements', meta: 'Nov 22', dot: 'human-input', context: ['Users', 'Requirements Loop'] }
   ];
-  const displaySizes = ['4xl'];
+  const displaySizes = ['4xl', '3xl', '2xl'];
 </script>
 
 <div class="shell">
@@ -249,11 +249,11 @@
 
   <section id="type">
     <h2>Typography</h2>
-    <p class="note">Lucida Grande (<code>--oai-font-family-display</code>) is for titles (20, 24 and 30px) and display type (36px), regular weight only, never bold. Everything else, including semibold headings, is system sans (SF Pro on Mac). Sizes and line heights are the Tailwind defaults used in HIOps.</p>
+    <p class="note">Two kinds of type. <b>Headings</b>, every size above 20px (24, 30 and 36px), are Lucida Grande (<code>--oai-font-family-heading</code>), regular weight only, never bold. <b>Text</b>, 20px and below, is system sans (SF Pro on Mac).</p>
     {#each typeScale as s}
       <div class="type-row">
         <code>text-{s}</code><span class="mono">{all[`font-size-${s}`]?.light} / {all[`font-line-height-${s}`]?.light}</span>
-        <span style:font-size="var(--oai-font-size-{s})" style:line-height="var(--oai-font-line-height-{s})" style:font-weight={displaySizes.includes(s) ? 'var(--oai-font-weight-normal)' : '600'} style:font-family={displaySizes.includes(s) ? 'var(--oai-font-family-display)' : undefined} class="sample">Roles CRUD REST APIs</span>
+        <span style:font-size="var(--oai-font-size-{s})" style:line-height="var(--oai-font-line-height-{s})" style:font-weight={displaySizes.includes(s) ? 'var(--oai-font-weight-normal)' : '600'} style:font-family={displaySizes.includes(s) ? 'var(--oai-font-family-heading)' : undefined} class="sample">Roles CRUD REST APIs</span>
       </div>
     {/each}
     <div class="type-row"><code>weights</code><span></span>
@@ -736,7 +736,7 @@
     .side > nav > ul { flex-direction: row; flex-wrap: wrap; }
     .page { padding: 24px 16px 80px; }
   }
-  h1 { margin: 0; font-family: var(--oai-font-family-display); font-size: var(--oai-font-size-4xl); line-height: var(--oai-font-line-height-4xl); font-weight: var(--oai-font-weight-normal); }
+  h1 { margin: 0; font-family: var(--oai-font-family-heading); font-size: var(--oai-font-size-4xl); line-height: var(--oai-font-line-height-4xl); font-weight: var(--oai-font-weight-normal); }
   .lede { margin: 8px 0 0; max-width: 720px; color: var(--oai-color-fg-alt); }
   section { padding-top: 24px; scroll-margin-top: 16px; }
   h2[id] { scroll-margin-top: 24px; }
@@ -772,7 +772,7 @@
   .output { margin: 0; padding: 12px 13px; border-radius: 4px; background: color-mix(in srgb, var(--oai-color-sidebar-hover) 10%, transparent); border: 1px solid var(--oai-color-input-border); font-family: var(--oai-font-family-mono); font-size: var(--oai-font-size-xs); line-height: var(--oai-font-line-height-xs); color: var(--oai-color-fg); overflow: auto; }
   .panel-text { margin: 16px 0; font-size: var(--oai-font-size-sm); line-height: var(--oai-font-line-height-sm); color: var(--oai-color-fg); }
   .task-form { display: flex; flex-direction: column; gap: 12px; }
-  .form-title { margin: 0; font-size: 28px; line-height: 34px; font-weight: var(--oai-font-weight-normal); color: var(--oai-color-fg); }
+  .form-title { margin: 0; font-family: var(--oai-font-family-heading); font-size: var(--oai-font-size-3xl); line-height: var(--oai-font-line-height-3xl); font-weight: var(--oai-font-weight-normal); color: var(--oai-color-fg); }
   .form-sub { margin: 0; font-size: var(--oai-font-size-13px); line-height: var(--oai-font-line-height-sm); color: var(--oai-color-fg-alt); }
   .files { display: flex; flex-direction: column; gap: 2px; align-items: flex-start; }
   .run-head { display: flex; justify-content: space-between; align-items: center; padding-top: 6px; font-size: var(--oai-font-size-sm); font-weight: var(--oai-font-weight-medium); color: var(--oai-color-fg); }

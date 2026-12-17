@@ -80,6 +80,6 @@
   --spacing-oai-gap-columns: var(--oai-space-gap-columns);
   --spacing-oai-page: var(--oai-space-page);
   --font-oai-sans: var(--oai-font-family-sans);
-  --font-oai-display: var(--oai-font-family-display);
+  --font-oai-heading: var(--oai-font-family-heading);
   --font-oai-mono: var(--oai-font-family-mono);
 }

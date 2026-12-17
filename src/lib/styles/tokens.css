@@ -79,7 +79,7 @@
   --oai-space-gap-columns: 36px;
   --oai-space-page: 32px;
   --oai-font-family-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  --oai-font-family-display: "Lucida Grande", "Lucida Sans Unicode", "Lucida Sans", ui-sans-serif, system-ui, sans-serif;
+  --oai-font-family-heading: "Lucida Grande", "Lucida Sans Unicode", "Lucida Sans", ui-sans-serif, system-ui, sans-serif;
   --oai-font-family-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   --oai-font-weight-normal: 400;
   --oai-font-weight-medium: 500;

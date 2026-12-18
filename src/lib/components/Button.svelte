@@ -43,7 +43,7 @@
   .small { height: 36px; padding: 0 16px; }
   .full { width: 100%; }
 
-  .primary { background: var(--oai-color-fg); color: var(--oai-color-fg-inverse); font-weight: var(--oai-font-weight-semibold); box-shadow: var(--oai-shadow-control); }
+  .primary { background: var(--oai-color-fg); color: var(--oai-color-fg-inverse); box-shadow: var(--oai-shadow-control); }
   .primary:hover:not(:disabled), .primary.loading { background: var(--oai-color-fg-alt); }
   .primary.loading { background: var(--oai-color-fg); }
 

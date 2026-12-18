@@ -89,7 +89,23 @@
     { title: 'Time', points: ['12-hour clock with AM or PM: 2:50 PM, 9:05 AM.', 'No leading zero on the hour; always two digits for minutes.', 'Show the time zone (2:50 PM CST) only when people in different zones need to coordinate.'] },
     { title: 'Behavior', points: ['Always render dates in a <time datetime> element.', 'A relative time always offers the full date and time on hover or focus.', 'Order: month, day, year, with a comma after the day.'] }
   ];
-  const typeScale = ['4xl', '3xl', '2xl', 'xl', 'lg', 'base', 'sm', 'xs'];
+  // The decided type set: one row per size, weights as columns (see DESIGN_SYSTEM.md, Type).
+  const W3 = ['normal', 'medium', 'semibold'];
+  const typeSet = [
+    { name: 'text-[11px]', size: '11px', lh: '1.5', w: ['medium', 'semibold'], use: 'Badges, counts, shortcut keys, small labels' },
+    { name: 'text-xs', size: 'xs', w: W3, use: 'Meta, helper text, table cells' },
+    { name: 'text-[13px]', size: '13px', lh: '1.5', w: W3, use: 'Sidebar, breadcrumbs, dense lists' },
+    { name: 'text-sm', size: 'sm', w: W3, use: 'Main UI text, buttons, tabs, form labels' },
+    { name: 'text-base', size: 'base', w: W3, use: 'Prominent labels, panel titles, card text' },
+    { name: 'text-lg', size: 'lg', w: W3, use: 'Section headings' },
+    { name: 'heading/xl', size: 'xl', fam: 'heading', w: ['normal'], use: 'Agent card headline' },
+    { name: 'heading/2xl', size: '2xl', fam: 'heading', w: ['normal'], use: 'Composer question, panel task title' },
+    { name: 'heading/3xl', size: '3xl', fam: 'heading', w: ['normal'], use: 'Detail header, Agent card values' },
+    { name: 'heading/4xl', size: '4xl', fam: 'heading', w: ['normal'], use: '36px titles' },
+    { name: 'heading/5xl', size: '5xl', fam: 'heading', w: ['normal'], use: 'Collection page titles, Summary tile numbers' },
+    { name: 'code/12', size: 'xs', lhTok: 'xs', fam: 'mono', w: ['normal'], use: 'Code and machine output' },
+    { name: 'code/13', size: '13px', lhTok: 'sm', fam: 'mono', w: ['normal'], use: 'Code and machine output' }
+  ];
 
   let dark = $state(false);
   $effect(() => { document.documentElement.dataset.theme = dark ? 'dark' : 'light'; });
@@ -181,7 +197,6 @@
     { label: 'Resolve plan · Roles CRUD', title: 'Resolve PR Findings Issue', meta: 'Nov 23', dot: 'human-input', context: ['Roles CRUD', 'PR Findings Loop Bitbucket'], claim: true },
     { label: 'Requirements · Users', title: 'Confirm requirements', meta: 'Nov 22', dot: 'human-input', context: ['Users', 'Requirements Loop'] }
   ];
-  const displaySizes = ['4xl', '3xl', '2xl'];
 </script>
 
 <div class="shell">
@@ -249,15 +264,18 @@
 
   <section id="type">
     <h2>Typography</h2>
-    <p class="note">Two kinds of type. <b>Headings</b>, every size above 20px (24, 30 and 36px), are Lucida Grande (<code>--oai-font-family-heading</code>), regular weight only, never bold. <b>Text</b>, 20px and below, is system sans (SF Pro on Mac).</p>
-    {#each typeScale as s}
-      <div class="type-row">
-        <code>text-{s}</code><span class="mono">{all[`font-size-${s}`]?.light} / {all[`font-line-height-${s}`]?.light}</span>
-        <span style:font-size="var(--oai-font-size-{s})" style:line-height="var(--oai-font-line-height-{s})" style:font-weight={displaySizes.includes(s) ? 'var(--oai-font-weight-normal)' : '600'} style:font-family={displaySizes.includes(s) ? 'var(--oai-font-family-heading)' : undefined} class="sample">Roles CRUD REST APIs</span>
-      </div>
-    {/each}
-    <div class="type-row"><code>weights</code><span></span>
-      <span class="sample">{#each ['normal', 'medium', 'semibold', 'bold'] as w}<span style:font-weight="var(--oai-font-weight-{w})" style="margin-right:24px">{w}</span>{/each}</span>
+    <p class="note">Two prefixes, by size. <b>Headings</b>, 20px and up (20, 24, 30, 36 and 48px), are Lucida Grande (<code>--oai-font-family-heading</code>), regular weight only. <b>Text</b>, 18px and below, is system sans (SF Pro on Mac) in three weights: <b>normal</b> for body text, <b>medium</b> for controls such as buttons, tabs and form labels, <b>semibold</b> for section labels, headings and names. No bold; symbols such as the • separator use semibold. Code is mono, regular only.</p>
+    <div class="type-set">
+      <span class="ts-h">Style</span><span class="ts-h">Size / line</span>{#each W3 as w}<span class="ts-h">{w}</span>{/each}
+      {#each typeSet as t}
+        <span><code>{t.name}</code><small>{t.use}</small></span>
+        <span class="mono">{all[`font-size-${t.size}`]?.light ?? t.size} / {t.lh ?? all[`font-line-height-${t.lhTok ?? t.size}`]?.light}</span>
+        {#each W3 as w}
+          {#if t.w.includes(w)}
+            <span class="sample" style:font-size="var(--oai-font-size-{t.size})" style:line-height={t.lh ?? `var(--oai-font-line-height-${t.lhTok ?? t.size})`} style:font-weight="var(--oai-font-weight-{w})" style:font-family={t.fam ? `var(--oai-font-family-${t.fam})` : undefined}>Aa</span>
+          {:else}<span class="ts-none">—</span>{/if}
+        {/each}
+      {/each}
     </div>
   </section>
 
@@ -741,7 +759,7 @@
   section { padding-top: 24px; scroll-margin-top: 16px; }
   h2[id] { scroll-margin-top: 24px; }
   section > h1 + h2, #basics > .lede + section > h2:first-child { margin-top: 16px; }
-  h2 { margin: 32px 0 12px; font-size: var(--oai-font-size-xl); line-height: var(--oai-font-line-height-xl); font-weight: var(--oai-font-weight-semibold); }
+  h2 { margin: 32px 0 12px; font-family: var(--oai-font-family-heading); font-size: var(--oai-font-size-xl); line-height: var(--oai-font-line-height-xl); font-weight: var(--oai-font-weight-normal); }
   h3 { margin: 6px 0 4px; font-size: var(--oai-font-size-base); }
   .note { margin: -4px 0 16px; color: var(--oai-color-fg-alt); font-size: var(--oai-font-size-sm); }
   code, .mono { font-family: var(--oai-font-family-mono); font-size: 12px; }
@@ -797,7 +815,11 @@
     background-image: linear-gradient(45deg, #0000 0 0); }
   .swatch .meta { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
   .swatch .desc { font-size: var(--oai-font-size-xs); color: var(--oai-color-fg-alt); }
-  .type-row { display: grid; grid-template-columns: 120px 120px 1fr; align-items: baseline; gap: 16px; padding: 8px 0; border-bottom: 1px solid var(--oai-color-border); }
+  .type-set { display: grid; grid-template-columns: minmax(0, 2fr) 110px repeat(3, minmax(0, 1fr)); align-items: stretch; column-gap: 0; }
+  .type-set > span { display: flex; flex-direction: column; justify-content: center; padding: 10px 16px 10px 0; border-bottom: 1px solid var(--oai-color-border); min-width: 0; }
+  .type-set small { display: block; color: var(--oai-color-fg-alt); font-size: var(--oai-font-size-xs); line-height: var(--oai-font-line-height-xs); }
+  .ts-h { font-size: var(--oai-font-size-xs); color: var(--oai-color-fg-alt); text-transform: capitalize; }
+  .ts-none { color: var(--oai-color-fg-alt); }
   .sample { white-space: nowrap; overflow: hidden; }
   .space-scale { display: grid; grid-template-columns: max-content 48px 1fr; gap: 10px 16px; align-items: center; }
   .space-bar { display: block; height: 16px; background: var(--oai-color-agent-accent); border-radius: 2px; }

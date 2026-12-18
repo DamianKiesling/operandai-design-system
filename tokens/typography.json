@@ -25,7 +25,7 @@
           "system-ui",
           "sans-serif"
         ],
-        "$description": "Headings: every style above 20px (24, 30 and 36px), regular weight only, never bold. Lucida Grande is on every Mac; other systems fall back to Lucida Sans, then the system sans."
+        "$description": "Headings: every style from 20px up (20, 24, 30, 36 and 48px), regular weight only, never bold. Lucida Grande is on every Mac; other systems fall back to Lucida Sans, then the system sans."
       },
       "mono": {
         "$value": [
@@ -52,10 +52,6 @@
       "semibold": {
         "$value": 600,
         "$description": ".font-semibold"
-      },
-      "bold": {
-        "$value": 700,
-        "$description": ".font-bold"
       }
     },
     "size": {
@@ -91,6 +87,10 @@
       "4xl": {
         "$value": "36px",
         "$description": ".text-4xl: 2.25rem"
+      },
+      "5xl": {
+        "$value": "48px",
+        "$description": ".text-5xl: 3rem"
       },
       "11px": {
         "$value": "11px",
@@ -134,6 +134,10 @@
       "4xl": {
         "$value": "40px",
         "$description": ".text-4xl line-height: 2.5rem"
+      },
+      "5xl": {
+        "$value": "48px",
+        "$description": ".text-5xl line-height: 3rem"
       },
       "inherit": {
         "$value": "1.5",

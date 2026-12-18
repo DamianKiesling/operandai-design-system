@@ -264,19 +264,35 @@
 
   <section id="type">
     <h2>Typography</h2>
-    <p class="note">Two prefixes, by size. <b>Headings</b>, 20px and up (20, 24, 30, 36 and 48px), are Lucida Grande (<code>--oai-font-family-heading</code>), regular weight only. <b>Text</b>, 18px and below, is system sans (SF Pro on Mac) in three weights: <b>normal</b> for body text, <b>medium</b> for controls such as buttons, tabs and form labels, <b>semibold</b> for section labels, headings and names. No bold; symbols such as the • separator use semibold. Code is mono, regular only.</p>
+    <p class="note">Two prefixes, by size: <code>text-</code> for 18px and below, <code>heading/</code> for 20px and up. Code has its own mono styles. Nothing smaller than 11px.</p>
+
+    <h3 class="swatch-group" id="type-text">Text</h3>
+    <p class="note">System sans (SF Pro on Mac), 18px and below, in three weights: <b>normal</b> for body text, <b>medium</b> for controls such as buttons, tabs and form labels, <b>semibold</b> for section labels, headings and names. No bold; symbols such as the • separator use semibold. 11px and 13px are under review.</p>
     <div class="type-set">
       <span class="ts-h">Style</span><span class="ts-h">Size / line</span>{#each W3 as w}<span class="ts-h">{w}</span>{/each}
-      {#each typeSet as t}
+      {#each typeSet.filter((t) => t.name.startsWith('text-')) as t}
         <span><code>{t.name}</code><small>{t.use}</small></span>
         <span class="mono">{all[`font-size-${t.size}`]?.light ?? t.size} / {t.lh ?? all[`font-line-height-${t.lhTok ?? t.size}`]?.light}</span>
         {#each W3 as w}
           {#if t.w.includes(w)}
-            <span class="sample" style:font-size="var(--oai-font-size-{t.size})" style:line-height={t.lh ?? `var(--oai-font-line-height-${t.lhTok ?? t.size})`} style:font-weight="var(--oai-font-weight-{w})" style:font-family={t.fam ? `var(--oai-font-family-${t.fam})` : undefined}>Aa</span>
+            <span class="sample" style:font-size="var(--oai-font-size-{t.size})" style:line-height={t.lh ?? `var(--oai-font-line-height-${t.lhTok ?? t.size})`} style:font-weight="var(--oai-font-weight-{w})">Aa</span>
           {:else}<span class="ts-none">—</span>{/if}
         {/each}
       {/each}
     </div>
+
+    {#each [['type-headings', 'Headings', 'heading/', 'Lucida Grande (<code>--oai-font-family-heading</code>), 20px and up, regular weight only. Lucida Grande is on every Mac; other systems fall back to Lucida Sans.'], ['type-code', 'Code', 'code/', 'Mono for code and machine output, regular weight only. Figma uses IBM Plex Mono in place of SF Mono.']] as [id, title, prefix, note]}
+      <h3 class="swatch-group" {id}>{title}</h3>
+      <p class="note">{@html note}</p>
+      <div class="type-set one">
+        <span class="ts-h">Style</span><span class="ts-h">Size / line</span><span class="ts-h">Sample</span>
+        {#each typeSet.filter((t) => t.name.startsWith(prefix)) as t}
+          <span><code>{t.name}</code><small>{t.use}</small></span>
+          <span class="mono">{all[`font-size-${t.size}`]?.light ?? t.size} / {t.lh ?? all[`font-line-height-${t.lhTok ?? t.size}`]?.light}</span>
+          <span class="sample" style:font-size="var(--oai-font-size-{t.size})" style:line-height={t.lh ?? `var(--oai-font-line-height-${t.lhTok ?? t.size})`} style:font-weight="var(--oai-font-weight-normal)" style:font-family="var(--oai-font-family-{t.fam})">{prefix === 'code/' ? 'verdict == reconsider' : 'Roles CRUD REST APIs'}</span>
+        {/each}
+      </div>
+    {/each}
   </section>
 
   <section id="spacing">
@@ -820,6 +836,8 @@
   .type-set small { display: block; color: var(--oai-color-fg-alt); font-size: var(--oai-font-size-xs); line-height: var(--oai-font-line-height-xs); }
   .ts-h { font-size: var(--oai-font-size-xs); color: var(--oai-color-fg-alt); text-transform: capitalize; }
   .ts-none { color: var(--oai-color-fg-alt); }
+  .type-set.one { grid-template-columns: minmax(0, 2fr) 110px minmax(0, 3fr); }
+  .type-set .sample { white-space: nowrap; overflow: hidden; text-overflow: clip; }
   .sample { white-space: nowrap; overflow: hidden; }
   .space-scale { display: grid; grid-template-columns: max-content 48px 1fr; gap: 10px 16px; align-items: center; }
   .space-bar { display: block; height: 16px; background: var(--oai-color-agent-accent); border-radius: 2px; }

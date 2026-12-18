@@ -174,22 +174,76 @@
       { id: 'run-detail', label: 'Run detail', href: '/views/run' }
     ] }
   ];
-  const pageOf = (id: string) => pages.find((p) => p.id === id || p.parts.some((s) => s.id === id))?.id ?? 'basics';
+  // One long page: the nav lists every section and its parts, and highlights where you are.
+  const spyIds = pages.flatMap((p) => [p.id, ...p.parts.filter((s) => !('href' in s && s.href)).map((s) => s.id)]);
+  const groupOf = (id: string) => pages.find((p) => p.id === id || p.parts.some((s) => s.id === id))?.id ?? 'basics';
   let page = $state('basics');
   let hash = $state('');
 
+  // Nav search: filters the nav as you type; Enter jumps to the first match, Esc clears, / focuses.
+  let q = $state('');
+  let searchEl: HTMLInputElement | undefined = $state();
+  const navItems = $derived.by(() => {
+    const n = q.trim().toLowerCase();
+    if (!n) return pages;
+    return pages.flatMap((p) => {
+      const hit = p.label.toLowerCase().includes(n);
+      const parts = hit ? p.parts : p.parts.filter((s) => s.label.toLowerCase().includes(n));
+      return hit || parts.length ? [{ ...p, parts }] : [];
+    });
+  });
+  const hrefOf = (item: { id: string; href?: string }) => ('href' in item && item.href ? base + item.href : '#' + item.id);
+  const searchKey = (e: KeyboardEvent) => {
+    if (e.key === 'Escape') { q = ''; return; }
+    if (e.key !== 'Enter') return;
+    const first = navItems[0];
+    if (!first) return;
+    const target = q.trim() && first.parts.length && !first.label.toLowerCase().includes(q.trim().toLowerCase()) ? first.parts[0] : first;
+    e.preventDefault();
+    const href = hrefOf(target);
+    if (href.startsWith('#')) { location.hash = href; document.getElementById(target.id)?.scrollIntoView(); q = ''; searchEl?.blur(); }
+    else location.href = href;
+  };
   $effect(() => {
-    const go = async () => {
-      hash = location.hash.slice(1);
-      page = pageOf(hash);
-      await tick();
-      const part = hash && hash !== page ? document.getElementById(hash) : null;
-      if (part) part.scrollIntoView();
-      else window.scrollTo(0, 0);
+    const onKey = (e: KeyboardEvent) => {
+      const t = e.target as HTMLElement;
+      if (e.key === '/' && !e.metaKey && !e.ctrlKey && !(t instanceof HTMLInputElement || t instanceof HTMLTextAreaElement || t?.isContentEditable)) { e.preventDefault(); searchEl?.focus(); }
     };
-    go();
-    window.addEventListener('hashchange', go);
-    return () => window.removeEventListener('hashchange', go);
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  });
+
+  $effect(() => {
+    let raf = 0;
+    const spy = () => {
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(() => {
+        let cur = spyIds[0];
+        for (const id of spyIds) {
+          const el = document.getElementById(id);
+          if (el && el.getBoundingClientRect().top <= 96) cur = id;
+        }
+        if (innerHeight + scrollY >= document.documentElement.scrollHeight - 2) cur = spyIds.at(-1) ?? cur;
+        hash = cur;
+        page = groupOf(cur);
+        tick().then(() => {
+          const side = document.querySelector('.side');
+          const link = side?.querySelector('a[aria-current="location"]') ?? side?.querySelector('a[aria-current="page"]');
+          if (!side || !link) return;
+          const r = link.getBoundingClientRect(), sr = side.getBoundingClientRect();
+          if (r.top < sr.top + 80) side.scrollTop -= sr.top + 80 - r.top;
+          else if (r.bottom > sr.bottom - 80) side.scrollTop += r.bottom - (sr.bottom - 80);
+        });
+      });
+    };
+    tick().then(() => {
+      const target = location.hash.slice(1);
+      if (target) document.getElementById(target)?.scrollIntoView();
+      spy();
+    });
+    window.addEventListener('scroll', spy, { passive: true });
+    window.addEventListener('hashchange', spy);
+    return () => { window.removeEventListener('scroll', spy); window.removeEventListener('hashchange', spy); };
   });
   const navTasks: { label: string; title: string; meta: string; dot: 'human-input' | 'running'; context: string[]; claim?: boolean }[] = [
     { label: 'Process Catalog', title: 'Review Process Catalog changes', meta: 'Nov 23', dot: 'human-input', context: ['UX session 1', 'Process Catalog'] },
@@ -205,14 +259,19 @@
       <img src={logoMark} alt="" width="24" height="24" />
       <span><span class="brand-name">OPERANDAI</span><span class="brand-sub">Design system</span></span>
     </a>
-    <nav aria-label="Style guide">
+    <div class="nav-search">
+      <input bind:this={searchEl} bind:value={q} onkeydown={searchKey} type="search" placeholder="Jump to…" aria-label="Find a section" aria-controls="guide-nav" autocomplete="off" spellcheck="false" />
+      <kbd aria-hidden="true">/</kbd>
+    </div>
+    <nav aria-label="Style guide" id="guide-nav">
+      {#if !navItems.length}<p class="nav-empty">No sections match “{q}”.</p>{/if}
       <ul>
-        {#each pages as p}
+        {#each navItems as p (p.id)}
           <li>
-            <a href={'#' + p.id} aria-current={page === p.id ? 'page' : undefined}>{p.label}</a>
-            {#if p.parts.length && page === p.id}
+            <a href={'#' + p.id} aria-current={page === p.id ? 'page' : undefined} class="group">{p.label}</a>
+            {#if p.parts.length}
               <ul class="parts">
-                {#each p.parts as part}<li><a href={'href' in part && part.href ? base + part.href : '#' + part.id} aria-current={hash === part.id ? 'location' : undefined}>{part.label}</a></li>{/each}
+                {#each p.parts as part}<li><a href={hrefOf(part)} aria-current={hash === part.id ? 'location' : undefined}>{part.label}</a></li>{/each}
               </ul>
             {/if}
           </li>
@@ -227,7 +286,7 @@
   </aside>
 
   <main class="page">
-  <div id="basics" hidden={page !== 'basics'}>
+  <div id="basics">
   <h1>Basics</h1>
   <p class="lede">{keel.throughline}</p>
 
@@ -336,7 +395,7 @@
 
   </div>
 
-  <section id="actions" hidden={page !== 'actions'}>
+  <section id="actions">
     <h1>Actions</h1>
     <h2 id="button">Button</h2>
     <p class="note">For actions with a text label. Lead the person to the next step (Keel K5): each view, card or dialog has at most one Primary button.</p>
@@ -369,7 +428,7 @@
     </div>
   </section>
 
-  <section id="status" hidden={page !== 'status'}>
+  <section id="status">
     <h1>Status</h1>
     <h2 id="avatar">Avatar</h2>
     <p class="note">Shows who did something or who something belongs to. Always pass the person's name: it is the accessible name, and the initials come from it.</p>
@@ -452,7 +511,7 @@
     </div>
   </section>
 
-  <section id="forms" hidden={page !== 'forms'}>
+  <section id="forms">
     <h1>Forms</h1>
     <h2 id="input-select">Input &amp; select</h2>
     <div class="grid3">
@@ -507,7 +566,7 @@
     </div>
   </section>
 
-  <section id="nav" hidden={page !== 'nav'}>
+  <section id="nav">
     <h1>Navigation</h1>
     <h2 id="sidebar">Sidebar</h2>
     <p class="note">One sidebar. Use the panel button to collapse it; when collapsed, hover the logo to get the button back and expand it. Hover or tab to a task under Task Inbox to open its Nav popover.</p>
@@ -551,7 +610,7 @@
     </div>
   </section>
 
-  <section id="collections" hidden={page !== 'collections'}>
+  <section id="collections">
     <h1>Collections</h1>
     <h2 id="summary-tiles">Summary tiles</h2>
     <p class="note">The suggested counts above a run list: {suggestedTiles.join(', ')}. Click a tile to filter by it; the selected one gets the strong border. Click it again to clear.</p>
@@ -590,7 +649,7 @@
     </div>
   </section>
 
-  <section id="detail" hidden={page !== 'detail'}>
+  <section id="detail">
     <h1>Detail</h1>
     <h2 id="detail-header">Detail header</h2>
     <DetailHeader title="UX session 1" description="PR Findings Loop Bitbucket · Started by Jeff">
@@ -671,7 +730,7 @@
     </div>
   </section>
 
-  <section id="chat" hidden={page !== 'chat'}>
+  <section id="chat">
     <h1>Chat</h1>
     <h2 id="ai-message">AI message</h2>
     <div class="chat-demo">
@@ -707,7 +766,7 @@
     </div>
   </section>
 
-  <section id="views" hidden={page !== 'views'}>
+  <section id="views">
     <h1>Page views</h1>
     <p class="note">Whole screens built only from the library. Each opens full screen as a working view; its back button returns here.</p>
     <ul class="view-list">
@@ -743,6 +802,16 @@
   .brand-name { font-size: var(--oai-font-size-sm); line-height: var(--oai-font-line-height-sm); font-weight: var(--oai-font-weight-semibold); letter-spacing: 0.08em; }
   .brand-sub { font-size: var(--oai-font-size-xs); line-height: var(--oai-font-line-height-xs); font-weight: var(--oai-font-weight-normal); color: var(--oai-color-muted-hover); }
   .side nav { align-self: stretch; flex: 1; }
+  .nav-search { position: relative; align-self: stretch; }
+  .nav-search input { box-sizing: border-box; width: 100%; height: 36px; padding: 0 32px 0 12px; border: 1px solid var(--oai-color-border-on-dark); border-radius: var(--oai-radius-input);
+    background: var(--oai-color-sidebar-hover); color: var(--oai-color-canvas); font: inherit; font-size: var(--oai-font-size-sm); line-height: var(--oai-font-line-height-sm); }
+  .nav-search input::placeholder { color: var(--oai-color-sidebar-muted-fg); }
+  .nav-search input:focus-visible { outline: 2px solid var(--oai-color-canvas); outline-offset: 1px; }
+  .nav-search input::-webkit-search-cancel-button { display: none; }
+  .nav-search kbd { position: absolute; right: 8px; top: 50%; transform: translateY(-50%); padding: 0 6px; border: 1px solid var(--oai-color-border-on-dark); border-radius: 4px;
+    font: inherit; font-size: var(--oai-font-size-11px); line-height: 1.5; color: var(--oai-color-sidebar-muted-fg); pointer-events: none; }
+  .nav-search input:focus + kbd, .nav-search input:not(:placeholder-shown) + kbd { display: none; }
+  .nav-empty { margin: 0; padding: 8px 12px; font-size: var(--oai-font-size-sm); color: var(--oai-color-sidebar-muted-fg); }
   .side ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px; }
   .side a:not(.brand) { display: block; padding: 8px 12px; border-radius: var(--oai-radius-input); color: var(--oai-color-canvas); font-size: var(--oai-font-size-sm); text-decoration: none; }
   .side a:not(.brand):hover { background: var(--oai-color-sidebar-hover); }
@@ -751,8 +820,9 @@
   .side .parts a { color: var(--oai-color-muted-hover); font-size: 13px; padding: 6px 12px; }
   .side .parts a[aria-current='location'] { color: var(--oai-color-canvas); }
   .page { min-width: 0; max-width: 1240px; padding: 40px 40px 120px; }
+  .page [id] { scroll-margin-top: 24px; }
+  .page > section + section, .page > div[id] + section { margin-top: 96px; padding-top: 48px; border-top: 1px solid var(--oai-color-border); }
   .shell { background: var(--oai-color-bg); }
-  [hidden] { display: none !important; }
   .swatch-group { margin: 28px 0 10px; font-size: var(--oai-font-size-lg); font-weight: var(--oai-font-weight-semibold); }
   .theme-toggle { display: flex; align-items: center; gap: 8px; padding: 0 12px; font-size: var(--oai-font-size-sm); color: var(--oai-color-sidebar-muted-fg); }
   .theme-toggle .on { color: var(--oai-color-canvas); font-weight: var(--oai-font-weight-medium); }
@@ -768,6 +838,7 @@
     .shell { grid-template-columns: minmax(0, 1fr); }
     .side { position: static; height: auto; border-right: 0; padding: 16px; gap: 12px; }
     .side > nav > ul { flex-direction: row; flex-wrap: wrap; }
+    .side .parts { display: none; }
     .page { padding: 24px 16px 80px; }
   }
   h1 { margin: 0; font-family: var(--oai-font-family-heading); font-size: var(--oai-font-size-4xl); line-height: var(--oai-font-line-height-4xl); font-weight: var(--oai-font-weight-normal); }

@@ -20,6 +20,6 @@
   .interactive { cursor: pointer; }
   .interactive:hover { background: var(--oai-color-muted-hover); }
   .selected, .interactive:focus-visible { border-color: var(--oai-color-border-strong); outline: none; }
-  .value { font-family: var(--oai-font-family-heading); font-size: var(--oai-font-size-5xl); line-height: 72px; font-weight: var(--oai-font-weight-normal); color: var(--oai-color-fg); }
+  .value { font-family: var(--oai-font-family-heading); font-size: var(--oai-font-size-5xl); line-height: var(--oai-font-line-height-5xl); font-weight: var(--oai-font-weight-normal); color: var(--oai-color-fg); }
   .label { font-size: var(--oai-font-size-base); line-height: 19px; font-weight: var(--oai-font-weight-medium); color: var(--oai-color-fg-alt); }
 </style>

@@ -231,7 +231,8 @@
           const link = side?.querySelector('a[aria-current="location"]') ?? side?.querySelector('a[aria-current="page"]');
           if (!side || !link) return;
           const r = link.getBoundingClientRect(), sr = side.getBoundingClientRect();
-          if (r.top < sr.top + 80) side.scrollTop -= sr.top + 80 - r.top;
+          const topEdge = (side.querySelector('.side-top')?.getBoundingClientRect().bottom ?? sr.top) + 24;
+          if (r.top < topEdge) side.scrollTop -= topEdge - r.top;
           else if (r.bottom > sr.bottom - 80) side.scrollTop += r.bottom - (sr.bottom - 80);
         });
       });
@@ -255,6 +256,7 @@
 
 <div class="shell">
   <aside class="side" data-theme="light">
+    <div class="side-top">
     <a class="brand" href="#basics">
       <img src={logoMark} alt="" width="24" height="24" />
       <span><span class="brand-name">OPERANDAI</span><span class="brand-sub">Design system</span></span>
@@ -262,6 +264,7 @@
     <div class="nav-search">
       <input bind:this={searchEl} bind:value={q} onkeydown={searchKey} type="search" placeholder="Jump to…" aria-label="Find a section" aria-controls="guide-nav" autocomplete="off" spellcheck="false" />
       <kbd aria-hidden="true">/</kbd>
+    </div>
     </div>
     <nav aria-label="Style guide" id="guide-nav">
       {#if !navItems.length}<p class="nav-empty">No sections match “{q}”.</p>{/if}
@@ -796,6 +799,10 @@
   /* Styled like the Sidebar component (733:13295): dark fill, light text, its hover and active fills. */
   .side { position: sticky; top: 0; height: 100vh; overflow-y: auto; display: flex; flex-direction: column; gap: 24px; align-items: flex-start;
     padding: 32px 6px; border-right: 1px solid var(--oai-color-border); background: var(--oai-color-sidebar-bg); color: var(--oai-color-canvas); }
+  .side-top { position: sticky; top: -32px; z-index: 2; align-self: stretch; display: flex; flex-direction: column; gap: 24px;
+    margin: -32px -6px -12px; padding: 32px 6px 12px; background: var(--oai-color-sidebar-bg); }
+  .side-top::after { content: ''; position: absolute; left: 0; right: 0; top: 100%; height: 16px; pointer-events: none;
+    background: linear-gradient(var(--oai-color-sidebar-bg), transparent); }
   .brand { display: flex; align-items: center; gap: 10px; padding: 0 12px; color: var(--oai-color-canvas); text-decoration: none; }
   .brand img { display: block; flex: none; }
   .brand > span { display: flex; flex-direction: column; }
@@ -839,6 +846,8 @@
     .side { position: static; height: auto; border-right: 0; padding: 16px; gap: 12px; }
     .side > nav > ul { flex-direction: row; flex-wrap: wrap; }
     .side .parts { display: none; }
+    .side-top { position: static; margin: 0; padding: 0; gap: 12px; }
+    .side-top::after { display: none; }
     .page { padding: 24px 16px 80px; }
   }
   h1 { margin: 0; font-family: var(--oai-font-family-heading); font-size: var(--oai-font-size-4xl); line-height: var(--oai-font-line-height-4xl); font-weight: var(--oai-font-weight-normal); }
